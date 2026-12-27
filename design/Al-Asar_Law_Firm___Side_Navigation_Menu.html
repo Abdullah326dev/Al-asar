@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Asar Law Firm — Side Navigation Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c7215597559de11f===../design-systems/option-c-figma/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#073B35',
+        'dark-green': '#052C28',
+        'mint': '#A9E5C9',
+        'off-white': '#F4F2EA',
+        'soft-beige': '#E9E5DA',
+        'charcoal': '#202522',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#052C28',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A9E5C9',
+        'light-on-primary-container': '#052C28',
+        'light-secondary': '#073B35',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9E5DA',
+        'light-on-secondary-container': '#202522',
+        'light-surface': '#F4F2EA',
+        'light-surface-dim': '#E9E5DA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2EA',
+        'light-surface-container': '#E9E5DA',
+        'light-surface-container-high': '#DFDBD0',
+        'light-on-surface': '#202522',
+        'light-on-surface-variant': '#464D49',
+        'light-outline': '#5C635F',
+        'light-outline-variant': '#D0CCC0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#A9E5C9',
+        'dark-on-primary': '#052C28',
+        'dark-primary-container': '#073B35',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#94D9B9',
+        'dark-on-secondary': '#052C28',
+        'dark-surface': '#052C28',
+        'dark-surface-container-low': '#073B35',
+        'dark-surface-container': '#0A463F',
+        'dark-surface-container-high': '#13524A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#A9E5C9',
+        'dark-outline': '#7EB3A8',
+        'dark-outline-variant': '#1C5951',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+        'section-lg': '96px',
+        'page-margin': '22px',
+        'page-margin-lg': '72px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-charcoal font-body antialiased m-0 p-0">
+  <aside aria-label="Primary Side Navigation" class="w-full max-w-[360px] min-h-[640px] bg-dark-green text-pure-white flex flex-col justify-between border-r border-dark-outline-variant">
+    <!-- Top Brand Header with Architectural Pillar Logo -->
+    <div class="px-6 py-5 border-b border-dark-outline-variant flex items-center justify-between gap-4">
+      <a href="../screens/option-c-home/Home.html" class="inline-flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+        <svg viewBox="0 0 40 44" class="w-8 h-9 shrink-0 text-pure-white" fill="none" aria-hidden="true">
+          <path d="M4 4H36M6 9H34" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+          <path d="M10 13V39H5M16 13V34H22V13M28 13V34H33V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <g class="text-mint">
+            <path d="M16 37H35" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"></path>
+          </g>
+          <path d="M16 41H36" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+        </svg>
+        <span class="flex flex-col leading-none">
+          <span class="font-headline text-title-md font-extrabold tracking-tight text-pure-white">AL-ASAR</span>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-mint mt-1">LAW FIRM</span>
+        </span>
+      </a>
+
+      <button type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-sm border border-dark-outline-variant text-pure-white hover:border-mint hover:text-mint hover:bg-forest-green transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+        <span aria-hidden="true" class="font-mono text-[18px] leading-none">×</span>
+      </button>
+    </div>
+
+    <!-- Core Option C Page Links -->
+    <nav aria-label="Main Pages" class="flex-1 px-6 py-6 flex flex-col">
+      <div class="flex items-center justify-between pb-4 mb-2 border-b border-dark-outline-variant">
+        <p class="font-mono text-label-sm uppercase tracking-widest text-mint">
+          Navigation Index
+        </p>
+        <a href="../screens/option-c-home-urdu/HomeUrdu.html" lang="ur" dir="rtl" class="inline-flex items-center min-h-[44px] px-2 font-mono text-label-sm text-pure-white/90 hover:text-mint underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          اردو · UR
+        </a>
+      </div>
+
+      <div class="flex flex-col divide-y divide-dark-outline-variant/60">
+        <a href="../screens/option-c-home/Home.html" aria-current="page" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 bg-forest-green border-l-2 border-mint text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">01</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">Home</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg text-mint">→</span>
+        </a>
+
+        <a href="../screens/option-c-about/About.html" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 text-pure-white/85 hover:text-pure-white hover:bg-forest-green/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">02</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">About</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg opacity-0 group-hover:opacity-100 text-mint transition-opacity">→</span>
+        </a>
+
+        <a href="../screens/option-c-expertise/Expertise.html" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 text-pure-white/85 hover:text-pure-white hover:bg-forest-green/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">03</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">Expertise</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg opacity-0 group-hover:opacity-100 text-mint transition-opacity">→</span>
+        </a>
+
+        <a href="../screens/option-c-team/Team.html" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 text-pure-white/85 hover:text-pure-white hover:bg-forest-green/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">04</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">Team</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg opacity-0 group-hover:opacity-100 text-mint transition-opacity">→</span>
+        </a>
+
+        <a href="../screens/option-c-credentials/Credentials.html" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 text-pure-white/85 hover:text-pure-white hover:bg-forest-green/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">05</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">Credentials</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg opacity-0 group-hover:opacity-100 text-mint transition-opacity">→</span>
+        </a>
+
+        <a href="../screens/option-c-insights/Insights.html" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 text-pure-white/85 hover:text-pure-white hover:bg-forest-green/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">06</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">Insights</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg opacity-0 group-hover:opacity-100 text-mint transition-opacity">→</span>
+        </a>
+
+        <a href="../screens/option-c-contact/Contact.html" class="group min-h-[52px] flex items-center justify-between px-3 py-3 -mx-3 text-pure-white/85 hover:text-pure-white hover:bg-forest-green/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <span class="flex items-center gap-4">
+            <span class="font-mono text-label-sm text-mint">07</span>
+            <span class="font-headline text-title-md font-bold tracking-tight">Contact</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-label-lg opacity-0 group-hover:opacity-100 text-mint transition-opacity">→</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Minimal Editorial Colophon -->
+    <div class="px-6 py-5 border-t border-dark-outline-variant bg-dark-green">
+      <p class="font-mono text-label-sm uppercase tracking-wider text-mint leading-relaxed">
+        Office 396 · District Courts<br>Mandi Bahauddin
+      </p>
+    </div>
+  </aside>
+
+
+</body></html>

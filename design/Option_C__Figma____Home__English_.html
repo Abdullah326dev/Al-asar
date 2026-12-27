@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Asar Law Firm — Home (English)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c7215597559de11f===../../design-systems/option-c-figma/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#073B35',
+        'dark-green': '#052C28',
+        'mint': '#A9E5C9',
+        'off-white': '#F4F2EA',
+        'soft-beige': '#E9E5DA',
+        'charcoal': '#202522',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#052C28',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A9E5C9',
+        'light-on-primary-container': '#052C28',
+        'light-secondary': '#073B35',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9E5DA',
+        'light-on-secondary-container': '#202522',
+        'light-surface': '#F4F2EA',
+        'light-surface-dim': '#E9E5DA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2EA',
+        'light-surface-container': '#E9E5DA',
+        'light-surface-container-high': '#DFDBD0',
+        'light-on-surface': '#202522',
+        'light-on-surface-variant': '#464D49',
+        'light-outline': '#5C635F',
+        'light-outline-variant': '#D0CCC0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#A9E5C9',
+        'dark-on-primary': '#052C28',
+        'dark-primary-container': '#073B35',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#94D9B9',
+        'dark-on-secondary': '#052C28',
+        'dark-surface': '#052C28',
+        'dark-surface-container-low': '#073B35',
+        'dark-surface-container': '#0A463F',
+        'dark-surface-container-high': '#13524A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#A9E5C9',
+        'dark-outline': '#7EB3A8',
+        'dark-outline-variant': '#1C5951',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+        'section-lg': '96px',
+        'page-margin': '22px',
+        'page-margin-lg': '72px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    :where(body) { background-color: #073B35; color: #FFFFFF; }
+    .reveal { transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1), transform 240ms cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; }
+    }
+  </style>
+</head>
+<body class="font-body bg-forest-green text-pure-white antialiased selection:bg-mint selection:text-dark-green">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-dark-green/95 border-b border-dark-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg h-20 flex items-center justify-between gap-4">
+      <a href="../option-c-home/Home.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+        <svg viewBox="0 0 40 44" class="w-8 h-9 shrink-0 text-pure-white" fill="none" aria-hidden="true">
+          <path d="M4 4H36M6 9H34" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+          <path d="M10 13V39H5M16 13V34H22V13M28 13V34H33V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <g class="text-mint">
+            <path d="M16 37H35" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"></path>
+          </g>
+          <path d="M16 41H36" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+        </svg>
+        <span class="flex flex-col leading-none">
+          <span class="font-headline text-title-md tracking-tight text-pure-white">AL-ASAR</span>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-mint">LAW FIRM</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+        <a href="../option-c-home/Home.html" class="font-label text-label-sm text-mint border-b-2 border-mint py-1 whitespace-nowrap">Home</a>
+        <a href="../option-c-about/About.html" class="font-label text-label-sm text-pure-white/85 hover:text-mint transition-colors duration-state-change whitespace-nowrap">About</a>
+        <a href="../option-c-expertise/Expertise.html" class="font-label text-label-sm text-pure-white/85 hover:text-mint transition-colors duration-state-change whitespace-nowrap">Expertise</a>
+        <a href="../option-c-team/Team.html" class="font-label text-label-sm text-pure-white/85 hover:text-mint transition-colors duration-state-change whitespace-nowrap">Team</a>
+        <a href="../option-c-credentials/Credentials.html" class="font-label text-label-sm text-pure-white/85 hover:text-mint transition-colors duration-state-change whitespace-nowrap">Credentials</a>
+        <a href="../option-c-insights/Insights.html" class="font-label text-label-sm text-pure-white/85 hover:text-mint transition-colors duration-state-change whitespace-nowrap">Insights</a>
+        <a href="../option-c-contact/Contact.html" class="font-label text-label-sm text-pure-white/85 hover:text-mint transition-colors duration-state-change whitespace-nowrap">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <details class="relative group">
+          <summary aria-label="Select language" class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-sm bg-forest-green border border-dark-outline-variant text-pure-white hover:border-mint hover:text-mint transition-colors duration-state-change font-mono text-label-sm uppercase tracking-wider select-none">
+            <svg viewBox="0 0 20 20" class="w-4 h-4 text-mint shrink-0" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M2.5 10H17.5M10 2.5C12 4.8 13 7.3 13 10C13 12.7 12 15.2 10 17.5M10 2.5C8 4.8 7 7.3 7 10C7 12.7 8 15.2 10 17.5" stroke="currentColor" stroke-width="1.5"></path>
+            </svg>
+            <span>EN</span>
+            <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 text-mint transition-transform duration-150 group-open:rotate-180" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path>
+            </svg>
+          </summary>
+          <div class="absolute right-0 mt-2 w-44 rounded-sm bg-dark-green border border-dark-outline-variant shadow-xl py-1 z-50" role="menu" aria-label="Language options">
+            <span class="flex items-center justify-between px-4 py-2.5 bg-mint/15 text-mint font-mono text-label-sm font-medium" role="menuitem" aria-current="true">
+              <span>English · EN</span>
+              <span aria-hidden="true">✓</span>
+            </span>
+            <a href="../option-c-home-urdu/HomeUrdu.html" lang="ur" dir="rtl" class="flex items-center justify-between px-4 py-2.5 text-pure-white/90 hover:bg-forest-green hover:text-mint transition-colors font-mono text-label-sm" role="menuitem">
+              <span>اردو · UR</span>
+            </a>
+          </div>
+        </details>
+
+        <button type="button" data-menu-open aria-label="Open index menu" class="inline-flex lg:hidden items-center gap-2 min-h-[44px] px-4 py-2 rounded-sm bg-mint text-dark-green font-label text-label-lg hover:bg-pure-white transition-colors duration-state-change shrink-0">
+          <span>Menu</span>
+          <span aria-hidden="true" class="font-mono">=</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Band (#073B35 Full-Width Banner) -->
+    <section class="relative bg-forest-green text-pure-white overflow-hidden">
+      <div class="relative min-h-[560px] md:min-h-[620px] flex flex-col justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCalHUO8vnXtYoN6kGX6EeqZ-TEEx1xYHyaDx3VNVQX4ARU5jD25k-_arLDZpY1c7oELECUityhn2Pt2YuE5LMRxXbjjvbQ3udH1Vs08og-QWzAdgdCFEmX_12WXB-Sd-dlTvKKzDT54YXX66CJp_zOFgRc30Z5VWAoz7JKQT9D8j25duTHEL_E-MdGMrUM2p8bN2vikb13hqsoCyIIJvILi30cv7MtOFJd3tE0P3DKoLths0LZUVfPxbm0tS0U17qAdfk" alt="Al-Asar Law Firm architectural chambers" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="e128562f61bd7a8d===../../images/hero_office_architecture.jpg">
+        <div class="absolute inset-0 bg-dark-green/85" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto w-full px-page-margin md:px-10 lg:px-page-margin-lg py-16 md:py-24">
+          <div class="max-w-3xl flex flex-col gap-6">
+            <p class="font-mono text-label-sm uppercase text-mint tracking-widest">MANDI BAHAUDDIN, PK · INDEPENDENT LEGAL PRACTICE</p>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-pure-white">
+              Legal counsel.<br>Clear direction.
+            </h1>
+
+            <p class="text-body-lg text-pure-white/90 max-w-2xl">
+              Your rights matter. Practical, disciplined representation across civil, criminal, family, and corporate matters led by Advocate Ali Hassan Nawab Sipra.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="../option-c-contact/Contact.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-sm bg-mint text-dark-green font-label text-label-lg hover:bg-pure-white transition-colors duration-state-change">
+                <span>Get in touch</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#practice-areas" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-sm border border-dark-outline bg-dark-green/60 text-pure-white font-label text-label-lg hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span>Explore our expertise</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE FIRM (#F4F2EA) -->
+    <section class="bg-off-white text-charcoal py-section-sm md:py-section reveal">
+      <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-3">
+          <p class="font-mono text-label-sm uppercase text-forest-green">THE FIRM</p>
+        </div>
+        <div class="lg:col-span-9 space-y-6">
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-charcoal max-w-3xl">
+            Legal matters are complex. Getting the right guidance shouldn’t be.
+          </h2>
+          <p class="text-body-lg text-light-on-surface-variant max-w-2xl">
+            At Al-Asar Law Firm, every file begins with a candid assessment of facts, statutory remedies, and realistic timelines—so clients walk into District and High Courts with complete clarity.
+          </p>
+          <a href="../option-c-about/About.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-dark-green text-pure-white font-label text-label-lg hover:bg-forest-green transition-colors duration-state-change">
+            <span>About the firm</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE AREAS (#073B35 Accordion) -->
+    <section id="practice-areas" class="bg-forest-green text-pure-white py-section-sm md:py-section reveal">
+      <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b border-dark-outline-variant">
+          <div class="space-y-2">
+            <p class="font-mono text-label-sm uppercase text-mint">PRACTICE AREAS</p>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-pure-white">Areas of expertise.</h2>
+          </div>
+          <a href="../option-c-expertise/Expertise.html" class="inline-flex items-center gap-2 font-label text-label-lg text-mint hover:underline shrink-0">
+            <span>View all practice areas</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="divide-y divide-dark-outline-variant relative" data-accordion>
+          <!-- Row 1 (Expanded by default) -->
+          <div class="py-6 group transition-colors duration-state-change hover:bg-dark-surface-container/40 px-2 -mx-2 rounded-sm" data-expertise-row data-legislation-img="../../images/banner_practice_areas.jpg" data-legislation-label="CPC · SPECIFIC RELIEF ACT">
+            <button type="button" data-accordion-trigger aria-expanded="true" class="w-full flex items-center justify-between gap-4 text-left py-2">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white group-hover:text-mint transition-colors duration-state-change">Civil Litigation</span>
+              <span class="font-mono text-title-lg text-mint shrink-0" data-accordion-icon>−</span>
+            </button>
+            <div data-accordion-panel class="pt-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+              <p class="md:col-span-8 text-body-md text-pure-white/85">
+                Property title disputes, specific performance, injunctions, declarations, rent proceedings, and civil appeals before Civil Courts and the High Court.
+              </p>
+              <div class="md:col-span-4 md:text-right">
+                <a href="../option-c-contact/Contact.html" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-sm hover:bg-pure-white transition-colors duration-state-change">
+                  <span>Discuss this matter</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="py-6 group transition-colors duration-state-change hover:bg-dark-surface-container/40 px-2 -mx-2 rounded-sm" data-expertise-row data-legislation-img="../../images/banner_legal_insights.jpg" data-legislation-label="PPC · CRPC BAIL">
+            <button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-4 text-left py-2">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white group-hover:text-mint transition-colors duration-state-change">Criminal Litigation</span>
+              <span class="font-mono text-title-lg text-mint shrink-0" data-accordion-icon>+</span>
+            </button>
+            <div data-accordion-panel class="hidden pt-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+              <p class="md:col-span-8 text-body-md text-pure-white/85">
+                Pre-arrest and post-arrest bail petitions, trial defense, criminal revisions, quashment petitions, and appellate advocacy.
+              </p>
+              <div class="md:col-span-4 md:text-right">
+                <a href="../option-c-contact/Contact.html" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-sm hover:bg-pure-white transition-colors duration-state-change">
+                  <span>Discuss this matter</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="py-6 group transition-colors duration-state-change hover:bg-dark-surface-container/40 px-2 -mx-2 rounded-sm" data-expertise-row data-legislation-img="../../images/hero_office_architecture.jpg" data-legislation-label="FAMILY COURTS ACT">
+            <button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-4 text-left py-2">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white group-hover:text-mint transition-colors duration-state-change">Family Matters</span>
+              <span class="font-mono text-title-lg text-mint shrink-0" data-accordion-icon>+</span>
+            </button>
+            <div data-accordion-panel class="hidden pt-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+              <p class="md:col-span-8 text-body-md text-pure-white/85">
+                Dissolution of marriage, khula, dower recovery, child custody, guardianship, and maintenance proceedings handled with discretion.
+              </p>
+              <div class="md:col-span-4 md:text-right">
+                <a href="../option-c-contact/Contact.html" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-sm hover:bg-pure-white transition-colors duration-state-change">
+                  <span>Discuss this matter</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="py-6 group transition-colors duration-state-change hover:bg-dark-surface-container/40 px-2 -mx-2 rounded-sm" data-expertise-row data-legislation-img="../../images/banner_credentials.jpg" data-legislation-label="COMPANIES ACT · ITO 2001">
+            <button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-4 text-left py-2">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white group-hover:text-mint transition-colors duration-state-change">Tax &amp; Corporate Practice</span>
+              <span class="font-mono text-title-lg text-mint shrink-0" data-accordion-icon>+</span>
+            </button>
+            <div data-accordion-panel class="hidden pt-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+              <p class="md:col-span-8 text-body-md text-pure-white/85">
+                Commercial contracts, partnership deeds, regulatory compliance, and tax filings for local enterprises and individual proprietors.
+              </p>
+              <div class="md:col-span-4 md:text-right">
+                <a href="../option-c-contact/Contact.html" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-sm hover:bg-pure-white transition-colors duration-state-change">
+                  <span>Discuss this matter</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Cursor-Following Legislation Preview -->
+      <div id="expertise-cursor-preview" class="pointer-events-none fixed top-0 left-0 z-30 hidden lg:block opacity-0 transition-opacity duration-state-change w-64 bg-dark-green border border-mint/60 rounded-sm overflow-hidden" aria-hidden="true">
+        <img id="expertise-cursor-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCPa0Zu7c7bqu3p1KJozBsxLS6XeeSTAGbHprWDu-S0AeYuE4wNzuZmRupJlcbQIafqgWgEJMS883fKaUMmlHt3S7whOWvvOLrOqs8HiiS3icohdSYRmiU_NCEcCuSSJD9QBKjJHzmm-VD_RpCFw6OHhZB0ZGw--r9U5FNbnxUhSbrtd-u0TfTihUaK7gr1mpsE9JmiMBRfn0zBVt13T68P-KqT5ZpN0RLpCxQLWQWr34XNesbLSb9kfK-GvU799Uw" alt class="w-full h-36 object-cover" data-stitch-original-src="f6917c0830c2c1ba===../../images/banner_practice_areas.jpg">
+        <div class="px-3 py-2 bg-dark-green border-t border-dark-outline-variant flex items-center justify-between">
+          <span id="expertise-cursor-label" class="font-mono text-label-sm uppercase text-mint">CPC · SPECIFIC RELIEF ACT</span>
+          <span class="font-mono text-label-sm text-pure-white/80">↗</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET THE ADVOCATE (#F4F2EA) -->
+    <section class="bg-off-white text-charcoal py-section-sm md:py-section reveal">
+      <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <figure class="bg-soft-beige border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRlqkj4v5vaj2HPLBvH0SeVLE8cBK3p5xOBbGEb9qmw_Y2Sf_ZMimSTz9uQr-CTgAKDavKrQXdsvH63xY97DW1FIr8YbH5diqlQLA5yJ65X3tYrFvzksPGnQw5GzUMJ95xyvrGi8MRNkZ7Kx3NaKXv3mef0sGBHdEG1g-uiV79TSzkgP7uk_ditiCefnOJRdev7pMyPbl-Bvs6JdhA7pyJH1C-6xhVQFygq06tTUGmNxOuC8hPUK0vtMRyLnT6-ECsMNZ8Ql4T" alt="Advocate Ali Hassan Nawab Sipra" class="w-full aspect-[4/5] object-cover object-top" data-stitch-original-src="e26cbf2ea348ec10===../../images/advocate_ali_hassan_portrait.jpg">
+          </figure>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <p class="font-mono text-label-sm uppercase text-forest-green">MEET THE ADVOCATE</p>
+          <div class="space-y-1">
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-charcoal">Ali Hassan Nawab Sipra</h2>
+            <p class="font-mono text-mono-md text-light-on-surface-variant">ADVOCATE HIGH COURT · FOUNDING PARTNER</p>
+          </div>
+          <p class="text-body-lg text-light-on-surface-variant max-w-2xl">
+            Leading Al-Asar Law Firm from Office 396 at District Courts Mandi Bahauddin, Advocate Ali Hassan Nawab Sipra combines thorough statutory preparation with clear, approachable client counsel.
+          </p>
+          <a href="../option-c-about/About.html" class="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-sm bg-dark-green text-pure-white font-label text-label-lg hover:bg-forest-green transition-colors duration-state-change">
+            <span>Meet the advocate</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS (Full-Bleed Background with Bottom-to-Top Gradient Fade) -->
+    <section class="relative overflow-hidden bg-dark-green text-pure-white py-section-sm md:py-section reveal">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk4powWS8sP6-hQo1pzUAQAVJ1OGEIn5uRrz3pHowgqxyu47SO7N0iNtc3wJSD1rfOjfkQfsFleN7bTBjQw0JPtF780kEqEruEmbNN3U5KYgc-ZfcHMg26yV2n3HuZa2JqbLPb_cQkN8jn-Te3G6C7sHxpr6F10eonQKg6cNbmhyTJr47ocRy6fpNbNIMyAR6ARUSPu2feV0Fa0TDXKAR99VQstsc2NkqWobguB93wN_CpsSaKaGsDSaJ0QQ0" alt="Punjab Bar Council and High Court enrollment record" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true" data-stitch-original-src="1e9647dc0d86526f===../../images/banner_credentials.jpg">
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(5, 44, 40, 0.98) 0%, rgba(5, 44, 40, 0.88) 55%, rgba(5, 44, 40, 0.72) 100%);" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="space-y-2">
+            <p class="font-mono text-label-sm uppercase text-mint">CREDENTIALS</p>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-pure-white">Professional credentials. Built on commitment.</h2>
+          </div>
+          <a href="../option-c-credentials/Credentials.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-lg hover:bg-pure-white transition-colors duration-state-change shrink-0">
+            <span>All credentials</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-7 bg-dark-green/85 border border-dark-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="p-6 md:p-8 space-y-4">
+              <p class="font-mono text-label-sm uppercase text-mint">HIGH COURT ENROLLMENT</p>
+              <h3 class="font-headline text-headline-md text-pure-white">Punjab Bar Council &amp; High Court Standing</h3>
+              <p class="text-body-md text-pure-white/85">Verified active license to represent clients across District Courts and the Honourable Lahore High Court, covering civil, criminal, family, and writ jurisdictions.</p>
+            </div>
+            <div class="bg-forest-green/90 border-t border-dark-outline-variant px-6 py-4 flex items-center justify-between text-pure-white">
+              <span class="font-mono text-label-sm uppercase text-mint">BAR ADMISSION</span>
+              <button type="button" data-preview-title="Punjab Bar Council &amp; High Court Standing" data-preview-body="Active enrollment with the Punjab Bar Council authorizing litigation across Civil, Criminal, Family, and Writ jurisdictions." class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-pure-white hover:text-mint"><span>View credential</span><span>↗</span></button>
+            </div>
+          </article>
+
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <article class="bg-dark-green/85 border border-dark-outline-variant rounded-sm overflow-hidden flex-1 flex flex-col justify-between">
+              <div class="p-6 space-y-2">
+                <p class="font-mono text-label-sm uppercase text-mint">DISTRICT BAR</p>
+                <h3 class="font-headline text-headline-sm text-pure-white">District Bar Association Mandi Bahauddin</h3>
+                <p class="text-body-sm text-pure-white/85">Active chambers at Office 396 near Lawyers Mini Club.</p>
+              </div>
+              <div class="bg-forest-green/90 border-t border-dark-outline-variant px-6 py-3.5 flex items-center justify-between text-pure-white">
+                <span class="font-mono text-label-sm uppercase text-mint">CHAMBERS</span>
+                <button type="button" data-preview-title="District Bar Association Mandi Bahauddin" data-preview-body="Registered chambers at Office 396, District Courts, near Lawyers Mini Club, Mandi Bahauddin." class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-pure-white hover:text-mint"><span>View</span><span>↗</span></button>
+              </div>
+            </article>
+
+            <article class="bg-dark-green/85 border border-dark-outline-variant rounded-sm overflow-hidden flex-1 flex flex-col justify-between">
+              <div class="p-6 space-y-2">
+                <p class="font-mono text-label-sm uppercase text-mint">TAX &amp; CORPORATE</p>
+                <h3 class="font-headline text-headline-sm text-pure-white">Tax &amp; Corporate Advisory</h3>
+                <p class="text-body-sm text-pure-white/85">Structured compliance, commercial drafting, and statutory filings.</p>
+              </div>
+              <div class="bg-forest-green/90 border-t border-dark-outline-variant px-6 py-3.5 flex items-center justify-between text-pure-white">
+                <span class="font-mono text-label-sm uppercase text-mint">ADVISORY</span>
+                <button type="button" data-preview-title="Tax &amp; Corporate Advisory" data-preview-body="Full-scope advisory covering partnership deeds, commercial contracts, and FBR tax compliance." class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-pure-white hover:text-mint"><span>View</span><span>↗</span></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE TEAM (#F4F2EA 4-Column Grid) -->
+    <section class="bg-off-white text-charcoal py-section-sm md:py-section reveal">
+      <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="space-y-2">
+            <p class="font-mono text-label-sm uppercase text-forest-green">THE TEAM</p>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-charcoal">Advocates at Al-Asar.</h2>
+          </div>
+          <a href="../option-c-team/Team.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-dark-green text-pure-white font-label text-label-lg hover:bg-forest-green transition-colors duration-state-change shrink-0">
+            <span>Meet the team</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-soft-beige border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANrgHP5zbPTiS3OXeKDEZQQNSAmZIyEL6SSKX6HUGaCO50-rCYJsQq_E0aGsoX_WGO0TEYOY_fvdCYyWXy-JoMxjnz-qtXwsqrSYvlMbSjMsXT3ZBig64AKt95BDR9wyzc-c4YJsgxbjVqKZqpn44Fy7kWJupKX28Vtk_blMIopz5HH0BoM0lM_UoeqQd355nXYOuH6NM7H6cQWFhELcOrbLO6dJEm1NKC42DOzIeJIsElLL-CoZ_GXg" alt="Ali Hassan Nawab Sipra" class="w-full aspect-square object-cover object-top" data-stitch-original-src="7436d00df4c0f20b===../../images/team_ali_hassan.jpg">
+            <div class="p-4 space-y-1">
+              <h3 class="font-headline text-title-md text-charcoal">Ali Hassan Nawab Sipra</h3>
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">Advocate High Court</p>
+            </div>
+          </article>
+          <article class="bg-soft-beige border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0TLklgkdBeY6qxgVX7v1jD9pMj4yYHAi-e9tWieLCJ5Qyo2kMHr94d-KNeEACW-Cc_4CFHFuSkWWZeHs0bcXp55FLEsD0Ez89PUO-Hu0dYl2tJ8x9H-vsgnyzB88qGlc6O8vh97KMS_2NWyMCGu6_45qUVvBUUuPNf282gwxO7PzhISmuZC_9cqEWfgBEeqcYvFYu7p1ghjQDl-4uyCO-NvJNNdA37KIgajTJzzC2b5cbSgYcB9xhq26c" alt="Tayyab Bloch" class="w-full aspect-square object-cover object-top" data-stitch-original-src="7be83c38e59ab668===../../images/team_tayyab_bloch.jpg">
+            <div class="p-4 space-y-1">
+              <h3 class="font-headline text-title-md text-charcoal">Tayyab Bloch</h3>
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">Associate Advocate</p>
+            </div>
+          </article>
+          <article class="bg-soft-beige border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQROb4A-FQreE3PWwJIm6LqA31cHbQkT3Bw7lM2u89Xx8gej6Om9KdtS9JeAyubMBAIVcj2JPnWCZ_RHHzZge2UhVUiOE68ToCUz0JEP3vpxBOG5eBU79iPxnWfIXDRVDNZHcP48IHg7j2tTU0MK2xlN73P3wFlBXTlyawlxaPQBkW22C_l_dodNXPstOm_hnjJw5WX6TnirjkhRWTOZqnHf1IWelDkC3M3e5KxBLSdrjdf5fnAzdjARPoGg" alt="Kainat Gondal" class="w-full aspect-square object-cover object-top" data-stitch-original-src="da34571a0c028d04===../../images/team_kainat_gondal.jpg">
+            <div class="p-4 space-y-1">
+              <h3 class="font-headline text-title-md text-charcoal">Kainat Gondal</h3>
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">Associate Advocate</p>
+            </div>
+          </article>
+          <article class="bg-soft-beige border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs7mgewkhEgqc69yG-RUyJTRGrbGVi298HIQOKnjpHkZ2sPFO0m3UY73cFaBgyPOprgbLd2f1WUxqUhtc77LOKaTNbkLCC-tgYuuP-lUHnkktqnj-MQEdXx91sR5JOzfF375HlzOZKkikrHW_0Va0uuFwSVL35C1oXx2Zb6-vx_TuqWDe9tdKB9CkwygyY6KcfxuIkfYfoJukNrUlMFg5rG0r8V4bCyV2HTcTvCNaAYWCIGxp-Ct8zWiUxccg" alt="Madiha Zubair Gondal" class="w-full aspect-square object-cover object-top" data-stitch-original-src="701778cb1b6ef2f5===../../images/team_madiha_gondal.jpg">
+            <div class="p-4 space-y-1">
+              <h3 class="font-headline text-title-md text-charcoal">Madiha Zubair Gondal</h3>
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">Associate Advocate</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS (#E9E5DA 3-Column Editorial Grid) -->
+    <section class="bg-soft-beige text-charcoal py-section-sm md:py-section reveal">
+      <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="space-y-2">
+            <p class="font-mono text-label-sm uppercase text-forest-green">QANOONI MALOOMAT · LEGAL INSIGHTS</p>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-charcoal">Law, Demystified.</h2>
+          </div>
+          <a href="../option-c-insights/Insights.html" class="inline-flex items-center gap-2 font-label text-label-lg text-forest-green hover:underline shrink-0">
+            <span>All insights</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-off-white border border-light-outline-variant rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">PROPERTY LAW</p>
+              <h3 class="font-headline text-headline-sm text-charcoal">Verifying Land Title &amp; Mutation Records Before Purchase</h3>
+              <p class="text-body-sm text-light-on-surface-variant">Essential revenue-record checks in Mandi Bahauddin to prevent disputed transfers.</p>
+            </div>
+            <a href="../option-c-insights/Insights.html" class="inline-flex items-center gap-2 font-label text-label-lg text-forest-green hover:underline">
+              <span>Read note</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="bg-off-white border border-light-outline-variant rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">CRIMINAL PROCEDURE</p>
+              <h3 class="font-headline text-headline-sm text-charcoal">Pre-Arrest Bail: Statutory Grounds &amp; First Hearing Preparation</h3>
+              <p class="text-body-sm text-light-on-surface-variant">How timely documentation shapes protective bail proceedings before Sessions Courts.</p>
+            </div>
+            <a href="../option-c-insights/Insights.html" class="inline-flex items-center gap-2 font-label text-label-lg text-forest-green hover:underline">
+              <span>Read note</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="bg-off-white border border-light-outline-variant rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <p class="font-mono text-label-sm uppercase text-light-on-surface-variant">FAMILY LAW</p>
+              <h3 class="font-headline text-headline-sm text-charcoal">Maintenance &amp; Custody Timelines in Family Courts</h3>
+              <p class="text-body-sm text-light-on-surface-variant">A plain-spoken overview of interim relief and evidentiary hearings.</p>
+            </div>
+            <a href="../option-c-insights/Insights.html" class="inline-flex items-center gap-2 font-label text-label-lg text-forest-green hover:underline">
+              <span>Read note</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET IN TOUCH Mint CTA Band (#A9E5C9) -->
+    <section class="bg-mint text-dark-green py-section-sm md:py-section reveal">
+      <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-7 space-y-6">
+          <p class="font-mono text-label-sm uppercase text-dark-green">GET IN TOUCH</p>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-dark-green">Let’s talk about your legal matter.</h2>
+          <p class="text-body-lg text-dark-green/90">Free consultations may be available for deserving clients.</p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="tel:03187164200" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-sm bg-dark-green text-pure-white font-label text-label-lg hover:bg-forest-green transition-colors duration-state-change">
+              <span>Call</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://wa.me/923187164200" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-sm bg-dark-green text-pure-white font-label text-label-lg hover:bg-forest-green transition-colors duration-state-change">
+              <span>WhatsApp</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="../option-c-contact/Contact.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-sm bg-pure-white text-dark-green font-label text-label-lg hover:bg-off-white transition-colors duration-state-change">
+              <span>Contact page</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-2 font-body text-body-md text-dark-green">
+          <p class="font-mono text-mono-md">03187164200</p>
+          <p>Hassaniprince77@gmail.com</p>
+          <p>Office 396, District Courts, near Lawyers Mini Club, Mandi Bahauddin, Pakistan.</p>
+          <p class="font-mono text-label-sm uppercase pt-1">Monday–Saturday, 9 AM–4 PM / Sunday closed</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep Green Footer (#052C28) -->
+  <footer class="bg-dark-green text-pure-white pt-10 pb-8">
+    <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg">
+      <div class="flex items-center justify-between pb-8 border-b border-dark-outline-variant font-mono text-label-sm uppercase">
+        <span class="text-mint">INDEPENDENT LEGAL PRACTICE</span>
+        <a href="#" class="text-pure-white hover:text-mint">BACK TO TOP ↑</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-12">
+        <div>
+          <a href="../option-c-home/Home.html" class="inline-flex items-center gap-3 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+            <svg viewBox="0 0 40 44" class="w-9 h-10 shrink-0 text-pure-white" fill="none" aria-hidden="true">
+              <path d="M4 4H36M6 9H34" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+              <path d="M10 13V39H5M16 13V34H22V13M28 13V34H33V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"></path>
+              <g class="text-mint">
+                <path d="M16 37H35" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"></path>
+              </g>
+              <path d="M16 41H36" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+            </svg>
+            <span class="flex flex-col leading-none">
+              <span class="font-headline text-title-md tracking-tight text-pure-white">AL-ASAR</span>
+              <span class="font-mono text-[10px] tracking-widest uppercase text-mint">LAW FIRM</span>
+            </span>
+          </a>
+          <p class="font-headline text-title-lg text-pure-white">Advocate Ali Hassan Nawab Sipra</p>
+          <p class="text-body-sm text-pure-white/75 mt-2">Al-Asar Law Firm · Mandi Bahauddin</p>
+        </div>
+        <div>
+          <p class="font-mono text-label-sm uppercase text-mint mb-3">NAVIGATION</p>
+          <ul class="space-y-2 text-body-sm text-pure-white/85">
+            <li><a href="../option-c-home/Home.html" class="hover:text-mint">Home</a></li>
+            <li><a href="../option-c-about/About.html" class="hover:text-mint">About</a></li>
+            <li><a href="../option-c-expertise/Expertise.html" class="hover:text-mint">Expertise</a></li>
+            <li><a href="../option-c-team/Team.html" class="hover:text-mint">Team</a></li>
+            <li><a href="../option-c-credentials/Credentials.html" class="hover:text-mint">Credentials</a></li>
+            <li><a href="../option-c-insights/Insights.html" class="hover:text-mint">Insights</a></li>
+            <li><a href="../option-c-contact/Contact.html" class="hover:text-mint">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-mono text-label-sm uppercase text-mint mb-3">PRACTICE AREAS</p>
+          <ul class="space-y-2 text-body-sm text-pure-white/85">
+            <li><a href="../option-c-expertise/Expertise.html" class="hover:text-mint">Civil Litigation</a></li>
+            <li><a href="../option-c-expertise/Expertise.html" class="hover:text-mint">Criminal Litigation</a></li>
+            <li><a href="../option-c-expertise/Expertise.html" class="hover:text-mint">Family Matters</a></li>
+            <li><a href="../option-c-expertise/Expertise.html" class="hover:text-mint">Tax &amp; Corporate</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-mono text-label-sm uppercase text-mint mb-3">CONTACT</p>
+          <div class="space-y-2 text-body-sm text-pure-white/85">
+            <p>03187164200</p>
+            <p>Hassaniprince77@gmail.com</p>
+            <p>Office 396, District Courts, Mandi Bahauddin</p>
+            <p class="pt-1 flex gap-4 text-mint">
+              <a href="#" class="hover:underline">LinkedIn ↗</a>
+              <a href="#" class="hover:underline">Facebook ↗</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant Mint Wordmark with Architectural Pillar Logo -->
+      <div class="py-6 border-t border-b border-dark-outline-variant overflow-hidden flex items-center gap-5 md:gap-8">
+        <svg viewBox="0 0 40 44" class="w-16 h-20 md:w-28 md:h-32 shrink-0 text-pure-white" fill="none" aria-hidden="true">
+          <path d="M4 4H36M6 9H34" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+          <path d="M10 13V39H5M16 13V34H22V13M28 13V34H33V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <g class="text-mint">
+            <path d="M16 37H35" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"></path>
+          </g>
+          <path d="M16 41H36" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"></path>
+        </svg>
+        <p class="font-display font-extrabold text-[15vw] md:text-[12vw] leading-none tracking-tighter text-mint select-none">AL-ASAR</p>
+      </div>
+
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-label-sm text-pure-white/75">
+        <span>AL-ASAR LAW FIRM · MANDI BAHAUDDIN</span>
+        <div class="flex items-center gap-6">
+          <button type="button" data-preview-title="Privacy Notice" data-preview-body="Client enquiries submitted to Al-Asar Law Firm are treated with strict professional confidentiality and used solely to respond to your legal matter." class="hover:text-mint">Privacy</button>
+          <button type="button" data-preview-title="Legal Disclaimer" data-preview-body="Information on this website is for general informational purposes only and does not constitute formal legal advice or establish an advocate-client relationship." class="hover:text-mint">Legal disclaimer</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Index Menu Overlay -->
+  <div id="index-menu" class="fixed inset-0 z-50 hidden bg-dark-green text-pure-white overflow-y-auto" role="dialog" aria-modal="true" aria-label="Site index">
+    <div class="max-w-[1440px] mx-auto px-page-margin md:px-10 lg:px-page-margin-lg py-8 min-h-full flex flex-col justify-between gap-10">
+      <div class="flex items-center justify-between pb-6 border-b border-dark-outline-variant">
+        <span class="font-mono text-label-sm uppercase text-mint">AL-ASAR / INDEX</span>
+        <button type="button" data-menu-close class="min-h-[44px] px-4 py-2 rounded-sm bg-mint text-dark-green font-label text-label-lg hover:bg-pure-white">Close ×</button>
+      </div>
+      <nav aria-label="Index menu" class="divide-y divide-dark-outline-variant">
+        <a href="../option-c-home/Home.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">Home</span><span class="text-mint">↗</span></a>
+        <a href="../option-c-about/About.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">About</span><span class="text-mint">↗</span></a>
+        <a href="../option-c-expertise/Expertise.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">Expertise</span><span class="text-mint">↗</span></a>
+        <a href="../option-c-team/Team.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">Team</span><span class="text-mint">↗</span></a>
+        <a href="../option-c-credentials/Credentials.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">Credentials</span><span class="text-mint">↗</span></a>
+        <a href="../option-c-insights/Insights.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">Insights</span><span class="text-mint">↗</span></a>
+        <a href="../option-c-contact/Contact.html" class="py-4 flex items-center justify-between hover:text-mint"><span class="font-headline text-headline-md">Contact</span><span class="text-mint">↗</span></a>
+      </nav>
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-dark-outline-variant">
+        <div class="flex flex-wrap gap-3">
+          <a href="tel:03187164200" class="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-lg">Call ↗</a>
+          <a href="https://wa.me/923187164200" class="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-sm bg-mint text-dark-green font-label text-label-lg">WhatsApp ↗</a>
+        </div>
+        <span class="font-mono text-label-sm text-pure-white/75">OFFICE 396 · MANDI BAHAUDDIN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-dark-green/80 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="bg-off-white text-charcoal border border-light-outline-variant rounded-sm max-w-xl w-full p-6 md:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-light-outline-variant">
+        <div>
+          <p class="font-mono text-label-sm uppercase text-forest-green mb-1">DOCUMENT PREVIEW</p>
+          <h2 id="preview-modal-title" class="font-headline text-headline-md text-charcoal">Title</h2>
+        </div>
+        <button type="button" data-preview-close class="min-h-[44px] px-4 py-2 rounded-sm bg-dark-green text-pure-white font-label text-label-lg">Close ×</button>
+      </div>
+      <p id="preview-modal-body" class="text-body-md text-light-on-surface-variant"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const menu = document.getElementById('index-menu');
+      document.querySelectorAll('[data-menu-open]').forEach(btn => btn.addEventListener('click', () => menu.classList.remove('hidden')));
+      document.querySelectorAll('[data-menu-close]').forEach(btn => btn.addEventListener('click', () => menu.classList.add('hidden')));
+
+      const modal = document.getElementById('preview-modal');
+      const modalTitle = document.getElementById('preview-modal-title');
+      const modalBody = document.getElementById('preview-modal-body');
+      document.querySelectorAll('[data-preview-title]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalTitle.textContent = btn.getAttribute('data-preview-title');
+          modalBody.textContent = btn.getAttribute('data-preview-body');
+          modal.classList.remove('hidden');
+        });
+      });
+      document.querySelectorAll('[data-preview-close]').forEach(btn => btn.addEventListener('click', () => modal.classList.add('hidden')));
+
+      document.querySelectorAll('[data-accordion-trigger]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panel = trigger.parentElement.querySelector('[data-accordion-panel]');
+          const icon = trigger.querySelector('[data-accordion-icon]');
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          panel.classList.toggle('hidden', expanded);
+          icon.textContent = expanded ? '+' : '−';
+        });
+      });
+
+      const cursorPreview = document.getElementById('expertise-cursor-preview');
+      const cursorImg = document.getElementById('expertise-cursor-img');
+      const cursorLabel = document.getElementById('expertise-cursor-label');
+      const expertiseRows = Array.from(document.querySelectorAll('[data-expertise-row]'));
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (cursorPreview && cursorImg && cursorLabel && expertiseRows.length && finePointer && !reducedMotion) {
+        expertiseRows.forEach(row => {
+          row.addEventListener('mouseenter', () => {
+            const img = row.getAttribute('data-legislation-img');
+            const label = row.getAttribute('data-legislation-label');
+            if (img) cursorImg.src = img;
+            if (label) cursorLabel.textContent = label;
+            cursorPreview.classList.remove('opacity-0');
+            cursorPreview.classList.add('opacity-100');
+          });
+          row.addEventListener('mousemove', (e) => {
+            cursorPreview.style.transform = 'translate3d(' + (e.clientX + 20) + 'px, ' + (e.clientY - 40) + 'px, 0)';
+          });
+          row.addEventListener('mouseleave', () => {
+            cursorPreview.classList.remove('opacity-100');
+            cursorPreview.classList.add('opacity-0');
+          });
+        });
+      }
+
+      if (expertiseRows.length && !reducedMotion) {
+        const updateActiveRowOnScroll = () => {
+          const mid = window.innerHeight * 0.45;
+          let activeRow = null;
+          let minDist = Infinity;
+          expertiseRows.forEach(row => {
+            const rect = row.getBoundingClientRect();
+            const dist = Math.abs(rect.top + rect.height / 2 - mid);
+            if (rect.top < window.innerHeight && rect.bottom > 0 && dist < minDist) {
+              minDist = dist;
+              activeRow = row;
+            }
+          });
+          expertiseRows.forEach(row => {
+            const isActive = row === activeRow;
+            row.classList.toggle('bg-dark-surface-container/60', isActive);
+            row.classList.toggle('border-l-2', isActive);
+            row.classList.toggle('border-mint', isActive);
+          });
+          if (activeRow && cursorImg && cursorLabel && cursorPreview && cursorPreview.classList.contains('opacity-0')) {
+            const img = activeRow.getAttribute('data-legislation-img');
+            const label = activeRow.getAttribute('data-legislation-label');
+            if (img) cursorImg.src = img;
+            if (label) cursorLabel.textContent = label;
+          }
+        };
+        window.addEventListener('scroll', updateActiveRowOnScroll, { passive: true });
+      }
+
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        els.forEach(el => io.observe(el));
+      } else {
+        els.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+
+
+</body></html>

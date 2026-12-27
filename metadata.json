@@ -1,0 +1,6 @@
+{
+  "name": "Al-Asar Law Firm",
+  "description": "Independent legal practice at District Courts, Mandi Bahauddin led by Advocate Ali Hassan Nawab Sipra, offering civil, criminal, family, and corporate counsel in English and Urdu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

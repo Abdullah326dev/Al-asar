@@ -1,0 +1,81 @@
+// Optimized responsive WebP image assets (one unique photo per section, zero repeats)
+// Each entry supplies desktop and mobile variants plus intrinsic dimensions to prevent layout shift (CLS).
+export const ASSETS = Object.freeze({
+  homeHero: {
+    src: '/images/hero-chambers.webp',
+    srcset: '/images/hero-chambers-640w.webp 640w, /images/hero-chambers.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  advocateNawabHassanPortrait: {
+    src: '/images/advocate-nawab-hassan-sipra.webp',
+    srcset: '/images/advocate-nawab-hassan-sipra-480w.webp 480w, /images/advocate-nawab-hassan-sipra.webp 896w',
+    sizes: '(max-width: 1023px) 100vw, 42vw',
+    width: 896,
+    height: 1200,
+  },
+  homeCredentialsBg: {
+    src: '/images/home-credentials.webp',
+    srcset: '/images/home-credentials-640w.webp 640w, /images/home-credentials.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  aboutChambersDesk: {
+    src: '/images/about-chambers-desk.webp',
+    srcset: '/images/about-chambers-desk-640w.webp 640w, /images/about-chambers-desk.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 42vw',
+    width: 1200,
+    height: 896,
+  },
+  expertiseCivil: {
+    src: '/images/expertise-civil.webp',
+    srcset: '/images/expertise-civil-640w.webp 640w, /images/expertise-civil.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 42vw',
+    width: 1200,
+    height: 670,
+  },
+  expertiseCriminal: {
+    src: '/images/expertise-criminal.webp',
+    srcset: '/images/expertise-criminal-640w.webp 640w, /images/expertise-criminal.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 42vw',
+    width: 1200,
+    height: 670,
+  },
+  expertiseFamily: {
+    src: '/images/expertise-family.webp',
+    srcset: '/images/expertise-family-640w.webp 640w, /images/expertise-family.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 42vw',
+    width: 1200,
+    height: 896,
+  },
+  expertiseCorporate: {
+    src: '/images/expertise-corporate.webp',
+    srcset: '/images/expertise-corporate-640w.webp 640w, /images/expertise-corporate.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 42vw',
+    width: 1200,
+    height: 896,
+  },
+  credentialsArchiveFolio: {
+    src: '/images/credentials-archive.webp',
+    srcset: '/images/credentials-archive-640w.webp 640w, /images/credentials-archive.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 58vw',
+    width: 1200,
+    height: 670,
+  },
+  contactCourthouse: {
+    src: '/images/contact-courthouse.webp',
+    srcset: '/images/contact-courthouse-640w.webp 640w, /images/contact-courthouse.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  insightsPropertyRecords: {
+    src: '/images/insights-property.webp',
+    srcset: '/images/insights-property-640w.webp 640w, /images/insights-property.webp 1200w',
+    sizes: '(max-width: 1023px) 100vw, 58vw',
+    width: 1200,
+    height: 670,
+  },
+});
