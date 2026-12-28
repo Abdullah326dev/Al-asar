@@ -230,7 +230,7 @@ function navigate(nextRoute, anchorId = null) {
     } else {
       instantScrollTo(0);
     }
-  });
+  }, state.lang);
 }
 
 function changeLanguage(nextLang) {
@@ -244,7 +244,7 @@ function changeLanguage(nextLang) {
   triggerRouteLoader(() => {
     renderShell();
     document.getElementById('lang-toggle-btn')?.focus({ preventScroll: true });
-  });
+  }, state.lang);
 }
 
 function openDrawer() {
