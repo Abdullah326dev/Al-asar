@@ -387,42 +387,32 @@ export function renderHomePage(lang, activePracticeId) {
   const homeInsights = INSIGHT_ARTICLES.slice(0, 3);
 
   return `<main>
-    <!-- Hero Banner — Centered Copy Directly On Scroll-Expanding Pinned Chambers Image -->
-    <section id="home-hero" class="hero-track">
-      <div class="hero-sticky">
-        <div class="hero-bg hero-expand-frame" id="hero-media-frame" aria-hidden="true">
-          ${safeImageHtml({ src: ASSETS.homeHero, alt: isUrdu ? 'الاثر لاء فرم منڈی بہاؤالدین کے چیمبرز' : 'Al-Asar Law Firm chambers in Mandi Bahauddin', ariaHidden: true, priority: true })}
-          <div class="hero-frame-scrim" aria-hidden="true"></div>
-        </div>
-
-        <div class="hero-center-stage">
-          <div class="container">
-            <div class="hero-content hero-content-centered hero-enter stack-md" id="hero-copy-block">
-              <p class="kicker kicker-mint reveal hero-d1">
-                ${isUrdu ? 'آفس 396، ڈسٹرکٹ کورٹس · منڈی بہاؤالدین' : 'Office 396, District Courts · Mandi Bahauddin'}
-              </p>
-              <h1 class="display-xl text-balance reveal hero-d2">
-                ${isUrdu ? 'منڈی بہاؤالدین میں قانونی نمائندگی۔' : 'Legal representation in Mandi Bahauddin.'}
-              </h1>
-              <p class="body-lg text-muted-dark reveal hero-d3 hero-lead-centered">
-                ${isUrdu
-                  ? 'ایڈووکیٹ نواب حسن سپرا کی قیادت میں دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ مقدمات۔'
-                  : 'Civil, criminal, family, and tax and corporate counsel led by Advocate Nawab Hassan Sipra.'}
-              </p>
-              <div class="btn-row btn-row-centered reveal hero-d4" style="padding-top:4px;">
-                <button type="button" data-nav="contact" class="btn btn-mint">
-                  <span>${isUrdu ? 'رابطہ کریں' : 'Get in touch'}</span>
-                  <span class="hover-arrow" aria-hidden="true">${arrow}</span>
-                </button>
-                <a href="#practice-areas" data-scroll="#practice-areas" class="btn btn-outline-dark">
-                  <span>${isUrdu ? 'ہماری مہارت دیکھیں' : 'Explore our expertise'}</span>
-                  <span class="hover-arrow-down" aria-hidden="true">↓</span>
-                </a>
-              </div>
-            </div>
+    <section id="home-hero" class="chambers-hero">
+      <div class="container chambers-hero-grid">
+        <div class="chambers-hero-copy">
+          <p class="chambers-hero-location">${isUrdu ? 'آفس 396، ڈسٹرکٹ کورٹس · منڈی بہاؤالدین' : 'Office 396, District Courts · Mandi Bahauddin'}</p>
+          <h1 class="chambers-hero-title">${isUrdu ? 'منڈی بہاؤالدین میں قانونی نمائندگی۔' : 'Legal representation in Mandi Bahauddin.'}</h1>
+          <p class="chambers-hero-lead">${isUrdu ? 'ایڈووکیٹ نواب حسن سپرا کی قیادت میں دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ مقدمات۔' : 'Civil, criminal, family, and tax and corporate counsel led by Advocate Nawab Hassan Sipra.'}</p>
+          <div class="chambers-hero-actions">
+            <button type="button" data-nav="contact" class="btn btn-dark">
+              <span>${isUrdu ? 'رابطہ کریں' : 'Get in touch'}</span>
+              <span aria-hidden="true">${arrow}</span>
+            </button>
+            <a href="#practice-areas" data-scroll="#practice-areas" class="chambers-hero-link">
+              <span>${isUrdu ? 'ہماری مہارت دیکھیں' : 'Explore our expertise'}</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
-        <div class="hero-dot-ring" id="hero-dot-ring" aria-hidden="true"></div>
+        <figure class="chambers-hero-figure">
+          <div class="chambers-hero-image">
+            ${safeImageHtml({ src: ASSETS.homeHero, alt: isUrdu ? 'الاثر لاء فرم کے چیمبرز' : 'Al-Asar Law Firm chambers in Mandi Bahauddin', priority: true })}
+          </div>
+          <figcaption>
+            <span>${isUrdu ? 'الاثر لاء فرم' : 'Al-Asar Law Firm'}</span>
+            <span>${isUrdu ? 'منڈی بہاؤالدین' : 'Mandi Bahauddin'}</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
