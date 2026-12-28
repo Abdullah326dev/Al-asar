@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T15:00:00Z",
+  "title": "Design System: Al-Asar Chambers",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "English headlines"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading and controls"
+      },
+      "urdu": {
+        "displayName": "Urdu",
+        "purpose": "Right-to-left typography"
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-scroll",
+        "value": "0 4px 18px rgba(16,44,38,.08)",
+        "purpose": "Scrolled header"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-arch",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Control transitions"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action",
+      "html": "<button class=\"ds-primary\">Get in touch</button>",
+      "css": ".ds-primary { background:#17362f; color:#f7f4ed; padding:10px 22px; min-height:46px; border:0; border-radius:3px; font-weight:600; } .ds-primary:hover { background:#285545; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Chambers Editorial",
+    "overview": "Warm paper, forest green and restrained brass frame a bilingual legal practice website.",
+    "keyCharacteristics": [
+      "Documentary imagery",
+      "Clear reading hierarchy",
+      "Right-to-left support"
+    ],
+    "rules": [],
+    "dos": [
+      "Use shared tokens and preserve reading order."
+    ],
+    "donts": [
+      "Hide essential information behind scroll-driven animation."
+    ]
+  }
+}
