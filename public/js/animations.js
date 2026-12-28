@@ -357,7 +357,7 @@ export function initPageAnimations(
     }
 
     // Pinned scroll-driven Practice Areas accordion (desktop >= 1024px)
-    if (practiceTrack && practiceItems && practiceItems.length > 0 && vw >= 1024) {
+    if (practiceTrack?.dataset.scrollDriven === 'true' && practiceItems && practiceItems.length > 0 && vw >= 1024) {
       const rectTop = metrics.practiceTop - scrollY;
       const raw = -rectTop / metrics.practiceScrollable;
       const clamped = Math.min(1, Math.max(0, raw));
