@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRACTICE_ACCORDION_ITEMS, VALID_ROUTES } from '../public/js/data.js';
 import { escapeHtml } from '../public/js/icons.js';
+import { ASSETS } from '../public/js/assets.js';
 import { buildJsonLd, buildPageMeta, buildRoutePath } from '../public/js/seo.js';
 import {
   renderAboutPage,
@@ -27,6 +28,15 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
+
+// Keep prerendered routes in the same cascade order as the app shell.
+const sourceShell = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+const siteStylesheets = [...sourceShell.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(\/css\/[^"]+)"[^>]*>/g)]
+  .map((match) => match[1]);
+if (!siteStylesheets.length) throw new Error('No site stylesheets found in index.html');
+const siteStylesheetTags = siteStylesheets
+  .map((href) => `    <link rel="stylesheet" href="${href}" />`)
+  .join('\n');
 
 function resolveSiteUrl() {
   const candidates = [
@@ -69,16 +79,16 @@ function buildHeadTags(route, lang, origin) {
     : 'Advocate in Mandi Bahauddin, Law Firm in Mandi Bahauddin, Lawyer in Mandi Bahauddin, Al-Asar Law Firm, Advocate Nawab Hassan Sipra, District Courts Mandi Bahauddin';
 
   const bannerByRoute = {
-    home: 'hero-chambers',
-    about: 'banner-about',
-    expertise: 'banner-expertise',
-    team: 'banner-team',
-    credentials: 'banner-credentials',
-    contact: 'contact-courthouse',
+    home: ASSETS.homeHero,
+    about: ASSETS.bannerAbout,
+    expertise: ASSETS.bannerExpertise,
+    team: ASSETS.teamLibrary,
+    credentials: ASSETS.bannerCredentials,
+    contact: ASSETS.contactCourthouse,
   };
-  const bannerKey = bannerByRoute[route];
-  const preloadTag = bannerKey
-    ? `    <link rel="preload" as="image" type="image/webp" href="/images/${bannerKey}.webp" imagesrcset="/images/${bannerKey}-640w.webp 640w, /images/${bannerKey}.webp 1376w" imagesizes="100vw" fetchpriority="high" />`
+  const banner = bannerByRoute[route];
+  const preloadTag = banner
+    ? `    <link rel="preload" as="image" type="image/webp" href="${escapeHtml(banner.src)}" imagesrcset="${escapeHtml(banner.srcset)}" imagesizes="${escapeHtml(banner.sizes)}" fetchpriority="high" />`
     : '';
 
   return [
@@ -114,7 +124,7 @@ function buildHeadTags(route, lang, origin) {
     `    <link rel="preconnect" href="https://fonts.googleapis.com" />`,
     `    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
     `    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />`,
-    `    <link rel="stylesheet" href="/css/styles.css" />`,
+    siteStylesheetTags,
     `    <noscript><style>.reveal{opacity:1!important;}.rule-draw{transform:scaleX(1)!important;}.page-loader{display:none!important;}.faq-panel{grid-template-rows:1fr!important;opacity:1!important;}</style></noscript>`,
     `    <script type="application/ld+json" id="al-asar-jsonld-dynamic">${JSON.stringify(jsonLd)}</script>`,
   ]
@@ -175,7 +185,7 @@ function build404Html(template, origin) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/styles.css" />
+${siteStylesheetTags}
   </head>`
   );
   html = html.replace(/<body[^>]*>/i, '<body>');
