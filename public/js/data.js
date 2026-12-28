@@ -220,8 +220,8 @@ export const HOME_CREDENTIALS = [
     id: 'bar-standing',
     kicker: 'Practice Record',
     kickerUr: 'پریکٹس ریکارڈ',
-    title: 'Bar Council Enrollment & Standing',
-    titleUr: 'بار کونسل اندراج اور پیشہ ورانہ حیثیت',
+    title: 'Bar Council Enrollment',
+    titleUr: 'بار کونسل اندراج',
     summary:
       'Active legal practice led by Advocate Nawab Hassan Sipra (practising since 2023) at District Courts, Mandi Bahauddin. Official certificate scans are displayed only with advocate approval and with private ID details redacted.',
     summaryUr:
@@ -292,7 +292,7 @@ export const INSIGHT_ARTICLES = [
     publishedDate: '2026-01-15',
     reviewStatus: 'Pending advocate review',
     reviewStatusUr: 'وکیل کے جائزے کے تحت',
-    title: 'Verifying Land Title & Mutation Records Before Purchase',
+    title: 'Checking land title and mutation records before purchase',
     titleUr: 'خریداری سے قبل اراضی کے انتقال اور ملکیت کی تصدیق',
     excerpt:
       'Before signing an agreement to sell or paying earnest money, buyers in Mandi Bahauddin, Phalia, Kharian, and Jhelum should review Fard Malkiyat, Jamabandi entries, and any pending stay orders.',
@@ -322,8 +322,8 @@ export const INSIGHT_ARTICLES = [
     publishedDate: '2026-01-22',
     reviewStatus: 'Pending advocate review',
     reviewStatusUr: 'وکیل کے جائزے کے تحت',
-    title: 'Pre-Arrest Bail: General Overview & First Hearing Prep',
-    titleUr: 'ضمانت قبل از گرفتاری: عمومی جائزہ اور پہلی سماعت کی تیاری',
+    title: 'Pre-arrest bail: preparation before the first hearing',
+    titleUr: 'ضمانت قبل از گرفتاری: پہلی سماعت کی تیاری',
     excerpt:
       'How prompt legal consultation and organized background context help prepare protective bail applications before Sessions Courts.',
     excerptUr: 'بروقت مشاورت اور منظم حقائق سیشن کورٹس میں حفاظتی ضمانت کی درخواست کی تیاری میں کس طرح مددگار ہوتے ہیں۔',
@@ -347,7 +347,7 @@ export const INSIGHT_ARTICLES = [
     publishedDate: '2026-02-04',
     reviewStatus: 'Pending advocate review',
     reviewStatusUr: 'وکیل کے جائزے کے تحت',
-    title: 'Maintenance & Custody Proceedings in Family Courts',
+    title: 'Maintenance and custody proceedings in family courts',
     titleUr: 'فیملی کورٹس میں نان نفقہ اور حضانت کے مراحل',
     excerpt:
       'A plain-spoken overview of pre-trial reconciliation, interim maintenance considerations, and child welfare petitions.',
@@ -372,7 +372,7 @@ export const INSIGHT_ARTICLES = [
     publishedDate: '2026-02-12',
     reviewStatus: 'Pending advocate review',
     reviewStatusUr: 'وکیل کے جائزے کے تحت',
-    title: 'Drafting Partnership Deeds & Responding to Tax Notices',
+    title: 'Partnership deeds and responding to tax notices',
     titleUr: 'شراکت داری کے معاہدے اور ٹیکس نوٹسز کا جواب',
     excerpt:
       'Key considerations for local business agreements and general statutory timelines when reviewing tax correspondence.',

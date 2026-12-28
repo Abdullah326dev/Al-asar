@@ -101,7 +101,6 @@ async function createServer() {
       { sub: '/expertise', priority: '0.9' },
       { sub: '/team', priority: '0.8' },
       { sub: '/credentials', priority: '0.7' },
-      { sub: '/insights', priority: '0.8' },
       { sub: '/contact', priority: '0.9' },
     ];
     const urlsXml = basePages

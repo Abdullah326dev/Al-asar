@@ -68,7 +68,6 @@ const state = {
   insightFilter: 'all',
   selectedMatter: 'civil',
   activeArticle: null,
-  submittingEnquiry: false,
 };
 
 let lastFocusedElement = null;
@@ -271,22 +270,84 @@ function closeModal() {
   }, 240);
 }
 
-function updateWhatsappHref() {
-  const btn = document.getElementById('contact-whatsapp-btn');
-  const nameInput = document.getElementById('full-name');
-  if (!btn) return;
+function buildWhatsappMessage() {
   const isUrdu = state.lang === 'ur';
   const prep = MATTER_PREP_DATA[state.selectedMatter];
   const label = isUrdu ? prep?.buttonLabelUr || 'قانونی معاملہ' : prep?.buttonLabel || 'Legal Matter';
-  const name = nameInput ? nameInput.value.trim() : '';
-  const msg = isUrdu
-    ? name
-      ? `السلام علیکم الاثر لاء فرم، میرا نام ${name} ہے۔ میں ${label} سے متعلق عمومی مشاورت کا وقت لینا چاہتا/چاہتی ہوں۔`
-      : `السلام علیکم الاثر لاء فرم، میں ${label} سے متعلق عمومی مشاورت کا وقت لینا چاہتا/چاہتی ہوں۔`
-    : name
-      ? `Assalam-o-Alaikum Al-Asar Law Firm, my name is ${name}. I would like to arrange a general consultation regarding ${label}.`
-      : `Assalam-o-Alaikum Al-Asar Law Firm, I would like to arrange a general consultation regarding ${label}.`;
+  const name = (document.getElementById('full-name')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const message = (document.getElementById('enquiry')?.value || '').trim();
+
+  if (isUrdu) {
+    const lines = ['السلام علیکم الاثر لاء فرم،'];
+    lines.push(`شعبہ: ${label}`);
+    if (name) lines.push(`نام: ${name}`);
+    if (phone) lines.push(`فون نمبر: ${phone}`);
+    if (message) {
+      lines.push('');
+      lines.push(`پیغام: ${message}`);
+    } else {
+      lines.push('');
+      lines.push('میں عمومی قانونی مشاورت کا وقت لینا چاہتا/چاہتی ہوں۔');
+    }
+    return lines.join('\n');
+  }
+
+  const lines = ['Assalam-o-Alaikum Al-Asar Law Firm,'];
+  lines.push(`Category: ${label}`);
+  if (name) lines.push(`Name: ${name}`);
+  if (phone) lines.push(`Phone: ${phone}`);
+  if (message) {
+    lines.push('');
+    lines.push(`Message: ${message}`);
+  } else {
+    lines.push('');
+    lines.push('I would like to arrange a general consultation.');
+  }
+  return lines.join('\n');
+}
+
+function updateWhatsappHref() {
+  const btn = document.getElementById('contact-whatsapp-btn');
+  if (!btn) return;
+  const msg = buildWhatsappMessage();
   btn.href = `${FIRM_CONTACT.whatsappHref}?text=${encodeURIComponent(msg)}`;
+}
+
+function validateContactForm() {
+  const feedback = document.getElementById('form-feedback');
+  const name = (document.getElementById('full-name')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const message = (document.getElementById('enquiry')?.value || '').trim();
+  const isUrdu = state.lang === 'ur';
+
+  const showError = (text) => {
+    if (feedback) {
+      feedback.innerHTML = `<p class="form-error" role="alert" aria-live="assertive">${escapeHtml(text)}</p>`;
+    }
+    return false;
+  };
+
+  if (name.length < 2) {
+    return showError(
+      isUrdu ? 'براہ کرم اپنا نام درج کریں (کم از کم 2 حروف)۔' : 'Please enter your name (at least 2 characters).'
+    );
+  }
+  if (!/^\+?\d{10,15}$/.test(phone.replace(/[\s\-()]/g, ''))) {
+    return showError(
+      isUrdu
+        ? 'براہ کرم درست فون نمبر درج کریں (مثلاً 03187164200)۔'
+        : 'Please enter a valid phone number (e.g., 03187164200).'
+    );
+  }
+  if (message.length < 10) {
+    return showError(
+      isUrdu
+        ? 'براہ کرم مختصر عمومی پیغام درج کریں (کم از کم 10 حروف)۔ خفیہ تفصیلات شامل نہ کریں۔'
+        : 'Please share a brief general message (at least 10 characters). Avoid confidential details.'
+    );
+  }
+  return true;
 }
 
 function bindContactForm() {
@@ -296,137 +357,41 @@ function bindContactForm() {
   const messageInput = document.getElementById('enquiry');
   const charCount = document.getElementById('char-count');
   const nameInput = document.getElementById('full-name');
+  const phoneInput = document.getElementById('phone');
+  const whatsappBtn = document.getElementById('contact-whatsapp-btn');
+  const feedback = document.getElementById('form-feedback');
 
-  messageInput?.addEventListener('input', () => {
-    if (charCount) charCount.textContent = `${messageInput.value.length}/1000`;
-  });
-  nameInput?.addEventListener('input', updateWhatsappHref);
-  updateWhatsappHref();
+  const syncForm = () => {
+    if (charCount && messageInput) charCount.textContent = `${messageInput.value.length}/1000`;
+    updateWhatsappHref();
+  };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (state.submittingEnquiry) return;
+  nameInput?.addEventListener('input', syncForm);
+  phoneInput?.addEventListener('input', syncForm);
+  messageInput?.addEventListener('input', syncForm);
+  syncForm();
 
-    const feedback = document.getElementById('form-feedback');
-    const submitBtn = document.getElementById('enquiry-submit-btn');
-    const submitLabel = document.getElementById('enquiry-submit-label');
-
-    const name = (document.getElementById('full-name')?.value || '').trim();
-    const phone = (document.getElementById('phone')?.value || '').trim();
-    const email = (document.getElementById('email')?.value || '').trim();
-    const message = (document.getElementById('enquiry')?.value || '').trim();
-    const website = (document.getElementById('website-field')?.value || '').trim();
-
+  whatsappBtn?.addEventListener('click', (e) => {
+    syncForm();
+    if (!validateContactForm()) {
+      e.preventDefault();
+      return;
+    }
     const isUrdu = state.lang === 'ur';
-    const showError = (text) => {
-      if (feedback) {
-        feedback.innerHTML = `<p class="form-error" role="alert" aria-live="assertive">${escapeHtml(text)}</p>`;
-      }
-    };
-
-    if (name.length < 2) {
-      return showError(
-        isUrdu ? 'براہ کرم اپنا نام درج کریں (کم از کم 2 حروف)۔' : 'Please enter your name (at least 2 characters).'
-      );
+    if (feedback) {
+      feedback.innerHTML = `<div class="form-success" role="status" aria-live="polite">
+        <p class="body-md" style="font-weight:600;">${escapeHtml(
+          isUrdu
+            ? 'آپ کی تمام تفصیلات کے ساتھ واٹس ایپ کھل رہا ہے۔ وہاں صرف Send دبائیں۔'
+            : 'Opening WhatsApp with your details attached. Press Send inside WhatsApp to complete.'
+        )}</p>
+      </div>`;
     }
-    if (!/^\+?\d{10,15}$/.test(phone.replace(/[\s\-()]/g, ''))) {
-      return showError(
-        isUrdu
-          ? 'براہ کرم درست فون نمبر درج کریں (مثلاً 03187164200)۔'
-          : 'Please enter a valid phone number (e.g., 03187164200).'
-      );
-    }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return showError(
-        isUrdu
-          ? 'براہ کرم درست ای میل پتہ درج کریں یا اسے خالی چھوڑ دیں۔'
-          : 'Please enter a valid email address or leave it blank.'
-      );
-    }
-    if (message.length < 10) {
-      return showError(
-        isUrdu
-          ? 'براہ کرم مختصر عمومی پیغام درج کریں (کم از کم 10 حروف)۔ خفیہ تفصیلات شامل نہ کریں۔'
-          : 'Please share a brief general message (at least 10 characters). Avoid confidential details.'
-      );
-    }
+  });
 
-    state.submittingEnquiry = true;
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitLabel) submitLabel.textContent = isUrdu ? 'ارسال ہو رہا ہے…' : 'Sending…';
-    if (feedback) feedback.innerHTML = '';
-
-    try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          phone,
-          email,
-          category: state.selectedMatter,
-          message,
-          website,
-          locale: state.lang,
-        }),
-      });
-      let data = {};
-      try {
-        data = await response.json();
-      } catch {
-        data = {};
-      }
-
-      // Never show a success message unless the server explicitly confirms ok === true
-      if (!response.ok || !data.ok) {
-        const fallbackErr = isUrdu
-          ? 'آپ کی درخواست محفوظ نہیں ہو سکی۔ براہ کرم براہ راست 03187164200 پر کال یا واٹس ایپ کریں۔'
-          : 'Your enquiry could not be saved right now. Please call or WhatsApp 03187164200 directly.';
-        return showError(data.error || fallbackErr);
-      }
-
-      const refLine = data.reference
-        ? `<p class="label-sm kicker-muted" style="margin-top:4px;">${isUrdu ? 'حوالہ نمبر' : 'Reference'}: ${escapeHtml(data.reference)}</p>`
-        : '';
-
-      if (data.emailSent === false && data.saved === true) {
-        // Enquiry is safely stored in Supabase, but email notification could not be sent
-        if (feedback) {
-          feedback.innerHTML = `<div class="form-success" role="status" aria-live="polite">
-            <p class="body-md" style="font-weight:600;">${escapeHtml(
-              isUrdu
-                ? 'آپ کی درخواست محفوظ ہو گئی ہے، تاہم فوری ای میل اطلاع میں تاخیر ہے۔ ہنگامی رابطے کے لیے 03187164200 پر کال کریں۔'
-                : 'Your enquiry was saved, but our email notification was delayed. For urgent matters, please call 03187164200.'
-            )}</p>
-            ${refLine}
-          </div>`;
-        }
-      } else {
-        if (feedback) {
-          feedback.innerHTML = `<div class="form-success" role="status" aria-live="polite">
-            <p class="body-md" style="font-weight:600;">${escapeHtml(
-              isUrdu
-                ? 'شکریہ۔ آپ کی درخواست محفوظ ہو چکی ہے اور چیمبرز کو اطلاع بھیج دی گئی ہے۔'
-                : data.message || 'Thank you. Your enquiry has been saved and our chambers have been notified.'
-            )}</p>
-            ${refLine}
-          </div>`;
-        }
-      }
-      form.reset();
-      if (charCount) charCount.textContent = '0/1000';
-      updateWhatsappHref();
-    } catch {
-      showError(
-        isUrdu
-          ? 'سرور سے رابطہ نہ ہو سکا۔ براہ کرم انٹرنیٹ چیک کریں یا براہ راست 03187164200 پر کال کریں۔'
-          : 'Could not reach the server. Please check your connection or call 03187164200 directly.'
-      );
-    } finally {
-      state.submittingEnquiry = false;
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = isUrdu ? 'درخواست ارسال کریں' : 'Send enquiry';
-    }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    whatsappBtn?.click();
   });
 }
 

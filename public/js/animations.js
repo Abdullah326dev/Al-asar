@@ -1,4 +1,4 @@
-// Pure JS Scroll, Reveal, Parallax, Pinned Accordion & Spotlight Engine
+// Pure JS Scroll, Reveal, Parallax & Pinned Accordion Engine
 // Uses cached geometry measurements + unified smooth-scroll subscription
 // to eliminate layout thrashing and redundant style writes during scrolling.
 
@@ -48,21 +48,6 @@ function bindImageFallbacks(root) {
   });
 }
 
-function bindSpotlights(root) {
-  if (!window.matchMedia('(pointer: fine)').matches) return;
-  root.querySelectorAll('.spotlight-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-      card.style.setProperty('--spot-opacity', '1');
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.setProperty('--spot-opacity', '0');
-    });
-  });
-}
-
 export function initPageAnimations(
   practiceItems,
   onActivePracticeChange,
@@ -74,7 +59,6 @@ export function initPageAnimations(
   teardownAnimations();
   const root = document.getElementById('main-content') || document;
   bindImageFallbacks(root);
-  bindSpotlights(root);
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = Array.from(root.querySelectorAll('.reveal, .rule-draw'));
