@@ -255,3 +255,41 @@ html[dir="rtl"] .legal-notes-section :is(.insight-dispatch-row,.insight-lead-car
   .modal-backdrop,
   .modal-backdrop .modal-card { transition: none !important; }
 }
+/* Use vector arrows so Urdu and English render consistently on mobile. */
+.directional-icon-wrap,
+.hover-arrow,
+.cred-plinth-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.directional-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  min-width: 14px;
+  min-height: 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  html[lang^="ur"] .chambers-hero-actions,
+  html[lang^="ur"] .btn-row {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  html[lang^="ur"] .chambers-hero-title,
+  html[lang^="ur"] .display-md,
+  html[lang^="ur"] .headline-md {
+    overflow-wrap: anywhere;
+  }
+
+  html[lang^="ur"] .chambers-hero-actions .btn,
+  html[lang^="ur"] .chambers-hero-link {
+    max-width: 100%;
+  }
+}

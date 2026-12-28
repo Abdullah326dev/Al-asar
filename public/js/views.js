@@ -15,8 +15,12 @@ import {
 import { escapeHtml, ICONS, logoMarkup, pillarMarkSvg, safeImageHtml } from './icons.js';
 import { buildRoutePath } from './seo.js';
 
-function arrowFor(lang) {
-  return lang === 'ur' ? '↙' : '↗';
+function arrowFor(lang, direction = 'out') {
+  const rtl = lang === 'ur';
+  const path = direction === 'forward'
+    ? (rtl ? 'M19 12H5m0 0 6 6m-6-6 6-6' : 'M5 12h14m0 0-6-6m6 6-6 6')
+    : (rtl ? 'M18 18 6 6m0 0v11m0-11h11' : 'M6 18 18 6m0 0H7m11-0v11');
+  return `<svg class="directional-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
 }
 
 export function renderHeader(route, lang, langMenuOpen) {
@@ -85,7 +89,7 @@ export function renderFooter(lang) {
         <span class="kicker kicker-mint">${isUrdu ? 'منڈی بہاؤالدین کے وکیل اور لاء فرم' : 'Law Firm in Mandi Bahauddin'}</span>
         <button type="button" id="back-to-top-btn" class="link-draw kicker" style="color:var(--pure-white);">
           <span>${isUrdu ? 'اوپر جائیں' : 'Back to top'}</span>
-          <span aria-hidden="true">↑</span>
+          <span aria-hidden="true" class="directional-icon-wrap">${ICONS.arrowUp}</span>
         </button>
       </div>
 
@@ -208,7 +212,7 @@ export function renderSideDrawer(route, lang) {
         <span class="font-mono label-sm tabular" style="color:var(--mint);">${escapeHtml(item.index)}</span>
         <span class="drawer-link-title">${escapeHtml(isUrdu ? item.labelUr : item.label)}</span>
       </span>
-      <span aria-hidden="true" style="color:var(--mint);">${isUrdu ? '←' : '→'}</span>
+      <span aria-hidden="true" class="directional-icon-wrap" style="color:var(--mint);">${arrowFor(lang, 'forward')}</span>
     </a>`;
   }).join('');
 
@@ -236,8 +240,8 @@ export function renderSideDrawer(route, lang) {
         </nav>
         <div class="drawer-footer">
           <div class="drawer-footer-actions">
-            <a href="${escapeHtml(FIRM_CONTACT.phoneHref)}" class="btn btn-mint">${isUrdu ? 'کال کریں ↙' : 'Call ↗'}</a>
-            <a href="${escapeHtml(FIRM_CONTACT.whatsappHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-subtle">${isUrdu ? 'واٹس ایپ ↙' : 'WhatsApp ↗'}</a>
+            <a href="${escapeHtml(FIRM_CONTACT.phoneHref)}" class="btn btn-mint"><span>${isUrdu ? 'کال کریں' : 'Call'}</span><span class="hover-arrow" aria-hidden="true">${arrowFor(lang)}</span></a>
+            <a href="${escapeHtml(FIRM_CONTACT.whatsappHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-subtle"><span>${isUrdu ? 'واٹس ایپ' : 'WhatsApp'}</span><span class="hover-arrow" aria-hidden="true">${arrowFor(lang)}</span></a>
           </div>
           <p class="label-sm" style="color:var(--mint);line-height:1.55;">
             ${isUrdu ? 'آفس 396 · ڈسٹرکٹ کورٹس<br />منڈی بہاؤالدین' : 'Office 396 · District Courts<br />Mandi Bahauddin'}
@@ -417,7 +421,7 @@ export function renderHomePage(lang, activePracticeId) {
             </button>
             <a href="#practice-areas" data-scroll="#practice-areas" class="chambers-hero-link">
               <span>${isUrdu ? 'ہماری مہارت دیکھیں' : 'Explore our expertise'}</span>
-              <span aria-hidden="true">↓</span>
+              <span aria-hidden="true" class="directional-icon-wrap">${ICONS.arrowDown}</span>
             </a>
           </div>
         </div>

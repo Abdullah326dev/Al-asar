@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VALID_ROUTES } from '../public/js/data.js';
 import { buildRoutePath } from '../public/js/seo.js';
+import { renderSideDrawer } from '../public/js/views.js';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (name) => fs.readFileSync(path.join(dist, name), 'utf8');
@@ -20,6 +21,13 @@ for (const lang of ['ur', 'en']) {
     assert.ok(html.includes(`lang="${lang}-PK" dir="${lang === 'ur' ? 'rtl' : 'ltr'}"`), routePath);
     assert.ok(html.includes('<main'), `${routePath}: missing main content`);
     assert.ok(html.includes('src="/js/app.js"'), `${routePath}: missing app module`);
+    if (route === 'home') {
+      const diagonal = lang === 'ur' ? 'M18 18 6 6m0 0v11m0-11h11' : 'M6 18 18 6m0 0H7m11-0v11';
+      assert.ok(html.includes(`d="${diagonal}"`), `${routePath}: incorrect arrow direction`);
+      const drawer = renderSideDrawer(route, lang);
+      const forward = lang === 'ur' ? 'M19 12H5m0 0 6 6m-6-6 6-6' : 'M5 12h14m0 0-6-6m6 6-6 6';
+      assert.ok(drawer.includes(`d="${forward}"`), `${routePath}: incorrect drawer direction`);
+    }
     assert.ok(/<title>[^<]+<\/title>/.test(html), `${routePath}: missing title`);
     assert.ok(attribute(findTag(html, 'meta', 'name', 'description') || '', 'content'), `${routePath}: missing description`);
     const canonical = attribute(findTag(html, 'link', 'rel', 'canonical') || '', 'href');
