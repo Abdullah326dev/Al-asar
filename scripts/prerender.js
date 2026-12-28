@@ -21,7 +21,6 @@ import {
   renderFooter,
   renderHeader,
   renderHomePage,
-  renderInsightsPage,
   renderTeamPage,
 } from '../public/js/views.js';
 
@@ -54,8 +53,6 @@ function renderMainFor(route, lang) {
       return renderTeamPage(lang);
     case 'credentials':
       return renderCredentialsPage(lang);
-    case 'insights':
-      return renderInsightsPage(lang, 'all');
     case 'contact':
       return renderContactPage('civil', lang);
     case 'home':
@@ -71,12 +68,18 @@ function buildHeadTags(route, lang, origin) {
     ? 'Advocate in Mandi Bahauddin, Law Firm in Mandi Bahauddin, الاثر لاء فرم, منڈی بہاؤالدین کے وکیل, ایڈووکیٹ نواب حسن سپرا'
     : 'Advocate in Mandi Bahauddin, Law Firm in Mandi Bahauddin, Lawyer in Mandi Bahauddin, Al-Asar Law Firm, Advocate Nawab Hassan Sipra, District Courts Mandi Bahauddin';
 
-  const preloadTag =
-    route === 'home'
-      ? `    <link rel="preload" as="image" type="image/webp" href="/images/hero-chambers.webp" imagesrcset="/images/hero-chambers-640w.webp 640w, /images/hero-chambers.webp 1376w" imagesizes="100vw" fetchpriority="high" />`
-      : route === 'contact'
-        ? `    <link rel="preload" as="image" type="image/webp" href="/images/contact-courthouse.webp" imagesrcset="/images/contact-courthouse-640w.webp 640w, /images/contact-courthouse.webp 1376w" imagesizes="100vw" fetchpriority="high" />`
-        : '';
+  const bannerByRoute = {
+    home: 'hero-chambers',
+    about: 'banner-about',
+    expertise: 'banner-expertise',
+    team: 'banner-team',
+    credentials: 'banner-credentials',
+    contact: 'contact-courthouse',
+  };
+  const bannerKey = bannerByRoute[route];
+  const preloadTag = bannerKey
+    ? `    <link rel="preload" as="image" type="image/webp" href="/images/${bannerKey}.webp" imagesrcset="/images/${bannerKey}-640w.webp 640w, /images/${bannerKey}.webp 1376w" imagesizes="100vw" fetchpriority="high" />`
+    : '';
 
   return [
     `    <meta charset="UTF-8" />`,
@@ -112,7 +115,7 @@ function buildHeadTags(route, lang, origin) {
     `    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
     `    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />`,
     `    <link rel="stylesheet" href="/css/styles.css" />`,
-    `    <noscript><style>.reveal{opacity:1!important;}.rule-draw{transform:scaleX(1)!important;}.page-loader{display:none!important;}</style></noscript>`,
+    `    <noscript><style>.reveal{opacity:1!important;}.rule-draw{transform:scaleX(1)!important;}.page-loader{display:none!important;}.faq-panel{grid-template-rows:1fr!important;opacity:1!important;}</style></noscript>`,
     `    <script type="application/ld+json" id="al-asar-jsonld-dynamic">${JSON.stringify(jsonLd)}</script>`,
   ]
     .filter(Boolean)
@@ -136,7 +139,6 @@ function buildHtmlDocument(template, route, lang, origin) {
   );
   html = html.replace(/aria-label="الاثر لاء فرم لوڈ ہو رہی ہے"/i, `aria-label="${isUrdu ? 'الاثر لاء فرم لوڈ ہو رہی ہے' : 'Loading Al-Asar Law Firm'}"`);
   html = html.replace(/<span class="loader-title" id="loader-title">[\s\S]*?<\/span>/i, `<span class="loader-title" id="loader-title">${isUrdu ? 'الاثر' : 'AL-ASAR'}</span>`);
-  html = html.replace(/<span class="loader-subtitle" id="loader-subtitle">[\s\S]*?<\/span>/i, `<span class="loader-subtitle" id="loader-subtitle">${isUrdu ? 'لاء فرم' : 'LAW FIRM'}</span>`);
   html = html.replace(
     /<p class="loader-caption" id="loader-caption">[\s\S]*?<\/p>/i,
     `<p class="loader-caption" id="loader-caption">${isUrdu ? 'آفس 396 · ڈسٹرکٹ کورٹس، منڈی بہاؤالدین' : 'Office 396 · District Courts, Mandi Bahauddin'}</p>`
@@ -178,7 +180,7 @@ function build404Html(template, origin) {
   );
   html = html.replace(/<body[^>]*>/i, '<body>');
   html = html.replace(
-    /<!-- Al-Asar Editorial Chambers Preloader -->[\s\S]*?(?=<!-- Subtle Route-Transition Loading Hairline -->)/i,
+    /<!-- Al-Asar Editorial Chambers Preloader -->[\s\S]*?(?=<div class="app-shell")/i,
     ''
   );
   html = html.replace(
@@ -219,7 +221,6 @@ function buildSitemapXml(origin) {
     contact: '0.9',
     about: '0.8',
     team: '0.8',
-    insights: '0.8',
     credentials: '0.7',
   };
 

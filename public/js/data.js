@@ -1,6 +1,6 @@
 import { ASSETS } from './assets.js';
 
-export const VALID_ROUTES = ['home', 'about', 'expertise', 'team', 'credentials', 'insights', 'contact'];
+export const VALID_ROUTES = ['home', 'about', 'expertise', 'team', 'credentials', 'contact'];
 
 export const NAV_ITEMS = [
   { id: 'home', index: '01', label: 'Home', labelUr: 'ہوم' },
@@ -8,8 +8,7 @@ export const NAV_ITEMS = [
   { id: 'expertise', index: '03', label: 'Expertise', labelUr: 'مہارت' },
   { id: 'team', index: '04', label: 'Team', labelUr: 'ٹیم' },
   { id: 'credentials', index: '05', label: 'Credentials', labelUr: 'اسناد' },
-  { id: 'insights', index: '06', label: 'Insights', labelUr: 'مضامین' },
-  { id: 'contact', index: '07', label: 'Contact', labelUr: 'رابطہ' },
+  { id: 'contact', index: '06', label: 'Contact', labelUr: 'رابطہ' },
 ];
 
 export const FIRM_CONTACT = {

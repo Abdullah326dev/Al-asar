@@ -26,11 +26,6 @@ export const EN_META = {
     description:
       'Practice standing and chambers verification notices for Al-Asar Law Firm at Office 396, District Courts, Mandi Bahauddin, Pakistan.',
   },
-  insights: {
-    title: 'Legal Insights | Advocate in Mandi Bahauddin Briefing Index',
-    description:
-      'General legal guides on land title verification, bail preparation, family court timelines, and corporate compliance in Mandi Bahauddin.',
-  },
   contact: {
     title: 'Contact an Advocate in Mandi Bahauddin | Al-Asar Law Firm Office 396',
     description:
@@ -62,10 +57,6 @@ export const UR_META = {
   credentials: {
     title: 'اسناد اور حیثیت | الاثر لاء فرم منڈی بہاؤالدین',
     description: 'الاثر لاء فرم آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کی پیشہ ورانہ حیثیت اور تصدیقی نوٹس۔',
-  },
-  insights: {
-    title: 'قانونی مضامین | الاثر لاء فرم منڈی بہاؤالدین',
-    description: 'اراضی کے انتقال، ضمانت، عائلی عدالتوں اور ٹیکس نوٹسز سے متعلق عمومی قانونی رہنمائی۔',
   },
   contact: {
     title: 'رابطہ | منڈی بہاؤالدین میں وکیل سے مشورہ کریں',
@@ -102,7 +93,19 @@ export function buildPageMeta(route, lang, origin, activeArticle = null) {
     enUrl: `${origin}${buildRoutePath(route, 'en')}`,
     urUrl: `${origin}${buildRoutePath(route, 'ur')}`,
     xDefaultUrl: `${origin}${buildRoutePath(route, 'ur')}`,
-    ogImageUrl: `${origin}/images/hero-chambers.webp`,
+    ogImageUrl: `${origin}/images/${
+      route === 'about'
+        ? 'banner-about.webp'
+        : route === 'expertise'
+          ? 'banner-expertise.webp'
+          : route === 'team'
+            ? 'banner-team.webp'
+            : route === 'credentials'
+              ? 'banner-credentials.webp'
+              : route === 'contact'
+                ? 'contact-courthouse.webp'
+                : 'hero-chambers.webp'
+    }`,
   };
 }
 
@@ -117,7 +120,6 @@ export function buildJsonLd(route, lang, origin, activeArticle = null) {
     expertise: { en: 'Expertise', ur: 'مہارت' },
     team: { en: 'Team', ur: 'ٹیم' },
     credentials: { en: 'Credentials', ur: 'اسناد' },
-    insights: { en: 'Insights', ur: 'مضامین' },
     contact: { en: 'Contact', ur: 'رابطہ' },
   };
 
@@ -251,7 +253,7 @@ export function buildJsonLd(route, lang, origin, activeArticle = null) {
       datePublished: activeArticle.publishedDate,
       author: { '@type': 'Organization', name: isUrdu ? FIRM_CONTACT.firmNameUr : FIRM_CONTACT.firmNameEn },
       publisher: { '@type': 'Organization', name: isUrdu ? FIRM_CONTACT.firmNameUr : FIRM_CONTACT.firmNameEn, url: origin },
-      mainEntityOfPage: `${origin}/${isUrdu ? 'ur' : 'en'}/insights/${activeArticle.slug}`,
+      mainEntityOfPage: `${origin}${buildRoutePath('home', isUrdu ? 'ur' : 'en')}`,
       inLanguage: isUrdu ? 'ur-PK' : 'en-PK',
     });
   }

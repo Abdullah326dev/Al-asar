@@ -1,9 +1,37 @@
-// Optimized responsive WebP image assets (one unique photo per section, zero repeats)
+// Optimized responsive WebP image assets (one unique photo per banner/section, zero repeats)
 // Each entry supplies desktop and mobile variants plus intrinsic dimensions to prevent layout shift (CLS).
 export const ASSETS = Object.freeze({
   homeHero: {
     src: '/images/hero-chambers.webp',
     srcset: '/images/hero-chambers-640w.webp 640w, /images/hero-chambers.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  bannerAbout: {
+    src: '/images/banner-about.webp',
+    srcset: '/images/banner-about-640w.webp 640w, /images/banner-about.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  bannerExpertise: {
+    src: '/images/banner-expertise.webp',
+    srcset: '/images/banner-expertise-640w.webp 640w, /images/banner-expertise.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  bannerTeam: {
+    src: '/images/banner-team.webp',
+    srcset: '/images/banner-team-640w.webp 640w, /images/banner-team.webp 1376w',
+    sizes: '100vw',
+    width: 1376,
+    height: 768,
+  },
+  bannerCredentials: {
+    src: '/images/banner-credentials.webp',
+    srcset: '/images/banner-credentials-640w.webp 640w, /images/banner-credentials.webp 1376w',
     sizes: '100vw',
     width: 1376,
     height: 768,
@@ -25,35 +53,35 @@ export const ASSETS = Object.freeze({
   aboutChambersDesk: {
     src: '/images/about-chambers-desk.webp',
     srcset: '/images/about-chambers-desk-640w.webp 640w, /images/about-chambers-desk.webp 1200w',
-    sizes: '(max-width: 1023px) 100vw, 42vw',
+    sizes: '(max-width: 1023px) 100vw, 46vw',
     width: 1200,
     height: 896,
   },
   expertiseCivil: {
     src: '/images/expertise-civil.webp',
     srcset: '/images/expertise-civil-640w.webp 640w, /images/expertise-civil.webp 1200w',
-    sizes: '(max-width: 1023px) 100vw, 42vw',
+    sizes: '(max-width: 1023px) 100vw, 46vw',
     width: 1200,
     height: 670,
   },
   expertiseCriminal: {
     src: '/images/expertise-criminal.webp',
     srcset: '/images/expertise-criminal-640w.webp 640w, /images/expertise-criminal.webp 1200w',
-    sizes: '(max-width: 1023px) 100vw, 42vw',
+    sizes: '(max-width: 1023px) 100vw, 46vw',
     width: 1200,
     height: 670,
   },
   expertiseFamily: {
     src: '/images/expertise-family.webp',
     srcset: '/images/expertise-family-640w.webp 640w, /images/expertise-family.webp 1200w',
-    sizes: '(max-width: 1023px) 100vw, 42vw',
+    sizes: '(max-width: 1023px) 100vw, 46vw',
     width: 1200,
     height: 896,
   },
   expertiseCorporate: {
     src: '/images/expertise-corporate.webp',
     srcset: '/images/expertise-corporate-640w.webp 640w, /images/expertise-corporate.webp 1200w',
-    sizes: '(max-width: 1023px) 100vw, 42vw',
+    sizes: '(max-width: 1023px) 100vw, 46vw',
     width: 1200,
     height: 896,
   },

@@ -3,12 +3,10 @@
 export function localizeLoader(lang) {
   const isUrdu = lang === 'ur';
   const titleEl = document.getElementById('loader-title');
-  const subEl = document.getElementById('loader-subtitle');
   const capEl = document.getElementById('loader-caption');
   const loaderEl = document.getElementById('page-loader');
 
   if (titleEl) titleEl.textContent = isUrdu ? 'الاثر' : 'AL-ASAR';
-  if (subEl) subEl.textContent = isUrdu ? 'لاء فرم' : 'LAW FIRM';
   if (capEl) {
     capEl.textContent = isUrdu
       ? 'آفس 396 · ڈسٹرکٹ کورٹس، منڈی بہاؤالدین'
@@ -76,28 +74,22 @@ export function initPageLoader(lang, onComplete) {
 let routeTimer = null;
 
 export function triggerRouteLoader(callback) {
-  const bar = document.getElementById('route-loader');
   const outlet = document.getElementById('main-content');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (routeTimer) window.clearTimeout(routeTimer);
 
-  if (reduced || !bar) {
+  if (reduced) {
     callback();
     return;
   }
 
-  bar.classList.remove('is-done');
-  bar.classList.add('is-active');
   if (outlet) outlet.classList.add('is-transitioning');
 
   routeTimer = window.setTimeout(() => {
     callback();
     requestAnimationFrame(() => {
       if (outlet) outlet.classList.remove('is-transitioning');
-      bar.classList.remove('is-active');
-      bar.classList.add('is-done');
-      window.setTimeout(() => bar.classList.remove('is-done'), 320);
     });
-  }, 190);
+  }, 160);
 }

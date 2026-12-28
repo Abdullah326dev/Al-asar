@@ -1,10 +1,13 @@
 import { initPageAnimations } from './animations.js';
+import { initSmoothScroll, instantScrollTo, smoothScrollTo } from './smooth-scroll.js';
 import {
   FIRM_CONTACT,
+  HOME_FAQS,
   INSIGHT_ARTICLES,
   LEGAL_NOTICES,
   MATTER_PREP_DATA,
   PRACTICE_ACCORDION_ITEMS,
+  TEAM_ROSTER,
   VALID_ROUTES,
 } from './data.js';
 import { escapeHtml, ICONS } from './icons.js';
@@ -18,7 +21,6 @@ import {
   renderFooter,
   renderHeader,
   renderHomePage,
-  renderInsightsPage,
   renderModal,
   renderSideDrawer,
   renderTeamPage,
@@ -61,6 +63,8 @@ const state = {
   langMenuOpen: false,
   drawerOpen: false,
   activePracticeId: PRACTICE_ACCORDION_ITEMS[0].id,
+  activeTeamIdx: 0,
+  activeFaqIdx: 0,
   insightFilter: 'all',
   selectedMatter: 'civil',
   activeArticle: null,
@@ -83,6 +87,36 @@ function setAccordionActive(itemId, idx) {
   const counter = document.getElementById('practice-step-counter');
   if (counter && typeof idx === 'number') {
     counter.textContent = `0${idx + 1} / 0${PRACTICE_ACCORDION_ITEMS.length}`;
+  }
+}
+
+function setFaqActive(activeIdx) {
+  state.activeFaqIdx = activeIdx;
+  const rows = document.querySelectorAll('[data-faq-row]');
+  rows.forEach((row) => {
+    const isOpen = Number(row.dataset.faqRow) === activeIdx;
+    row.classList.toggle('is-open', isOpen);
+    const btn = row.querySelector('[data-faq-toggle]');
+    const icon = row.querySelector('.faq-toggle-icon');
+    if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (icon) icon.textContent = isOpen ? '−' : '+';
+  });
+  const counter = document.getElementById('faq-step-counter');
+  if (counter && activeIdx >= 0) {
+    counter.textContent = `0${activeIdx + 1} / 0${HOME_FAQS.length}`;
+  }
+}
+
+function setTeamActive(activeIdx) {
+  state.activeTeamIdx = activeIdx;
+  const rows = document.querySelectorAll('[data-team-row]');
+  rows.forEach((row) => {
+    const isActive = Number(row.dataset.teamRow) === activeIdx;
+    row.classList.toggle('is-active', isActive);
+  });
+  const counter = document.getElementById('team-step-counter');
+  if (counter && activeIdx >= 0) {
+    counter.textContent = `0${activeIdx + 1} / 0${TEAM_ROSTER.length}`;
   }
 }
 
@@ -110,14 +144,17 @@ function renderShell() {
     else if (state.route === 'expertise') mainEl.innerHTML = renderExpertisePage(state.lang);
     else if (state.route === 'team') mainEl.innerHTML = renderTeamPage(state.lang);
     else if (state.route === 'credentials') mainEl.innerHTML = renderCredentialsPage(state.lang);
-    else if (state.route === 'insights') mainEl.innerHTML = renderInsightsPage(state.lang, state.insightFilter);
     else if (state.route === 'contact') mainEl.innerHTML = renderContactPage(state.selectedMatter, state.lang);
   }
 
   bindContactForm();
   initPageAnimations(
     state.route === 'home' ? PRACTICE_ACCORDION_ITEMS : [],
-    (nextId, idx) => setAccordionActive(nextId, idx)
+    (nextId, idx) => setAccordionActive(nextId, idx),
+    state.route === 'home' ? HOME_FAQS.length : 0,
+    (nextIdx) => setFaqActive(nextIdx),
+    ['home', 'about', 'team'].includes(state.route) ? TEAM_ROSTER.length : 0,
+    (nextIdx) => setTeamActive(nextIdx)
   );
 
   try {
@@ -144,7 +181,7 @@ function navigate(nextRoute, anchorId = null) {
 
   if (isSameRoute && anchorId) {
     const target = document.getElementById(anchorId);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target) smoothScrollTo(target);
     return;
   }
 
@@ -153,10 +190,10 @@ function navigate(nextRoute, anchorId = null) {
     if (anchorId) {
       window.setTimeout(() => {
         const target = document.getElementById(anchorId);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) smoothScrollTo(target);
       }, 120);
     } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      instantScrollTo(0);
     }
   });
 }
@@ -441,7 +478,7 @@ document.addEventListener('click', (e) => {
 
   // Back to top
   if (target.closest('#back-to-top-btn')) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0);
     return;
   }
 
@@ -451,7 +488,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     const sel = scrollLink.dataset.scroll;
     const el = sel ? document.querySelector(sel) : null;
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) smoothScrollTo(el);
     return;
   }
 
@@ -466,10 +503,43 @@ document.addEventListener('click', (e) => {
       const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
       const targetProgress = (idx + 0.5) / PRACTICE_ACCORDION_ITEMS.length;
       setAccordionActive(id, idx);
-      window.scrollTo({ top: top + targetProgress * scrollable, behavior: 'smooth' });
+      smoothScrollTo(top + targetProgress * scrollable);
     } else {
       const next = state.activePracticeId === id ? '' : id;
       setAccordionActive(next, idx);
+    }
+    return;
+  }
+
+  // Common Questions (FAQ) accordion toggle — exclusive open/close
+  const faqBtn = target.closest('[data-faq-toggle]');
+  if (faqBtn) {
+    const idx = Number(faqBtn.dataset.faqToggle);
+    const track = document.getElementById('common-questions');
+    if (window.innerWidth >= 1024 && track) {
+      const top = window.scrollY + track.getBoundingClientRect().top;
+      const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
+      const targetProgress = (idx + 0.5) / HOME_FAQS.length;
+      setFaqActive(idx);
+      smoothScrollTo(top + targetProgress * scrollable);
+    } else {
+      const next = state.activeFaqIdx === idx ? -1 : idx;
+      setFaqActive(next);
+    }
+    return;
+  }
+
+  // Chambers Team pinned row click -> smoothly highlight & glide to member position
+  const teamRow = target.closest('[data-team-row]');
+  if (teamRow) {
+    const idx = Number(teamRow.dataset.teamRow);
+    const track = document.getElementById('chambers-team');
+    setTeamActive(idx);
+    if (window.innerWidth >= 1024 && track) {
+      const top = window.scrollY + track.getBoundingClientRect().top;
+      const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
+      const targetProgress = (idx + 0.5) / TEAM_ROSTER.length;
+      smoothScrollTo(top + targetProgress * scrollable);
     }
     return;
   }
@@ -596,7 +666,11 @@ document.addEventListener('keydown', (e) => {
   }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-nav]')) {
     e.preventDefault();
-    navigate(e.target.dataset.nav);
+    navigate(e.target.dataset.nav, e.target.dataset.anchor || null);
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-article-id], [role="button"][data-team-row]')) {
+    e.preventDefault();
+    e.target.click();
   }
 });
 
@@ -606,10 +680,11 @@ window.addEventListener('popstate', () => {
   if (parsed.langFromUrl) state.lang = parsed.langFromUrl;
   state.activeArticle = null;
   renderShell();
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  instantScrollTo(0);
 });
 
-// Initial Boot + Branded Preloader
+// Initial Boot + Smooth Scroll + Branded Preloader
+initSmoothScroll();
 renderShell();
 initPageLoader(state.lang, () => {
   document.querySelectorAll('.hero-enter .reveal').forEach((el) => el.classList.add('is-visible'));

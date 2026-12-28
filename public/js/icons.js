@@ -23,7 +23,6 @@ export function logoMarkup(lang, size = 'sm') {
     ${pillarMarkSvg(markClass)}
     <span class="brand-text">
       <span class="brand-title">${isUrdu ? 'الاثر' : 'AL-ASAR'}</span>
-      <span class="brand-sub">${isUrdu ? 'لاء فرم' : 'LAW FIRM'}</span>
     </span>
   </span>`;
 }

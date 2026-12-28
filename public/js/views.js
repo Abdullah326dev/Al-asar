@@ -62,7 +62,6 @@ export function renderHeader(route, lang, langMenuOpen) {
         </button>
       </div>
     </div>
-    <div id="scroll-progress-hairline" class="scroll-progress-hairline" aria-hidden="true"></div>
   `;
 }
 
@@ -81,7 +80,7 @@ export function renderFooter(lang) {
   }).join('');
 
   return `
-    <div class="container">
+    <div class="footer-shell">
       <div class="footer-top">
         <span class="kicker kicker-mint">${isUrdu ? 'منڈی بہاؤالدین کے وکیل اور لاء فرم' : 'Law Firm in Mandi Bahauddin'}</span>
         <button type="button" id="back-to-top-btn" class="link-draw kicker" style="color:var(--pure-white);">
@@ -93,7 +92,7 @@ export function renderFooter(lang) {
       <div class="rule-draw rule-dark"></div>
 
       <div class="footer-grid">
-        <div class="stack-sm">
+        <div class="stack-sm footer-brand-col">
           <a href="${escapeHtml(buildRoutePath('home', lang))}" data-nav="home" style="display:inline-flex;margin-bottom:8px;">
             ${logoMarkup(lang, 'md')}
           </a>
@@ -129,16 +128,18 @@ export function renderFooter(lang) {
         </div>
       </div>
 
-      <div class="footer-wordmark-band">
-        <div class="footer-pillar">${pillarMarkSvg('')}</div>
-        <p class="footer-wordmark" data-footer-wordmark>${isUrdu ? 'الاثر' : 'AL-ASAR'}</p>
-      </div>
+      <div class="footer-lower">
+        <div class="footer-wordmark-band">
+          <div class="footer-pillar">${pillarMarkSvg('')}</div>
+          <p class="footer-wordmark" data-footer-wordmark>${isUrdu ? 'الاثر' : 'AL-ASAR'}</p>
+        </div>
 
-      <div class="footer-bottom label-sm">
-        <span>${isUrdu ? 'الاثر لاء فرم · منڈی بہاؤالدین' : 'Al-Asar Law Firm · Mandi Bahauddin'}</span>
-        <div style="display:flex;gap:24px;">
-          <button type="button" class="link-draw" style="font-weight:500;" data-legal="privacy">${isUrdu ? 'رازداری' : 'Privacy'}</button>
-          <button type="button" class="link-draw" style="font-weight:500;" data-legal="disclaimer">${isUrdu ? 'قانونی دستبرداری' : 'Legal disclaimer'}</button>
+        <div class="footer-bottom label-sm">
+          <span>${isUrdu ? 'الاثر لاء فرم · منڈی بہاؤالدین' : 'Al-Asar Law Firm · Mandi Bahauddin'}</span>
+          <div style="display:flex;gap:24px;">
+            <button type="button" class="link-draw" style="font-weight:500;" data-legal="privacy">${isUrdu ? 'رازداری' : 'Privacy'}</button>
+            <button type="button" class="link-draw" style="font-weight:500;" data-legal="disclaimer">${isUrdu ? 'قانونی دستبرداری' : 'Legal disclaimer'}</button>
+          </div>
         </div>
       </div>
     </div>
@@ -278,17 +279,61 @@ export function renderModal({ kicker, title, body, showContactAction }, lang) {
   `;
 }
 
-function renderRosterGrid(lang) {
+function renderRosterGrid(lang, options = {}) {
   const isUrdu = lang === 'ur';
+  const interactive = Boolean(options.interactive);
   return `
-    <div class="team-roster-grid">
-      ${TEAM_ROSTER.map((member) => `
-        <article class="team-name-card reveal">
-          <span class="label-sm kicker-forest font-mono tabular">${escapeHtml(member.index)}</span>
-          <h3 class="title-lg">${escapeHtml(isUrdu ? member.displayNameUr : member.displayName)}</h3>
+    <div class="team-editorial-ledger${interactive ? ' team-editorial-pinned team-editorial-scroll-only' : ''}">
+      ${TEAM_ROSTER.map((member, idx) => `
+        <article class="team-editorial-row reveal${interactive && idx === 0 ? ' is-active' : ''}"${interactive ? ` data-team-row="${idx}" role="button" tabindex="0"` : ''}>
+          <div class="team-editorial-inner">
+            <span class="team-editorial-num font-mono tabular" aria-hidden="true">${escapeHtml(member.index)}</span>
+            <h3 class="team-editorial-name">${escapeHtml(isUrdu ? member.displayNameUr : member.displayName)}</h3>
+            <span class="team-editorial-emblem" aria-hidden="true">${pillarMarkSvg('team-emblem-svg')}</span>
+          </div>
         </article>
       `).join('')}
     </div>
+  `;
+}
+
+function renderPinnedTeamSection(lang, options = {}) {
+  const isUrdu = lang === 'ur';
+  const arrow = arrowFor(lang);
+  const {
+    kicker = isUrdu ? 'قانونی ٹیم' : 'The Team',
+    heading = isUrdu ? 'الاثر کی ٹیم۔' : 'Chambers Team.',
+    showCta = true,
+  } = options;
+
+  return `
+    <section id="chambers-team" class="team-track bg-offwhite">
+      <div class="team-sticky">
+        <div class="container stack-lg">
+          <div>
+            <div class="section-head" style="margin-bottom:0;">
+              <div class="stack-sm reveal">
+                <p class="kicker kicker-forest">${escapeHtml(kicker)}</p>
+                <h2 class="display-md">${escapeHtml(heading)}</h2>
+              </div>
+              <div class="reveal" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <span class="team-step-counter font-mono tabular" id="team-step-counter">01 / 0${TEAM_ROSTER.length}</span>
+                ${showCta ? `
+                  <button type="button" data-nav="team" class="btn btn-dark">
+                    <span>${isUrdu ? 'ٹیم صفحہ دیکھیں' : 'View team page'}</span>
+                    <span class="hover-arrow" aria-hidden="true">${arrow}</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+            <div class="team-progress-rail" aria-hidden="true">
+              <div class="team-progress-fill" id="team-progress-fill"></div>
+            </div>
+          </div>
+          ${renderRosterGrid(lang, { interactive: true })}
+        </div>
+      </div>
+    </section>
   `;
 }
 
@@ -343,46 +388,50 @@ export function renderHomePage(lang, activePracticeId) {
     `;
   }).join('');
 
-  const primaryCred = HOME_CREDENTIALS[0];
-  const secondaryCreds = HOME_CREDENTIALS.slice(1);
   const homeInsights = INSIGHT_ARTICLES.slice(0, 3);
 
   return `<main>
-    <!-- Hero Banner (Unique image: homeHero) -->
-    <section class="hero-banner">
-      <div class="hero-bg" data-parallax="hero" aria-hidden="true">
-        ${safeImageHtml({ src: ASSETS.homeHero, alt: isUrdu ? 'الاثر لاء فرم منڈی بہاؤالدین کے چیمبرز' : 'Al-Asar Law Firm chambers in Mandi Bahauddin', ariaHidden: true, priority: true })}
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-content hero-enter stack-lg" data-parallax="hero-copy">
-          <p class="kicker kicker-mint reveal hero-d1">
-            ${isUrdu ? 'منڈی بہاؤالدین کے وکیل اور لاء فرم · آفس 396' : 'Advocate & Law Firm in Mandi Bahauddin · Office 396'}
-          </p>
-          <h1 class="display-xl text-balance reveal hero-d2">
-            ${isUrdu ? 'قانونی رہنمائی۔<br />واضح سمت۔' : 'Legal counsel.<br />Clear direction.'}
-          </h1>
-          <p class="body-lg text-muted-dark reveal hero-d3">
-            ${isUrdu
-              ? 'منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں الاثر لاء فرم۔ دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ معاملات میں منظم اور دیانتدارانہ وکالت۔'
-              : 'Al-Asar Law Firm in Mandi Bahauddin, led by Advocate Nawab Hassan Sipra. Practical, disciplined representation across civil, criminal, family, and tax and corporate matters.'}
-          </p>
-          <div class="btn-row reveal hero-d4" style="padding-top:6px;">
-            <button type="button" data-nav="contact" class="btn btn-mint">
-              <span>${isUrdu ? 'رابطہ کریں' : 'Get in touch'}</span>
-              <span class="hover-arrow" aria-hidden="true">${arrow}</span>
-            </button>
-            <a href="#practice-areas" data-scroll="#practice-areas" class="btn btn-outline-dark">
-              <span>${isUrdu ? 'ہماری مہارت دیکھیں' : 'Explore our expertise'}</span>
-              <span class="hover-arrow-down" aria-hidden="true">↓</span>
-            </a>
+    <!-- Hero Banner — Centered Copy Directly On Scroll-Expanding Pinned Chambers Image -->
+    <section id="home-hero" class="hero-track">
+      <div class="hero-sticky">
+        <div class="hero-bg hero-expand-frame" id="hero-media-frame" aria-hidden="true">
+          ${safeImageHtml({ src: ASSETS.homeHero, alt: isUrdu ? 'الاثر لاء فرم منڈی بہاؤالدین کے چیمبرز' : 'Al-Asar Law Firm chambers in Mandi Bahauddin', ariaHidden: true, priority: true })}
+          <div class="hero-frame-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-center-stage">
+          <div class="container">
+            <div class="hero-content hero-content-centered hero-enter stack-md" id="hero-copy-block">
+              <p class="kicker kicker-mint reveal hero-d1">
+                ${isUrdu ? 'منڈی بہاؤالدین کے وکیل اور لاء فرم · آفس 396' : 'Advocate & Law Firm in Mandi Bahauddin · Office 396'}
+              </p>
+              <h1 class="display-xl text-balance reveal hero-d2">
+                ${isUrdu ? 'قانونی رہنمائی۔ واضح سمت۔' : 'Legal counsel. Clear direction.'}
+              </h1>
+              <p class="body-lg text-muted-dark reveal hero-d3 hero-lead-centered">
+                ${isUrdu
+                  ? 'ایڈووکیٹ نواب حسن سپرا کی قیادت میں دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ معاملات میں منظم وکالت۔'
+                  : 'Led by Advocate Nawab Hassan Sipra across civil, criminal, family, and tax and corporate matters.'}
+              </p>
+              <div class="btn-row btn-row-centered reveal hero-d4" style="padding-top:4px;">
+                <button type="button" data-nav="contact" class="btn btn-mint">
+                  <span>${isUrdu ? 'رابطہ کریں' : 'Get in touch'}</span>
+                  <span class="hover-arrow" aria-hidden="true">${arrow}</span>
+                </button>
+                <a href="#practice-areas" data-scroll="#practice-areas" class="btn btn-outline-dark">
+                  <span>${isUrdu ? 'ہماری مہارت دیکھیں' : 'Explore our expertise'}</span>
+                  <span class="hover-arrow-down" aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="hero-dot-ring" id="hero-dot-ring" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- The Firm -->
-    <section class="band bg-offwhite">
+    <!-- The Firm (enters cleanly as the next normal section after banner + text scroll up) -->
+    <section id="firm-intro" class="band bg-offwhite hero-cover-next">
       <div class="container grid-12" style="align-items:start;">
         <div class="col-span-3 sticky-col stack-sm">
           <p class="kicker kicker-forest reveal">${isUrdu ? 'لاء فرم' : 'The Firm'}</p>
@@ -470,7 +519,7 @@ export function renderHomePage(lang, activePracticeId) {
       </div>
     </section>
 
-    <!-- Credentials Parallax Band (Unique image: homeCredentialsBg) -->
+    <!-- Credentials — Architectural 3-Column Standing Triptych (Unique image: homeCredentialsBg) -->
     <section class="band credentials-band">
       <div class="hero-bg" data-parallax="creds" aria-hidden="true">
         ${safeImageHtml({ src: ASSETS.homeCredentialsBg, alt: '', ariaHidden: true })}
@@ -480,7 +529,7 @@ export function renderHomePage(lang, activePracticeId) {
         <div class="section-head">
           <div class="stack-sm reveal">
             <p class="kicker kicker-mint">${isUrdu ? 'پیشہ ورانہ اسناد' : 'Credentials'}</p>
-            <h2 class="display-md text-balance">${isUrdu ? 'پیشہ ورانہ اسناد۔ عزم کی بنیاد پر۔' : 'Professional credentials. Built on commitment.'}</h2>
+            <h2 class="display-md text-balance">${isUrdu ? 'مصدقہ حیثیت۔ شفاف ریکارڈ۔' : 'Verified standing. Clear record.'}</h2>
           </div>
           <div class="reveal">
             <button type="button" data-nav="credentials" class="btn btn-mint">
@@ -490,120 +539,160 @@ export function renderHomePage(lang, activePracticeId) {
           </div>
         </div>
 
-        <div class="grid-12" style="gap:24px;">
-          <div class="col-span-7 reveal">
-            <article class="card-dark spotlight-card spotlight-dark">
-              <div class="card-pad card-pad-lg stack-md">
-                <p class="kicker kicker-mint">${escapeHtml(isUrdu ? primaryCred.kickerUr : primaryCred.kicker)}</p>
-                <h3 class="headline-md">${escapeHtml(isUrdu ? primaryCred.titleUr : primaryCred.title)}</h3>
-                <p class="body-md text-muted-dark">${escapeHtml(isUrdu ? primaryCred.summaryUr : primaryCred.summary)}</p>
+        <div class="cred-triptych">
+          ${HOME_CREDENTIALS.map((cred, i) => `
+            <button type="button" class="cred-plinth${i === 0 ? ' cred-plinth-lead' : ''} reveal" data-modal-kicker="${isUrdu ? 'دستاویز کا جائزہ' : 'Document Preview'}" data-modal-title="${escapeHtml(isUrdu ? cred.modalTitleUr : cred.modalTitle)}" data-modal-body="${escapeHtml(isUrdu ? cred.modalBodyUr : cred.modalBody)}">
+              <div class="cred-plinth-top">
+                <span class="cred-plinth-num font-mono tabular" aria-hidden="true">0${i + 1}</span>
+                <span class="cred-status-tag font-mono">${escapeHtml(isUrdu ? cred.footerLabelUr : cred.footerLabel)}</span>
               </div>
-              <div class="card-foot-dark">
-                <span class="label-sm" style="color:var(--mint);">${escapeHtml(isUrdu ? primaryCred.footerLabelUr : primaryCred.footerLabel)}</span>
-                <button type="button" class="link-draw" style="color:var(--pure-white);" data-modal-kicker="${isUrdu ? 'دستاویز کا جائزہ' : 'Document Preview'}" data-modal-title="${escapeHtml(isUrdu ? primaryCred.modalTitleUr : primaryCred.modalTitle)}" data-modal-body="${escapeHtml(isUrdu ? primaryCred.modalBodyUr : primaryCred.modalBody)}">
-                  <span>${escapeHtml(isUrdu ? primaryCred.buttonLabelUr : primaryCred.buttonLabel)}</span>
-                  <span class="hover-arrow" aria-hidden="true">${arrow}</span>
-                </button>
+
+              <div class="cred-plinth-body stack-sm">
+                <p class="kicker kicker-mint">${escapeHtml(isUrdu ? cred.kickerUr : cred.kicker)}</p>
+                <h3 class="${i === 0 ? 'display-sm' : 'headline-sm'} cred-plinth-title">${escapeHtml(isUrdu ? cred.titleUr : cred.title)}</h3>
+                <p class="${i === 0 ? 'body-md' : 'body-sm'} text-muted-dark">${escapeHtml(isUrdu ? cred.summaryUr : cred.summary)}</p>
               </div>
-            </article>
-          </div>
 
-          <div class="col-span-5" style="display:flex;flex-direction:column;gap:24px;">
-            ${secondaryCreds.map((cred) => `
-              <article class="card-dark spotlight-card spotlight-dark reveal">
-                <div class="card-pad stack-sm">
-                  <p class="kicker kicker-mint">${escapeHtml(isUrdu ? cred.kickerUr : cred.kicker)}</p>
-                  <h3 class="headline-sm">${escapeHtml(isUrdu ? cred.titleUr : cred.title)}</h3>
-                  <p class="body-sm text-muted-dark">${escapeHtml(isUrdu ? cred.summaryUr : cred.summary)}</p>
-                </div>
-                <div class="card-foot-dark">
-                  <span class="label-sm" style="color:var(--mint);">${escapeHtml(isUrdu ? cred.footerLabelUr : cred.footerLabel)}</span>
-                  <button type="button" class="link-draw" style="color:var(--pure-white);" data-modal-kicker="${isUrdu ? 'دستاویز کا جائزہ' : 'Document Preview'}" data-modal-title="${escapeHtml(isUrdu ? cred.modalTitleUr : cred.modalTitle)}" data-modal-body="${escapeHtml(isUrdu ? cred.modalBodyUr : cred.modalBody)}">
-                    <span>${escapeHtml(isUrdu ? cred.buttonLabelUr : cred.buttonLabel)}</span>
-                    <span class="hover-arrow" aria-hidden="true">${arrow}</span>
-                  </button>
-                </div>
-              </article>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The Team — Names-Only Roster (no duplicate images, no extra info) -->
-    <section class="band bg-offwhite">
-      <div class="container stack-lg">
-        <div class="section-head" style="margin-bottom:0;">
-          <div class="stack-sm reveal">
-            <p class="kicker kicker-forest">${isUrdu ? 'قانونی ٹیم' : 'The Team'}</p>
-            <h2 class="display-md">${isUrdu ? 'الاثر کی ٹیم۔' : 'Chambers Team.'}</h2>
-          </div>
-          <div class="reveal">
-            <button type="button" data-nav="team" class="btn btn-dark">
-              <span>${isUrdu ? 'ٹیم صفحہ دیکھیں' : 'View team page'}</span>
-              <span class="hover-arrow" aria-hidden="true">${arrow}</span>
+              <div class="cred-plinth-foot">
+                <span class="cred-plinth-action label-sm">${escapeHtml(isUrdu ? cred.buttonLabelUr : cred.buttonLabel)}</span>
+                <span class="cred-plinth-arrow" aria-hidden="true">${arrow}</span>
+              </div>
             </button>
+          `).join('')}
+        </div>
+
+        <div class="cred-anchor-bar reveal">
+          <div class="cred-anchor-item">
+            <span class="cred-anchor-label font-mono">${isUrdu ? 'دفتر' : 'Chambers'}</span>
+            <span class="cred-anchor-val">${escapeHtml(isUrdu ? FIRM_CONTACT.addressShortUr : FIRM_CONTACT.addressShortEn)}</span>
+          </div>
+          <div class="cred-anchor-item">
+            <span class="cred-anchor-label font-mono">${isUrdu ? 'پریکٹس' : 'Practice'}</span>
+            <span class="cred-anchor-val">${isUrdu ? '2023 سے فعال' : 'Active since 2023'}</span>
+          </div>
+          <div class="cred-anchor-item">
+            <span class="cred-anchor-label font-mono">${isUrdu ? 'اوقاتِ کار' : 'Hours'}</span>
+            <span class="cred-anchor-val">${escapeHtml(isUrdu ? FIRM_CONTACT.hoursUr : FIRM_CONTACT.hoursEn)}</span>
           </div>
         </div>
-        ${renderRosterGrid(lang)}
       </div>
     </section>
 
-    <!-- Legal Insights -->
+    <!-- The Team — Pinned Scroll-Driven Roll-Call Spotlight (Names ONLY, no hover, scroll-driven) -->
+    ${renderPinnedTeamSection(lang, {
+      kicker: isUrdu ? 'قانونی ٹیم' : 'The Team',
+      heading: isUrdu ? 'الاثر کی ٹیم۔' : 'Chambers Team.',
+      showCta: true,
+    })}
+
+    <!-- Legal Briefings — Asymmetric Editorial Broadsheet Spread (opens in-place reader modal) -->
     <section class="band bg-beige">
       <div class="container">
         <div class="section-head">
           <div class="stack-sm reveal">
-            <p class="kicker kicker-forest">${isUrdu ? 'قانونی معلومات' : 'Qanooni Maloomat · Legal Insights'}</p>
+            <p class="kicker kicker-forest">${isUrdu ? 'قانونی معلومات' : 'Qanooni Maloomat · Legal Briefings'}</p>
             <h2 class="display-md">${isUrdu ? 'قانونی معلومات اور رہنما نکات۔' : 'Law, Demystified.'}</h2>
           </div>
           <div class="reveal">
-            <button type="button" data-nav="insights" class="link-draw" style="color:var(--forest-green);">
-              <span>${isUrdu ? 'تمام مضامین دیکھیں' : 'All insights'}</span>
-              <span class="hover-arrow" aria-hidden="true">${arrow}</span>
-            </button>
+            <span class="label-sm kicker-forest">${isUrdu ? 'مختصر مطالعہ کے لیے کسی بھی کارڈ پر کلک کریں' : 'Select any briefing to read'}</span>
           </div>
         </div>
 
-        <div class="grid-3">
-          ${homeInsights.map((article) => `
-            <article class="card-offwhite spotlight-card spotlight-light insight-card-hover card-pad reveal">
-              <div class="stack-sm" style="margin-bottom:24px;">
-                <p class="label-sm kicker-muted">${escapeHtml(isUrdu ? article.kickerUr : article.kicker)}</p>
-                <h3 class="headline-sm insight-title">${escapeHtml(isUrdu ? article.titleUr : article.title)}</h3>
-                <p class="body-sm text-muted-light">${escapeHtml(isUrdu ? article.excerptUr : article.excerpt)}</p>
+        <div class="insight-spread-grid">
+          ${(() => {
+            const lead = homeInsights[0];
+            const dispatches = homeInsights.slice(1);
+            return `
+              <article class="insight-lead-card reveal" data-article-id="${escapeHtml(lead.id)}" role="button" tabindex="0">
+                <div class="insight-lead-top">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <span class="kicker kicker-mint">${escapeHtml(isUrdu ? lead.kickerUr : lead.kicker)}</span>
+                    <span class="label-sm text-muted-dark">· ${escapeHtml(isUrdu ? lead.readTimeUr : lead.readTime)}</span>
+                  </div>
+                  <span class="insight-lead-num font-mono tabular" aria-hidden="true">${escapeHtml(lead.index)}</span>
+                </div>
+                <div class="insight-lead-body stack-md">
+                  <h3 class="display-sm insight-lead-title">${escapeHtml(isUrdu ? lead.titleUr : lead.title)}</h3>
+                  <p class="body-lg text-muted-dark">${escapeHtml(isUrdu ? lead.excerptUr : lead.excerpt)}</p>
+                </div>
+                <div class="insight-lead-foot">
+                  <span class="label-sm" style="color:var(--mint);">${escapeHtml(isUrdu ? lead.reviewStatusUr : lead.reviewStatus)}</span>
+                  <span class="insight-lead-cta">
+                    <span>${isUrdu ? 'مضمون پڑھیں' : 'Read briefing'}</span>
+                    <span class="hover-arrow" aria-hidden="true">${arrow}</span>
+                  </span>
+                </div>
+              </article>
+
+              <div class="insight-dispatch-stack">
+                ${dispatches.map((article) => `
+                  <article class="insight-dispatch-row reveal" data-article-id="${escapeHtml(article.id)}" role="button" tabindex="0">
+                    <div class="insight-dispatch-meta">
+                      <span class="insight-dispatch-num font-mono tabular" aria-hidden="true">${escapeHtml(article.index)}</span>
+                      <span class="label-sm kicker-forest">${escapeHtml(isUrdu ? article.kickerUr : article.kicker)}</span>
+                      <span class="label-sm kicker-muted" style="margin-inline-start:auto;">${escapeHtml(isUrdu ? article.readTimeUr : article.readTime)}</span>
+                    </div>
+                    <h3 class="headline-sm insight-dispatch-title">${escapeHtml(isUrdu ? article.titleUr : article.title)}</h3>
+                    <p class="body-sm text-muted-light">${escapeHtml(isUrdu ? article.excerptUr : article.excerpt)}</p>
+                    <span class="link-draw insight-dispatch-link">
+                      <span>${isUrdu ? 'مضمون پڑھیں' : 'Read note'}</span>
+                      <span class="hover-arrow" aria-hidden="true">${arrow}</span>
+                    </span>
+                  </article>
+                `).join('')}
               </div>
-              <button type="button" data-nav="insights" class="link-draw" style="color:var(--forest-green);align-self:flex-start;">
-                <span>${isUrdu ? 'مضمون پڑھیں' : 'Read note'}</span>
-                <span class="hover-arrow" aria-hidden="true">${arrow}</span>
-              </button>
-            </article>
-          `).join('')}
+            `;
+          })()}
         </div>
       </div>
     </section>
 
-    <!-- Frequently Asked Questions (matches FAQPage JSON-LD) -->
-    <section class="band bg-offwhite">
-      <div class="container grid-12" style="align-items:start;">
-        <div class="col-span-4 sticky-col stack-sm reveal">
-          <p class="kicker kicker-forest">${isUrdu ? 'عمومی سوالات' : 'Common Questions'}</p>
-          <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین میں قانونی مشاورت۔' : 'Frequently asked questions.'}</h2>
-          <p class="body-md text-muted-light">${isUrdu ? 'الاثر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'Key details on reaching an advocate at Al-Asar Law Firm in Mandi Bahauddin.'}</p>
-        </div>
-        <div class="col-span-8 reveal">
-          <div class="faq-list">
-            ${HOME_FAQS.map((item, idx) => `
-              <details class="faq-item"${idx === 0 ? ' open' : ''}>
-                <summary>
-                  <span>${escapeHtml(isUrdu ? item.qUr : item.q)}</span>
-                  <span class="faq-toggle-icon" aria-hidden="true">+</span>
-                </summary>
-                <div class="faq-answer">
-                  <p class="body-md text-muted-light">${escapeHtml(isUrdu ? item.aUr : item.a)}</p>
-                </div>
-              </details>
-            `).join('')}
+    <!-- Frequently Asked Questions — Pinned Scroll-Driven Accordion (matches FAQPage JSON-LD) -->
+    <section id="common-questions" class="faq-track bg-offwhite">
+      <div class="faq-sticky">
+        <div class="container grid-12" style="align-items:start;">
+          <div class="col-span-4 stack-sm reveal">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <p class="kicker kicker-forest">${isUrdu ? 'عمومی سوالات' : 'Common Questions'}</p>
+              <span class="faq-step-counter tabular" id="faq-step-counter" aria-live="polite">01 / 0${HOME_FAQS.length}</span>
+            </div>
+            <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین میں قانونی مشاورت۔' : 'Frequently asked questions.'}</h2>
+            <p class="body-md text-muted-light">${isUrdu ? 'الاثر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'Key details on reaching an advocate at Al-Asar Law Firm in Mandi Bahauddin.'}</p>
+            <div class="faq-progress-rail" aria-hidden="true">
+              <div class="faq-progress-fill" id="faq-progress-fill"></div>
+            </div>
+          </div>
+          <div class="col-span-8 reveal">
+            <div class="faq-list" id="faq-accordion-list">
+              ${HOME_FAQS.map((item, idx) => {
+                const isOpen = idx === 0;
+                const panelId = `faq-panel-${idx}`;
+                return `
+                  <div class="faq-row${isOpen ? ' is-open' : ''}" data-faq-row="${idx}">
+                    <button
+                      type="button"
+                      class="faq-trigger"
+                      data-faq-toggle="${idx}"
+                      aria-expanded="${isOpen ? 'true' : 'false'}"
+                      aria-controls="${panelId}"
+                    >
+                      <span class="faq-question-wrap">
+                        <span class="faq-index font-mono tabular" aria-hidden="true">0${idx + 1}</span>
+                        <span class="faq-question">${escapeHtml(isUrdu ? item.qUr : item.q)}</span>
+                      </span>
+                      <span class="faq-toggle-icon" aria-hidden="true">${isOpen ? '−' : '+'}</span>
+                    </button>
+                    <div id="${panelId}" class="faq-panel" role="region">
+                      <div class="faq-panel-inner">
+                        <div class="faq-answer">
+                          <p class="body-md text-muted-light">${escapeHtml(isUrdu ? item.aUr : item.a)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -615,89 +704,127 @@ export function renderHomePage(lang, activePracticeId) {
 
 export function renderAboutPage(lang) {
   const isUrdu = lang === 'ur';
-  const arrow = arrowFor(lang);
 
   const stats = isUrdu
     ? [
         ['شعبہ جات', '04 بنیادی شعبے'],
-        ['پرنسپل', 'نواب حسن'],
+        ['پرنسپل', 'نواب حسن سپرا'],
         ['چیمبرز', 'آفس 396'],
         ['پریکٹس آغاز', '2023 سے'],
       ]
     : [
         ['Disciplines', '04 Core Areas'],
-        ['Principal', 'Nawab Hassan'],
+        ['Principal', 'Nawab Hassan Sipra'],
         ['Chambers', 'Office 396'],
         ['Practising Since', '2023'],
       ];
 
+  const milestones = isUrdu
+    ? [
+        ['2023', 'منڈی بہاؤالدین میں آغاز', 'دیوانی، فوجداری، عائلی اور ٹیکس مشاورت کے لیے خود مختار چیمبرز کا قیام۔'],
+        ['آفس 396', 'ڈسٹرکٹ کورٹس چیمبرز', 'لائرز منی کلب کے قریب روزانہ عدالتی پیشیاں اور رازدارانہ ملاقاتیں۔'],
+        ['04 اضلاع', 'علاقائی رسائی', 'منڈی بہاؤالدین، جہلم، کھاریاں اور پھالیہ میں انگریزی، اردو اور پنجابی میں خدمات۔'],
+      ]
+    : [
+        ['2023', 'Founded in Mandi Bahauddin', 'Independent chambers established for disciplined civil, criminal, family, and tax counsel.'],
+        ['Office 396', 'District Courts Chambers', 'Daily appearances and confidential consultations near Lawyers Mini Club.'],
+        ['04 Regions', 'Regional Reach', 'Serving Mandi Bahauddin, Jhelum, Kharian, and Phalia in English, Urdu, and Punjabi.'],
+      ];
+
   return `<main>
-    <section class="band-compact bg-forest border-b-dark">
-      <div class="container stack-xl">
-        <div class="stack-md hero-enter">
+    <!-- Full-Width Unique WebP Banner: bannerAbout -->
+    <section class="hero-banner hero-banner-wide border-b-dark">
+      <div class="hero-bg" data-parallax="hero" aria-hidden="true">
+        ${safeImageHtml({ src: ASSETS.bannerAbout, alt: isUrdu ? 'پنجاب ڈسٹرکٹ کورٹس کے چیمبرز کا برآمدہ' : 'Sunlit arched veranda corridor of law chambers in Punjab', ariaHidden: true, priority: true })}
+      </div>
+      <div class="hero-scrim-side" aria-hidden="true"></div>
+      <div class="banner-shell">
+        <div class="hero-content hero-enter stack-lg">
           <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '02 / الاثر لاء فرم کا تعارف' : '02 / About Al-Asar Law Firm'}</p>
-          <h1 class="display-xl text-balance reveal hero-d2" style="max-width:900px;">
+          <h1 class="display-xl text-balance reveal hero-d2" style="max-width:920px;">
             ${isUrdu ? 'اصولوں پر قائم۔ منڈی بہاؤالدین سے وابستہ۔' : 'Built on principle. Grounded in Mandi Bahauddin.'}
           </h1>
-          <p class="body-lg text-muted-dark reveal hero-d3">
+          <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
             ${isUrdu
               ? 'آفس 396، ڈسٹرکٹ کورٹس، لائرز منی کلب کے قریب منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں خود مختار قانونی چیمبرز۔'
               : 'An independent law firm in Mandi Bahauddin led by Advocate Nawab Hassan Sipra from Office 396, District Courts, near Lawyers Mini Club.'}
           </p>
         </div>
-        <div class="grid-4">
+        <div class="banner-datum-strip reveal hero-d4">
           ${stats.map(([label, val]) => `
-            <div class="card-dark spotlight-card spotlight-dark card-pad reveal">
-              <p class="kicker kicker-mint">${escapeHtml(label)}</p>
-              <p class="headline-sm tabular" style="margin-top:6px;">${escapeHtml(val)}</p>
+            <div class="banner-datum-cell">
+              <span class="kicker kicker-mint">${escapeHtml(label)}</span>
+              <span class="banner-datum-val tabular">${escapeHtml(val)}</span>
             </div>
           `).join('')}
         </div>
       </div>
     </section>
 
+    <!-- 01 / Firm History & Foundation — Redesigned Editorial Monograph Layout -->
     <section class="band bg-offwhite">
-      <div class="container grid-12" style="align-items:start;">
-        <div class="col-span-5 sticky-col reveal">
-          <!-- Unique image: aboutChambersDesk -->
-          <figure class="card-light" style="overflow:hidden;">
-            <div class="safe-img-frame chambers-frame">
+      <div class="container stack-xl">
+        <div class="history-masthead reveal">
+          <div class="stack-sm">
+            <p class="kicker kicker-forest">${isUrdu ? '01 / فرم کی بنیاد اور تاریخ' : '01 / Firm History & Foundation'}</p>
+            <h2 class="display-lg text-balance" style="max-width:740px;">
+              ${isUrdu
+                ? 'ایک چیمبرز ڈیسک سے ہمہ جہت قانونی مشاورت تک۔'
+                : 'From a single chambers desk to a multi-disciplinary legal practice.'}
+            </h2>
+          </div>
+          <span class="history-year-mark font-mono tabular" aria-hidden="true">2023</span>
+        </div>
+
+        <div class="history-editorial-grid">
+          <figure class="history-photo-plate reveal">
+            <!-- Unique image: aboutChambersDesk -->
+            <div class="safe-img-frame history-img-wrap">
               ${safeImageHtml({ src: ASSETS.aboutChambersDesk, alt: isUrdu ? 'الاثر لاء فرم آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین' : 'Al-Asar Law Firm consultation desk at Office 396, District Courts Mandi Bahauddin' })}
             </div>
-            <figcaption class="chambers-caption label-sm">
-              <span style="color:var(--mint);">${isUrdu ? 'الاثر چیمبرز' : 'Al-Asar Chambers'}</span>
-              <span>${isUrdu ? 'آفس 396 · منڈی بہاؤالدین' : 'Office 396 · Mandi Bahauddin'}</span>
+            <figcaption class="history-photo-cap label-sm">
+              <span>${isUrdu ? 'الاثر چیمبرز' : 'Al-Asar Chambers'}</span>
+              <span class="font-mono">${isUrdu ? 'آفس 396 · منڈی بہاؤالدین' : 'Office 396 · Mandi Bahauddin'}</span>
             </figcaption>
           </figure>
-        </div>
-        <div class="col-span-7 stack-lg">
-          <p class="kicker kicker-forest reveal">${isUrdu ? '01 / فرم کی بنیاد اور تاریخ' : '01 / Firm History & Foundation'}</p>
-          <h2 class="display-md text-balance reveal">
-            ${isUrdu
-              ? 'ایک چیمبرز ڈیسک سے ہمہ جہت قانونی مشاورت تک۔'
-              : 'From a single chambers desk to a multi-disciplinary legal practice.'}
-          </h2>
-          <div class="rule-draw rule-mid rule-forest"></div>
-          <p class="body-lg text-muted-light reveal">
-            ${isUrdu
-              ? 'الاثر لاء فرم کا قیام 2023 میں منڈی بہاؤالدین میں اس واضح مقصد کے ساتھ عمل میں آیا کہ پیچیدہ قانونی زبان کی جگہ منظم عدالتی تیاری اور دیانتدارانہ، براہ راست رہنمائی فراہم کی جائے۔'
-              : 'Al-Asar Law Firm was founded in Mandi Bahauddin in 2023 with a clear purpose: to replace opaque legal jargon with disciplined courtroom preparation and honest, direct client guidance.'}
-          </p>
-          <p class="body-md text-muted-light reveal">
-            ${isUrdu
-              ? 'آفس 396، ڈسٹرکٹ کورٹس، لائرز منی کلب کے قریب واقع ہماری فرم منڈی بہاؤالدین، جہلم، کھاریاں اور پھالیہ کے موکلین کو انگریزی، اردو اور پنجابی میں خدمات فراہم کرتی ہے۔'
-              : 'Located at Office 396, District Courts, near Lawyers Mini Club, the firm serves clients across Mandi Bahauddin, Jhelum, Kharian, and Phalia in English, Urdu, and Punjabi.'}
-          </p>
-          <div class="grid-2 reveal">
-            <div class="card-light card-pad">
-              <p class="kicker kicker-forest">${isUrdu ? 'پتہ' : 'Location'}</p>
-              <p class="body-md" style="margin-top:6px;">${escapeHtml(isUrdu ? FIRM_CONTACT.addressUr : FIRM_CONTACT.addressEn)}</p>
-            </div>
-            <div class="card-light card-pad">
-              <p class="kicker kicker-forest">${isUrdu ? 'اوقاتِ کار' : 'Office Hours'}</p>
-              <p class="body-md" style="margin-top:6px;">${escapeHtml(isUrdu ? FIRM_CONTACT.hoursUr : FIRM_CONTACT.hoursEn)}</p>
-            </div>
+
+          <div class="history-copy-col stack-lg reveal">
+            <p class="history-lead">
+              ${isUrdu
+                ? 'الاثر لاء فرم کا قیام 2023 میں منڈی بہاؤالدین میں اس واضح مقصد کے ساتھ عمل میں آیا کہ پیچیدہ قانونی زبان کی جگہ منظم عدالتی تیاری اور دیانتدارانہ، براہ راست رہنمائی فراہم کی جائے۔'
+                : 'Al-Asar Law Firm was founded in Mandi Bahauddin in 2023 with a clear purpose: to replace opaque legal jargon with disciplined courtroom preparation and honest, direct client guidance.'}
+            </p>
+            <p class="body-md text-muted-light">
+              ${isUrdu
+                ? 'آفس 396، ڈسٹرکٹ کورٹس، لائرز منی کلب کے قریب واقع ہماری فرم منڈی بہاؤالدین، جہلم، کھاریاں اور پھالیہ کے موکلین کو انگریزی، اردو اور پنجابی میں خدمات فراہم کرتی ہے۔'
+                : 'Located at Office 396, District Courts, near Lawyers Mini Club, the firm serves clients across Mandi Bahauddin, Jhelum, Kharian, and Phalia in English, Urdu, and Punjabi.'}
+            </p>
+
+            <dl class="history-facts-ledger">
+              <div class="history-fact-row">
+                <dt class="kicker kicker-forest">${isUrdu ? 'مقام' : 'Location'}</dt>
+                <dd class="body-md">${escapeHtml(isUrdu ? FIRM_CONTACT.addressUr : FIRM_CONTACT.addressEn)}</dd>
+              </div>
+              <div class="history-fact-row">
+                <dt class="kicker kicker-forest">${isUrdu ? 'اوقاتِ کار' : 'Office Hours'}</dt>
+                <dd class="body-md">${escapeHtml(isUrdu ? FIRM_CONTACT.hoursUr : FIRM_CONTACT.hoursEn)}</dd>
+              </div>
+              <div class="history-fact-row">
+                <dt class="kicker kicker-forest">${isUrdu ? 'زبانیں' : 'Languages'}</dt>
+                <dd class="body-md">${escapeHtml(isUrdu ? FIRM_CONTACT.languagesUr : FIRM_CONTACT.languagesEn)}</dd>
+              </div>
+            </dl>
           </div>
+        </div>
+
+        <div class="history-milestones reveal">
+          ${milestones.map(([mark, title, desc]) => `
+            <div class="history-milestone-col">
+              <span class="history-milestone-mark font-mono tabular">${escapeHtml(mark)}</span>
+              <h3 class="title-lg">${escapeHtml(title)}</h3>
+              <p class="body-sm text-muted-light">${escapeHtml(desc)}</p>
+            </div>
+          `).join('')}
         </div>
       </div>
     </section>
@@ -730,24 +857,14 @@ export function renderAboutPage(lang) {
       </div>
     </section>
 
-    <section class="band bg-offwhite">
-      <div class="container stack-lg">
-        <div class="section-head" style="margin-bottom:0;">
-          <div class="stack-sm reveal">
-            <p class="kicker kicker-forest">${isUrdu ? '03 / چیمبرز ٹیم' : '03 / Chambers Team'}</p>
-            <h2 class="display-md">${isUrdu ? 'ایڈووکیٹ نواب حسن سپرا کی قیادت میں۔' : 'Led by Advocate Nawab Hassan Sipra.'}</h2>
-          </div>
-          <div class="reveal">
-            <button type="button" data-nav="team" class="btn btn-dark">
-              <span>${isUrdu ? 'ٹیم صفحہ دیکھیں' : 'View team page'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
-            </button>
-          </div>
-        </div>
-        ${renderRosterGrid(lang)}
-      </div>
-    </section>
+    <!-- 03 / Chambers Team — Same Pinned Scroll-Driven Spotlight (NO hover, Names ONLY) -->
+    ${renderPinnedTeamSection(lang, {
+      kicker: isUrdu ? '03 / چیمبرز ٹیم' : '03 / Chambers Team',
+      heading: isUrdu ? 'ایڈووکیٹ نواب حسن سپرا کی قیادت میں۔' : 'Led by Advocate Nawab Hassan Sipra.',
+      showCta: true,
+    })}
 
-    ${renderCtaBand(lang, '07', false)}
+    ${renderCtaBand(lang, '06', false)}
   </main>`;
 }
 
@@ -755,35 +872,36 @@ export function renderExpertisePage(lang) {
   const isUrdu = lang === 'ur';
   const arrow = arrowFor(lang);
 
-  const quickCards = isUrdu
+  const navJump = isUrdu
     ? [
-        ['civil', '01 / دیوانی', 'دیوانی مقدمات', 'ضابطہ دیوانی · قانونِ معاہدہ', 'scale'],
-        ['criminal', '02 / فوجداری', 'فوجداری مقدمات', 'تعزیراتِ پاکستان · ضمانت', 'shieldCheck'],
-        ['family', '03 / عائلی', 'عائلی معاملات', 'فیملی کورٹس ایکٹ · عائلی قوانین', 'home'],
-        ['corporate', '04 / کارپوریٹ', 'ٹیکس اور کارپوریٹ', 'کمپنیز ایکٹ · انکم ٹیکس آرڈیننس', 'barChart'],
+        ['civil', '01', 'دیوانی مقدمات'],
+        ['criminal', '02', 'فوجداری مقدمات'],
+        ['family', '03', 'عائلی معاملات'],
+        ['corporate', '04', 'ٹیکس اور کارپوریٹ'],
       ]
     : [
-        ['civil', '01 / Civil', 'Civil Litigation', 'CPC · Specific Relief Act', 'scale'],
-        ['criminal', '02 / Criminal', 'Criminal Litigation', 'PPC · CrPC Bail Statutes', 'shieldCheck'],
-        ['family', '03 / Family', 'Family Matters', 'Family Courts Act · MFLO', 'home'],
-        ['corporate', '04 / Corporate', 'Tax & Corporate', 'Companies Act · ITO 2001', 'barChart'],
+        ['civil', '01', 'Civil Litigation'],
+        ['criminal', '02', 'Criminal Litigation'],
+        ['family', '03', 'Family Matters'],
+        ['corporate', '04', 'Tax & Corporate'],
       ];
 
   const modules = [
     {
       id: 'civil',
-      dark: false,
+      index: '01',
+      surface: 'light',
       reversed: false,
       img: ASSETS.expertiseCivil,
       alt: isUrdu ? 'منڈی بہاؤالدین میں دیوانی مقدمات اور قانونی کتب' : 'Civil Litigation chambers and legal volumes in Mandi Bahauddin',
-      kicker: isUrdu ? '01 / دیوانی مقدمات' : '01 / Civil Litigation',
+      kicker: isUrdu ? 'دیوانی مقدمات' : 'Civil Litigation',
       title: isUrdu ? 'جائیداد، معاہدے اور دیوانی چارہ جوئی' : 'Property, Contracts & Civil Remedies',
       statutes: isUrdu ? 'ضابطہ دیوانی · قانونِ تعمیلِ مختص' : 'CPC · Specific Relief Act',
-      workflowLabel: isUrdu ? 'مقدمے کا طریقہ کار' : 'Litigation Workflow',
+      workflowLabel: isUrdu ? 'مقدمے کا طریقہ کار' : 'Litigation Pathway',
       courtLabel: isUrdu ? 'ضلعی عدالت اور ہائی کورٹ' : 'District & High Court',
       steps: isUrdu
-        ? [['مرحلہ 01', 'ملکیت کی جانچ'], ['مرحلہ 02', 'حکمِ امتناعی'], ['مرحلہ 03', 'شہادت و ٹرائل'], ['مرحلہ 04', 'ڈگری و اپیل']]
-        : [['Step 01', 'Title Audit'], ['Step 02', 'Stay & Injunction'], ['Step 03', 'Evidence & Trial'], ['Step 04', 'Decree & Appeal']],
+        ? [['01', 'ملکیت کی جانچ'], ['02', 'حکمِ امتناعی'], ['03', 'شہادت و ٹرائل'], ['04', 'ڈگری و اپیل']]
+        : [['01', 'Title Audit'], ['02', 'Stay & Injunction'], ['03', 'Evidence & Trial'], ['04', 'Decree & Appeal']],
       pillars: isUrdu
         ? [
             ['home', 'جائیداد اور ملکیت', 'استقراریہ دعوے، تقسیم اور حدود کے تحفظ کے مقدمات۔'],
@@ -802,18 +920,19 @@ export function renderExpertisePage(lang) {
     },
     {
       id: 'criminal',
-      dark: true,
+      index: '02',
+      surface: 'forest',
       reversed: true,
       img: ASSETS.expertiseCriminal,
       alt: isUrdu ? 'فوجداری مقدمات کی فائلیں اور عدالتی وکالت' : 'Criminal Litigation case files and courtroom advocacy',
-      kicker: isUrdu ? '02 / فوجداری مقدمات' : '02 / Criminal Litigation',
+      kicker: isUrdu ? 'فوجداری مقدمات' : 'Criminal Litigation',
       title: isUrdu ? 'ضمانت، ٹرائل دفاع اور نظرثانی' : 'Bail, Trial Defense & Revisions',
       statutes: isUrdu ? 'تعزیراتِ پاکستان · ضابطہ فوجداری' : 'PPC · CrPC Bail Statutes',
-      workflowLabel: isUrdu ? 'دفاع اور ضمانت کے مراحل' : 'Defense & Bail Pipeline',
+      workflowLabel: isUrdu ? 'دفاع اور ضمانت کے مراحل' : 'Defense & Bail Pathway',
       courtLabel: isUrdu ? 'سیشن اور ہائی کورٹ' : 'Sessions & High Court',
       steps: isUrdu
-        ? [['مرحلہ 01', 'قبل از گرفتاری ضمانت'], ['مرحلہ 02', 'بعد از گرفتاری ضمانت'], ['مرحلہ 03', 'ٹرائل دفاع'], ['مرحلہ 04', 'نظرثانی و اپیلیں']]
-        : [['Stage 01', 'Pre-Arrest Bail'], ['Stage 02', 'Post-Arrest Bail'], ['Stage 03', 'Trial Defense'], ['Stage 04', 'Revisions & Appeals']],
+        ? [['01', 'قبل از گرفتاری ضمانت'], ['02', 'بعد از گرفتاری ضمانت'], ['03', 'ٹرائل دفاع'], ['04', 'نظرثانی و اپیلیں']]
+        : [['01', 'Pre-Arrest Bail'], ['02', 'Post-Arrest Bail'], ['03', 'Trial Defense'], ['04', 'Revisions & Appeals']],
       pillars: isUrdu
         ? [
             ['shieldCheck', 'ضمانت کی درخواستیں', 'حفاظتی قبل از گرفتاری اور بعد از گرفتاری ضمانت کی وکالت۔'],
@@ -832,18 +951,19 @@ export function renderExpertisePage(lang) {
     },
     {
       id: 'family',
-      dark: false,
+      index: '03',
+      surface: 'beige',
       reversed: false,
       img: ASSETS.expertiseFamily,
       alt: isUrdu ? 'الاثر لاء فرم کا نجی عائلی مشاورتی چیمبر' : 'Private family law consultation chambers at Al-Asar Law Firm',
-      kicker: isUrdu ? '03 / عائلی معاملات' : '03 / Family Matters',
+      kicker: isUrdu ? 'عائلی معاملات' : 'Family Matters',
       title: isUrdu ? 'حضانت، نان نفقہ اور تنسیخِ نکاح' : 'Custody, Maintenance & Dissolution',
       statutes: isUrdu ? 'فیملی کورٹس ایکٹ · مسلم عائلی قوانین' : 'Family Courts Act · MFLO',
-      workflowLabel: isUrdu ? 'فیملی کورٹ حل کے مراحل' : 'Family Court Resolution Track',
+      workflowLabel: isUrdu ? 'فیملی کورٹ حل کے مراحل' : 'Resolution Pathway',
       courtLabel: isUrdu ? 'رازدارانہ مشاورت' : 'Confidential Counsel',
       steps: isUrdu
-        ? [['مرحلہ 01', 'نجی سماعت'], ['مرحلہ 02', 'ابتدائی مصالحت'], ['مرحلہ 03', 'سرپرستی و حضانت'], ['مرحلہ 04', 'ڈگری پر عملدرآمد']]
-        : [['Track 01', 'Private Intake'], ['Track 02', 'Pre-Trial Conciliation'], ['Track 03', 'Guardianship'], ['Track 04', 'Decree Execution']],
+        ? [['01', 'نجی سماعت'], ['02', 'ابتدائی مصالحت'], ['03', 'سرپرستی و حضانت'], ['04', 'ڈگری پر عملدرآمد']]
+        : [['01', 'Private Intake'], ['02', 'Pre-Trial Conciliation'], ['03', 'Guardianship'], ['04', 'Decree Execution']],
       pillars: isUrdu
         ? [
             ['heart', 'بچوں کی حضانت اور ملاقات', 'بچوں کی فلاح کو مقدم رکھتے ہوئے سرپرستی کی درخواستیں۔'],
@@ -862,18 +982,19 @@ export function renderExpertisePage(lang) {
     },
     {
       id: 'corporate',
-      dark: true,
+      index: '04',
+      surface: 'dark',
       reversed: true,
       img: ASSETS.expertiseCorporate,
       alt: isUrdu ? 'ٹیکس اور کارپوریٹ قانونی دستاویزات کا دفتر' : 'Tax and Corporate Law documentation and compliance workspace',
-      kicker: isUrdu ? '04 / ٹیکس اور کارپوریٹ' : '04 / Tax & Corporate',
+      kicker: isUrdu ? 'ٹیکس اور کارپوریٹ' : 'Tax & Corporate',
       title: isUrdu ? 'کاروباری تشکیل اور قانونی تعمیل' : 'Business Structuring & Compliance',
       statutes: isUrdu ? 'کمپنیز ایکٹ · انکم ٹیکس آرڈیننس 2001' : 'Companies Act · ITO 2001',
-      workflowLabel: isUrdu ? 'کارپوریٹ اور ٹیکس فریم ورک' : 'Corporate & Tax Matrix',
+      workflowLabel: isUrdu ? 'کارپوریٹ اور ٹیکس فریم ورک' : 'Advisory Pathway',
       courtLabel: isUrdu ? 'ایس ای سی پی · ایف بی آر' : 'SECP · FBR Compliance',
       steps: isUrdu
-        ? [['ستون 01', 'رجسٹریشن'], ['ستون 02', 'معاہدے'], ['ستون 03', 'ٹیکس گوشوارے'], ['ستون 04', 'مشاورت']]
-        : [['Pillar 01', 'Incorporation'], ['Pillar 02', 'Contracts'], ['Pillar 03', 'Tax Filings'], ['Pillar 04', 'Advisory']],
+        ? [['01', 'رجسٹریشن'], ['02', 'معاہدے'], ['03', 'ٹیکس گوشوارے'], ['04', 'مشاورت']]
+        : [['01', 'Incorporation'], ['02', 'Contracts'], ['03', 'Tax Filings'], ['04', 'Advisory']],
       pillars: isUrdu
         ? [
             ['fileText', 'تجارتی معاہدے', 'شراکت داری کے معاہدے، سپلائی کنٹریکٹس اور کرایہ نامے۔'],
@@ -892,117 +1013,118 @@ export function renderExpertisePage(lang) {
     },
   ];
 
-  const renderModule = (mod) => {
-    const mediaHtml = `
-      <div class="module-media safe-img-frame">
-        ${safeImageHtml({ src: mod.img, alt: mod.alt })}
-        <div class="module-media-scrim" aria-hidden="true"></div>
-        <div class="module-media-overlay stack-sm">
-          <p class="kicker kicker-mint">${escapeHtml(mod.kicker)}</p>
-          <h3 class="headline-lg" style="color:var(--pure-white);">${escapeHtml(mod.title)}</h3>
-          <p class="label-sm" style="color:var(--mint);">${escapeHtml(mod.statutes)}</p>
-        </div>
-      </div>
-    `;
-    const bodyHtml = `
-      <div class="card-pad card-pad-lg" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
-        <div class="workflow-box ${mod.dark ? 'workflow-box-dark' : 'workflow-box-light'}">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;">
-            <span class="kicker ${mod.dark ? 'kicker-mint' : 'kicker-forest'}">${escapeHtml(mod.workflowLabel)}</span>
-            <span class="label-sm ${mod.dark ? 'text-muted-dark' : 'kicker-muted'}">${escapeHtml(mod.courtLabel)}</span>
-          </div>
-          <div class="grid-4" style="gap:10px;">
-            ${mod.steps.map(([num, name], idx) => {
-              const cls = idx === 3
-                ? (mod.dark ? 'step-card step-card-mint' : 'step-card step-card-dark')
-                : mod.dark ? 'step-card step-card-dark' : 'step-card';
-              const numColor = idx === 3 && mod.dark
-                ? 'var(--dark-green)'
-                : mod.dark || idx === 3
-                  ? 'var(--mint)'
-                  : 'var(--forest-green)';
-              const textColor = idx === 3 && mod.dark
-                ? 'var(--dark-green)'
-                : mod.dark || idx === 3
-                  ? 'var(--pure-white)'
-                  : 'var(--charcoal)';
-              return `<div class="${cls}">
-                <span class="label-sm" style="color:${numColor};">${escapeHtml(num)}</span>
-                <p class="title-md" style="margin-top:4px;color:${textColor};">${escapeHtml(name)}</p>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>
+  const renderChapter = (mod) => {
+    const isDark = mod.surface === 'forest' || mod.surface === 'dark';
+    const bandCls =
+      mod.surface === 'forest'
+        ? 'bg-forest'
+        : mod.surface === 'dark'
+          ? 'bg-dark'
+          : mod.surface === 'beige'
+            ? 'bg-beige'
+            : 'bg-offwhite';
 
-        <div class="grid-2">
-          ${mod.pillars.map(([iconKey, pTitle, pDesc]) => `
-            <div class="pillar-cell ${mod.dark ? 'pillar-cell-dark' : 'pillar-cell-light'}">
-              <span class="icon-box ${mod.dark ? 'icon-box-mint' : 'icon-box-forest'}">${ICONS[iconKey]}</span>
-              <div>
-                <h4 class="title-md" style="color:${mod.dark ? 'var(--pure-white)' : 'var(--charcoal)'};">${escapeHtml(pTitle)}</h4>
-                <p class="body-sm ${mod.dark ? 'text-muted-dark' : 'text-muted-light'}" style="margin-top:4px;">${escapeHtml(pDesc)}</p>
+    return `
+      <section id="${escapeHtml(mod.id)}" class="exp-chapter ${bandCls}">
+        <div class="container stack-xl">
+          <div class="exp-chapter-head reveal${isDark ? ' is-dark' : ''}">
+            <div class="exp-chapter-title-group">
+              <span class="exp-chapter-num font-mono tabular" aria-hidden="true">${escapeHtml(mod.index)}</span>
+              <div class="stack-sm">
+                <p class="kicker ${isDark ? 'kicker-mint' : 'kicker-forest'}">${escapeHtml(mod.kicker)}</p>
+                <h2 class="display-md text-balance">${escapeHtml(mod.title)}</h2>
               </div>
             </div>
-          `).join('')}
-        </div>
+            <div class="exp-chapter-meta">
+              <span class="label-sm ${isDark ? 'text-muted-dark' : 'kicker-muted'}">${escapeHtml(mod.courtLabel)}</span>
+              <span class="label-sm ${isDark ? 'kicker-mint' : 'kicker-forest'}">${escapeHtml(mod.statutes)}</span>
+            </div>
+          </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid ${mod.dark ? 'var(--dark-outline-variant)' : 'var(--light-outline-variant)'};">
-          <span class="label-sm ${mod.dark ? 'kicker-mint' : 'kicker-forest'}">${escapeHtml(mod.lead)}</span>
-          <button type="button" data-nav="contact" class="btn ${mod.dark ? 'btn-mint' : 'btn-dark'}">
-            <span>${escapeHtml(mod.cta)}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
-          </button>
+          <div class="exp-chapter-grid${mod.reversed ? ' is-reversed' : ''}">
+            <figure class="exp-photo-wrap reveal">
+              <div class="safe-img-frame exp-photo-frame">
+                ${safeImageHtml({ src: mod.img, alt: mod.alt })}
+              </div>
+              <figcaption class="exp-photo-caption label-sm ${isDark ? 'text-muted-dark' : 'kicker-muted'}">
+                <span>${escapeHtml(mod.lead)}</span>
+                <span class="font-mono">${escapeHtml(mod.index)} / 04</span>
+              </figcaption>
+            </figure>
+
+            <div class="exp-content-col stack-lg reveal">
+              <div class="exp-scope-list${isDark ? ' is-dark' : ''}">
+                ${mod.pillars.map(([iconKey, pTitle, pDesc]) => `
+                  <div class="exp-scope-item">
+                    <span class="exp-scope-icon ${isDark ? 'is-dark' : ''}">${ICONS[iconKey]}</span>
+                    <div class="exp-scope-text">
+                      <h3 class="title-lg">${escapeHtml(pTitle)}</h3>
+                      <p class="body-md ${isDark ? 'text-muted-dark' : 'text-muted-light'}">${escapeHtml(pDesc)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="exp-process-wrap${isDark ? ' is-dark' : ''}">
+                <p class="kicker ${isDark ? 'kicker-mint' : 'kicker-forest'}">${escapeHtml(mod.workflowLabel)}</p>
+                <ol class="exp-process-rail">
+                  ${mod.steps.map(([num, name]) => `
+                    <li class="exp-process-step">
+                      <span class="exp-process-num font-mono tabular">${escapeHtml(num)}</span>
+                      <span class="exp-process-label">${escapeHtml(name)}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+              </div>
+
+              <div>
+                <button type="button" data-nav="contact" class="btn ${isDark ? 'btn-mint' : 'btn-dark'}">
+                  <span>${escapeHtml(mod.cta)}</span>
+                  <span class="hover-arrow" aria-hidden="true">${arrow}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     `;
-    return `<article id="${escapeHtml(mod.id)}" class="module-card reveal ${mod.dark ? 'card-dark' : 'card-light'}">
-      <div class="module-grid ${mod.reversed ? 'is-reversed' : ''}">
-        ${mod.reversed ? `${bodyHtml}${mediaHtml}` : `${mediaHtml}${bodyHtml}`}
-      </div>
-    </article>`;
   };
 
   return `<main>
-    <section class="band-compact bg-forest border-b-dark">
-      <div class="container grid-12" style="align-items:end;">
-        <div class="col-span-8 stack-md hero-enter">
+    <!-- Full-Width Unique WebP Banner: bannerExpertise -->
+    <section class="hero-banner hero-banner-wide border-b-dark">
+      <div class="hero-bg" data-parallax="hero" aria-hidden="true">
+        ${safeImageHtml({ src: ASSETS.bannerExpertise, alt: isUrdu ? 'کلاسیکی لاء لائبریری اور قانونی کتب' : 'Classic law library with dark green bookshelves and warm brass lamps', ariaHidden: true, priority: true })}
+      </div>
+      <div class="hero-scrim-side" aria-hidden="true"></div>
+      <div class="banner-shell">
+        <div class="hero-content hero-enter stack-lg">
           <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '03 / قانونی مہارت · منڈی بہاؤالدین' : '03 / Expertise · Mandi Bahauddin'}</p>
           <h1 class="display-xl reveal hero-d2">${isUrdu ? 'چار شعبے۔ واضح سمت۔' : 'Four areas. Clear direction.'}</h1>
-        </div>
-        <div class="col-span-4 hero-enter">
-          <p class="body-md text-muted-dark reveal hero-d3">
+          <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:600px;">
             ${isUrdu
               ? 'منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم میں منظم عدالتی وکالت اور قانونی مشاورت۔'
-              : 'Focused courtroom advocacy and legal advisory across Mandi Bahauddin, Phalia, Kharian, and Jhelum.'}
+              : 'Focused courtroom advocacy and practical legal advisory across Mandi Bahauddin, Phalia, Kharian, and Jhelum.'}
           </p>
         </div>
       </div>
     </section>
 
-    <section class="band bg-offwhite border-b-light">
-      <div class="container stack-xl">
-        <div class="grid-4">
-          ${quickCards.map(([id, k, title, sub, iconKey]) => `
-            <button type="button" data-scroll="#${id}" class="card-dark spotlight-card spotlight-dark card-pad hover-arrow-parent reveal" style="text-align:start;cursor:pointer;gap:20px;">
-              <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-                <span class="kicker kicker-mint">${escapeHtml(k)}</span>
-                <span class="icon-box icon-box-forest" style="border:1px solid var(--dark-outline-variant);">${ICONS[iconKey]}</span>
-              </div>
-              <div>
-                <h3 class="title-lg" style="color:var(--pure-white);">${escapeHtml(title)}</h3>
-                <p class="label-sm text-muted-dark" style="margin-top:4px;">${escapeHtml(sub)}</p>
-              </div>
-              <div style="width:100%;display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--dark-outline-variant);color:var(--mint);" class="label-sm">
-                <span>${isUrdu ? 'شعبہ دیکھیں' : 'View discipline'}</span><span class="hover-arrow-down" aria-hidden="true">↓</span>
-              </div>
-            </button>
-          `).join('')}
-        </div>
-
-        <div class="stack-xl">${modules.map(renderModule).join('')}</div>
+    <!-- Minimal Hairline Jump Bar (replaces bulky Disciplines boxes) -->
+    <nav class="exp-jump-bar" aria-label="${isUrdu ? 'شعبہ جات فہرست' : 'Practice area navigation'}">
+      <div class="container exp-jump-inner">
+        ${navJump.map(([id, num, title]) => `
+          <button type="button" data-scroll="#${id}" class="exp-jump-link">
+            <span class="font-mono tabular exp-jump-num">${escapeHtml(num)}</span>
+            <span class="exp-jump-title">${escapeHtml(title)}</span>
+          </button>
+        `).join('')}
       </div>
-    </section>
+    </nav>
 
-    ${renderCtaBand(lang, '07', false)}
+    ${modules.map(renderChapter).join('')}
+
+    ${renderCtaBand(lang, '06', false)}
   </main>`;
 }
 
@@ -1014,100 +1136,99 @@ export function renderTeamPage(lang) {
   const areas = isUrdu ? m.areasUr : m.areas;
 
   return `<main>
-    <section class="band-compact bg-forest">
-      <div class="container stack-md hero-enter">
-        <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '04 / قانونی ٹیم' : '04 / Team'}</p>
-        <h1 class="display-xl reveal hero-d2">${isUrdu ? 'ہماری ٹیم سے ملیں۔' : 'Meet the team.'}</h1>
-        <p class="body-lg text-muted-dark reveal hero-d3">
-          ${isUrdu
-            ? 'آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں الاثر لاء فرم۔'
-            : 'Al-Asar Law Firm at Office 396, District Courts, Mandi Bahauddin, led by Advocate Nawab Hassan Sipra.'}
-        </p>
+    <!-- Full-Width Unique WebP Banner: bannerTeam -->
+    <section class="hero-banner hero-banner-wide border-b-dark">
+      <div class="hero-bg" data-parallax="hero" aria-hidden="true">
+        ${safeImageHtml({ src: ASSETS.bannerTeam, alt: isUrdu ? 'الاثر لاء فرم کا مشاورتی کمرہ' : 'Quiet forest-green paneled law chambers conference room', ariaHidden: true, priority: true })}
       </div>
-    </section>
-
-    <!-- Principal Advocate Profile (ONLY image & full profile on Team page) -->
-    <section class="band bg-offwhite">
-      <div class="container stack-xl">
-        <div class="stack-md">
-          <div class="section-head" style="margin-bottom:0;">
-            <div class="stack-sm reveal">
-              <p class="kicker kicker-forest">${isUrdu ? 'پرنسپل ایڈووکیٹ' : 'Principal Advocate'}</p>
-              <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین کے وکیل۔' : 'Advocate in Mandi Bahauddin.'}</h2>
-            </div>
-            <p class="label-sm kicker-forest reveal">${isUrdu ? 'آفس 396 · منڈی بہاؤالدین' : 'Office 396 · Mandi Bahauddin'}</p>
-          </div>
-          <div class="rule-draw rule-light"></div>
-
-          <article class="card-light spotlight-card spotlight-light reveal" style="overflow:hidden;">
-            <div class="team-profile-grid">
-              <div class="team-profile-media safe-img-frame">
-                ${safeImageHtml({ src: m.image, alt: fullTitle, objTop: true })}
-                <span class="team-badge-overlay" style="background:var(--mint);color:var(--dark-green);">${escapeHtml(isUrdu ? m.badgeTextUr : m.badgeText)}</span>
-              </div>
-              <div class="card-pad card-pad-lg" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
-                <div class="stack-sm">
-                  <div class="meta-inline" style="justify-content:space-between;">
-                    <span class="label-sm kicker-forest">${escapeHtml(isUrdu ? m.roleUr : m.role)}</span>
-                    <span class="label-sm kicker-muted">${escapeHtml(isUrdu ? m.locationTagUr : m.locationTag)}</span>
-                  </div>
-                  <h3 class="headline-lg">${escapeHtml(fullTitle)}</h3>
-                  <p class="body-md text-muted-light">${escapeHtml(isUrdu ? m.bioUr : m.bio)}</p>
-                </div>
-
-                <div class="grid-2" style="padding-block:18px;border-top:1px solid var(--light-outline-variant);border-bottom:1px solid var(--light-outline-variant);">
-                  <div>
-                    <span class="label-sm kicker-forest">${isUrdu ? 'تعلیمی پس منظر' : 'Educational Background'}</span>
-                    <p class="body-md" style="margin-top:4px;">${escapeHtml(isUrdu ? m.educationUr : m.education)}</p>
-                  </div>
-                  <div>
-                    <span class="label-sm kicker-forest">${isUrdu ? 'بار کونسل اندراج' : 'Bar Admissions'}</span>
-                    <p class="body-md" style="margin-top:4px;">${escapeHtml(isUrdu ? m.admissionsUr : m.admissions)}</p>
-                  </div>
-                  <div style="grid-column:1 / -1;">
-                    <span class="label-sm kicker-forest">${isUrdu ? 'مہارت کے مخصوص شعبے' : 'Specific Areas of Practice'}</span>
-                    <div class="meta-inline" style="margin-top:6px;font-weight:500;">
-                      ${areas.map((a) => `<span>${escapeHtml(a)}</span>`).join('<span aria-hidden="true" style="color:var(--light-outline);">·</span>')}
-                    </div>
-                  </div>
-                </div>
-
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-                  <div class="btn-row">
-                    <a href="${escapeHtml(FIRM_CONTACT.phoneHref)}" class="btn btn-dark" dir="ltr">${escapeHtml(isUrdu ? m.callLabelUr : m.callLabel)}</a>
-                    <a href="${escapeHtml(FIRM_CONTACT.whatsappHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-mint-alt">
-                      <span>${isUrdu ? 'واٹس ایپ' : 'WhatsApp'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
-                    </a>
-                  </div>
-                  <div style="display:flex;gap:8px;">
-                    ${['linkedin', 'facebook', 'instagram'].map((net) => {
-                      const label = isUrdu
-                        ? net === 'linkedin' ? 'لنکڈ ان' : net === 'facebook' ? 'فیس بک' : 'انسٹاگرام'
-                        : net[0].toUpperCase() + net.slice(1);
-                      const body = isUrdu
-                        ? `آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ${fullTitle} سے براہ راست رابطے یا مشاورت کے وقت کے لیے ${FIRM_CONTACT.phoneDisplay} پر کال یا واٹس ایپ کریں۔`
-                        : `To reach ${m.fullTitle} directly for legal representation or chamber scheduling at Office 396, District Courts Mandi Bahauddin, call ${FIRM_CONTACT.phoneSpaced} or connect via WhatsApp.`;
-                      return `<button type="button" class="social-sq-btn" aria-label="${escapeHtml(label)} — ${escapeHtml(fullTitle)}" data-modal-kicker="${isUrdu ? 'ایڈووکیٹ سے رابطہ' : 'Advocate Contact'}" data-modal-title="${escapeHtml(label)} — ${escapeHtml(fullTitle)}" data-modal-body="${escapeHtml(body)}">${ICONS[net]}</button>`;
-                    }).join('')}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Other Team Members — Names ONLY (No photos, no bios, no extra info) -->
-        <div class="stack-md">
-          <div class="stack-sm reveal">
-            <p class="kicker kicker-forest">${isUrdu ? 'چیمبرز ٹیم' : 'Chambers Team'}</p>
-            <h2 class="display-md">${isUrdu ? 'ٹیم کے اراکین۔' : 'Team Members.'}</h2>
-          </div>
-          ${renderRosterList(lang)}
+      <div class="hero-scrim-side" aria-hidden="true"></div>
+      <div class="banner-shell">
+        <div class="hero-content hero-enter stack-lg">
+          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '04 / قانونی ٹیم' : '04 / Team'}</p>
+          <h1 class="display-xl reveal hero-d2">${isUrdu ? 'ہماری ٹیم سے ملیں۔' : 'Meet the team.'}</h1>
+          <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
+            ${isUrdu
+              ? 'آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں الاثر لاء فرم۔'
+              : 'Al-Asar Law Firm at Office 396, District Courts, Mandi Bahauddin, led by Advocate Nawab Hassan Sipra.'}
+          </p>
         </div>
       </div>
     </section>
 
-    ${renderCtaBand(lang, '07', false)}
+    <!-- Principal Advocate Profile — Redesigned Editorial Monograph Spread (NO basic card box) -->
+    <section class="band bg-offwhite border-b-light">
+      <div class="container">
+        <div class="principal-monograph">
+          <figure class="principal-portrait-stage reveal">
+            <div class="principal-backplate" aria-hidden="true"></div>
+            <div class="principal-photo-frame safe-img-frame">
+              ${safeImageHtml({ src: m.image, alt: fullTitle, objTop: true })}
+            </div>
+            <figcaption class="principal-plate-cap">
+              <span class="kicker kicker-forest">${escapeHtml(isUrdu ? m.badgeTextUr : m.badgeText)}</span>
+              <span class="font-mono label-sm kicker-muted">${escapeHtml(isUrdu ? m.locationTagUr : m.locationTag)}</span>
+            </figcaption>
+          </figure>
+
+          <div class="principal-editorial-col stack-lg reveal">
+            <div class="stack-sm">
+              <p class="kicker kicker-forest">${isUrdu ? 'پرنسپل ایڈووکیٹ · ' : 'Principal Advocate · '}${escapeHtml(isUrdu ? m.roleUr : m.role)}</p>
+              <h2 class="principal-name">${escapeHtml(fullTitle)}</h2>
+            </div>
+
+            <div class="rule-draw rule-mid rule-forest"></div>
+
+            <p class="principal-bio">${escapeHtml(isUrdu ? m.bioUr : m.bio)}</p>
+
+            <dl class="principal-dossier-ledger">
+              <div class="principal-dossier-row">
+                <dt class="kicker kicker-forest">${isUrdu ? 'تعلیمی پس منظر' : 'Education'}</dt>
+                <dd class="body-md">${escapeHtml(isUrdu ? m.educationUr : m.education)}</dd>
+              </div>
+              <div class="principal-dossier-row">
+                <dt class="kicker kicker-forest">${isUrdu ? 'بار کونسل اندراج' : 'Bar Admissions'}</dt>
+                <dd class="body-md">${escapeHtml(isUrdu ? m.admissionsUr : m.admissions)}</dd>
+              </div>
+              <div class="principal-dossier-row">
+                <dt class="kicker kicker-forest">${isUrdu ? 'مہارت کے شعبے' : 'Practice Focus'}</dt>
+                <dd class="principal-focus-list">
+                  ${areas.map((a) => `<span>${escapeHtml(a)}</span>`).join('<span aria-hidden="true" class="principal-focus-dot">·</span>')}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="principal-actions">
+              <div class="btn-row">
+                <a href="${escapeHtml(FIRM_CONTACT.phoneHref)}" class="btn btn-dark" dir="ltr">${escapeHtml(isUrdu ? m.callLabelUr : m.callLabel)}</a>
+                <a href="${escapeHtml(FIRM_CONTACT.whatsappHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-mint-alt">
+                  <span>${isUrdu ? 'واٹس ایپ' : 'WhatsApp'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
+                </a>
+              </div>
+              <div style="display:flex;gap:8px;">
+                ${['linkedin', 'facebook', 'instagram'].map((net) => {
+                  const label = isUrdu
+                    ? net === 'linkedin' ? 'لنکڈ ان' : net === 'facebook' ? 'فیس بک' : 'انسٹاگرام'
+                    : net[0].toUpperCase() + net.slice(1);
+                  const body = isUrdu
+                    ? `آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ${fullTitle} سے براہ راست رابطے یا مشاورت کے وقت کے لیے ${FIRM_CONTACT.phoneDisplay} پر کال یا واٹس ایپ کریں۔`
+                    : `To reach ${m.fullTitle} directly for legal representation or chamber scheduling at Office 396, District Courts Mandi Bahauddin, call ${FIRM_CONTACT.phoneSpaced} or connect via WhatsApp.`;
+                  return `<button type="button" class="social-sq-btn" aria-label="${escapeHtml(label)} — ${escapeHtml(fullTitle)}" data-modal-kicker="${isUrdu ? 'ایڈووکیٹ سے رابطہ' : 'Advocate Contact'}" data-modal-title="${escapeHtml(label)} — ${escapeHtml(fullTitle)}" data-modal-body="${escapeHtml(body)}">${ICONS[net]}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Team Members — Same Pinned Scroll-Driven Spotlight (NO hover, Names ONLY) -->
+    ${renderPinnedTeamSection(lang, {
+      kicker: isUrdu ? 'چیمبرز ٹیم' : 'Chambers Team',
+      heading: isUrdu ? 'ٹیم کے اراکین۔' : 'Team Members.',
+      showCta: false,
+    })}
+
+    ${renderCtaBand(lang, '06', false)}
   </main>`;
 }
 
@@ -1128,27 +1249,29 @@ export function renderCredentialsPage(lang) {
       ];
 
   return `<main>
-    <section class="band-compact bg-forest border-b-dark">
-      <div class="container stack-xl">
-        <div class="stack-md hero-enter">
+    <!-- Full-Width Unique WebP Banner: bannerCredentials -->
+    <section class="hero-banner hero-banner-wide border-b-dark">
+      <div class="hero-bg" data-parallax="hero" aria-hidden="true">
+        ${safeImageHtml({ src: ASSETS.bannerCredentials, alt: isUrdu ? 'مہر بند تاریخی قانونی آرکائیو فائلیں' : 'Rows of wax-sealed heritage dark green legal archive folios', ariaHidden: true, priority: true })}
+      </div>
+      <div class="hero-scrim-side" aria-hidden="true"></div>
+      <div class="banner-shell">
+        <div class="hero-content hero-enter stack-lg">
           <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '05 / اسناد اور پیشہ ورانہ حیثیت' : '05 / Credentials & Standing'}</p>
-          <h1 class="display-xl text-balance reveal hero-d2" style="max-width:900px;">
+          <h1 class="display-xl text-balance reveal hero-d2" style="max-width:920px;">
             ${isUrdu ? 'مصدقہ حیثیت۔ ذمہ داری کی بنیاد پر۔' : 'Verified standing. Built on accountability.'}
           </h1>
-          <p class="body-lg text-muted-dark reveal hero-d3">
+          <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
             ${isUrdu
               ? 'منڈی بہاؤالدین میں الاثر لاء فرم کے تحت بار کونسل اندراج اور چیمبرز ریکارڈز کی تفصیلات۔'
               : 'Official bar enrollments, court permissions, and chambers standing records maintained by Al-Asar Law Firm in Mandi Bahauddin.'}
           </p>
         </div>
-        <div class="grid-3">
+        <div class="banner-datum-strip banner-datum-3 reveal hero-d4">
           ${standings.map(([num, lbl, val]) => `
-            <div class="card-dark spotlight-card spotlight-dark card-pad reveal" style="flex-direction:row;align-items:center;gap:16px;justify-content:flex-start;">
-              <span class="icon-box icon-box-mint font-mono tabular" style="font-weight:700;">${num}</span>
-              <div>
-                <p class="label-sm kicker-mint">${escapeHtml(lbl)}</p>
-                <p class="title-md">${escapeHtml(val)}</p>
-              </div>
+            <div class="banner-datum-cell">
+              <span class="kicker kicker-mint font-mono tabular">${escapeHtml(num)} · ${escapeHtml(lbl)}</span>
+              <span class="banner-datum-val">${escapeHtml(val)}</span>
             </div>
           `).join('')}
         </div>
@@ -1263,7 +1386,7 @@ export function renderCredentialsPage(lang) {
       </div>
     </section>
 
-    ${renderCtaBand(lang, '07', false)}
+    ${renderCtaBand(lang, '06', false)}
   </main>`;
 }
 
@@ -1417,19 +1540,19 @@ export function renderContactPage(selectedMatter = 'civil', lang = 'en') {
       ];
 
   return `<main>
-    <!-- Hero Banner (Unique image: contactCourthouse) -->
-    <section class="hero-banner border-b-dark" style="min-height:480px;">
+    <!-- Full-Width Unique WebP Banner: contactCourthouse -->
+    <section class="hero-banner hero-banner-wide border-b-dark">
       <div class="hero-bg" data-parallax="hero" aria-hidden="true">
         ${safeImageHtml({ src: ASSETS.contactCourthouse, alt: isUrdu ? 'ڈسٹرکٹ کورٹس منڈی بہاؤالدین عدالت کی عمارت' : 'Courthouse exterior serving District Courts Mandi Bahauddin', ariaHidden: true, priority: true })}
       </div>
       <div class="hero-scrim-side" aria-hidden="true"></div>
-      <div class="container">
+      <div class="banner-shell">
         <div class="hero-content hero-enter stack-lg">
-          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '07 / رابطہ · منڈی بہاؤالدین کی لاء فرم' : '07 / Contact · Law Firm in Mandi Bahauddin'}</p>
+          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? '06 / رابطہ · منڈی بہاؤالدین کی لاء فرم' : '06 / Contact · Law Firm in Mandi Bahauddin'}</p>
           <h1 class="display-xl text-balance reveal hero-d2">
             ${isUrdu ? 'کوئی قانونی معاملہ ہے؟ ہم سے رابطہ کریں۔' : 'Have a legal matter? Let’s get in touch.'}
           </h1>
-          <p class="body-lg text-muted-dark reveal hero-d3">
+          <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:640px;">
             ${isUrdu
               ? 'مستحق موکلین کے لیے مفت قانونی مشورہ وکیل کے جائزے کے تحت دستیاب ہو سکتا ہے۔ فون، واٹس ایپ یا آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کے ذریعے رابطہ کریں۔'
               : 'Free consultations may be available for deserving clients, subject to the advocate’s assessment. Reach us by phone, WhatsApp, or visit Office 396 at District Courts, Mandi Bahauddin.'}
