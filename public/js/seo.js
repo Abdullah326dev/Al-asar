@@ -99,7 +99,7 @@ export function buildPageMeta(route, lang, origin, activeArticle = null) {
         : route === 'expertise'
           ? 'banner-expertise.webp'
           : route === 'team'
-            ? 'banner-team.webp'
+            ? 'team-library.webp'
             : route === 'credentials'
               ? 'banner-credentials.webp'
               : route === 'contact'
@@ -281,7 +281,16 @@ function upsertLink(selector, attrs) {
 }
 
 export function applySeoHead(route, lang, activeArticle = null) {
-  const origin = window.location.origin;
+  // Prerendered pages carry the production canonical origin, including on previews.
+  const canonical = document.head.querySelector('link[rel="canonical"]')?.getAttribute('href');
+  let origin = window.location.origin;
+  if (canonical?.startsWith('http://') || canonical?.startsWith('https://')) {
+    try {
+      origin = new URL(canonical).origin;
+    } catch {
+      // Fall back to the current origin for an unconfigured development shell.
+    }
+  }
   const meta = buildPageMeta(route, lang, origin, activeArticle);
 
   document.documentElement.lang = meta.htmlLang;

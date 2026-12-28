@@ -21,6 +21,7 @@ import {
   renderFooter,
   renderHeader,
   renderHomePage,
+  renderInsightsPage,
   renderModal,
   renderSideDrawer,
   renderTeamPage,
@@ -71,6 +72,36 @@ const state = {
 };
 
 let lastFocusedElement = null;
+
+function setShellInert(inert) {
+  const shell = document.getElementById('app-shell');
+  if (shell) shell.inert = inert;
+}
+
+function restoreOverlayFocus(backdrop) {
+  if (backdrop) backdrop.inert = true;
+  setShellInert(false);
+  document.body.classList.remove('is-locked');
+  if (lastFocusedElement?.isConnected) lastFocusedElement.focus();
+  lastFocusedElement = null;
+}
+
+function trapDialogFocus(event) {
+  const dialog = document.querySelector('#preview-modal-backdrop.is-open, #side-drawer-backdrop.is-open');
+  if (!dialog) return;
+  const items = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter((item) => item.getClientRects().length && !item.closest('[inert]'));
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
+}
 
 function setAccordionActive(itemId, idx) {
   state.activePracticeId = itemId;
@@ -188,6 +219,8 @@ function navigate(nextRoute, anchorId = null) {
 
   triggerRouteLoader(() => {
     renderShell();
+    const main = document.getElementById('main-content');
+    main?.focus({ preventScroll: true });
     if (anchorId) {
       window.setTimeout(() => {
         const target = document.getElementById(anchorId);
@@ -207,7 +240,10 @@ function changeLanguage(nextLang) {
   if (window.location.pathname !== nextPath) {
     window.history.pushState({ route: state.route, lang: nextLang }, '', nextPath);
   }
-  triggerRouteLoader(() => renderShell());
+  triggerRouteLoader(() => {
+    renderShell();
+    document.getElementById('lang-toggle-btn')?.focus({ preventScroll: true });
+  });
 }
 
 function openDrawer() {
@@ -216,6 +252,7 @@ function openDrawer() {
   const root = document.getElementById('side-drawer-root');
   if (!root) return;
   root.innerHTML = renderSideDrawer(state.route, state.lang);
+  setShellInert(true);
   document.body.classList.add('is-locked');
   requestAnimationFrame(() => {
     const bd = document.getElementById('side-drawer-backdrop');
@@ -229,14 +266,10 @@ function closeDrawer() {
   state.drawerOpen = false;
   const bd = document.getElementById('side-drawer-backdrop');
   if (bd) bd.classList.remove('is-open');
-  document.body.classList.remove('is-locked');
+  restoreOverlayFocus(bd);
   window.setTimeout(() => {
     const root = document.getElementById('side-drawer-root');
-    if (root && !state.drawerOpen) root.innerHTML = '';
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-      lastFocusedElement.focus();
-      lastFocusedElement = null;
-    }
+    if (root && bd?.parentElement === root && !state.drawerOpen) bd.remove();
   }, 260);
 }
 
@@ -247,6 +280,7 @@ function openModal(config, article = null) {
   const root = document.getElementById('modal-root');
   if (!root) return;
   root.innerHTML = renderModal(config, state.lang);
+  setShellInert(true);
   document.body.classList.add('is-locked');
   requestAnimationFrame(() => {
     const bd = document.getElementById('preview-modal-backdrop');
@@ -260,15 +294,11 @@ function closeModal() {
   const bd = document.getElementById('preview-modal-backdrop');
   if (!bd || !root) return;
   bd.classList.remove('is-open');
-  document.body.classList.remove('is-locked');
+  restoreOverlayFocus(bd);
   state.activeArticle = null;
   applySeoHead(state.route, state.lang, null);
   window.setTimeout(() => {
-    if (root) root.innerHTML = '';
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-      lastFocusedElement.focus();
-      lastFocusedElement = null;
-    }
+    if (bd.parentElement === root) bd.remove();
   }, 240);
 }
 
@@ -408,6 +438,7 @@ document.addEventListener('click', (e) => {
     const menu = document.getElementById('lang-menu');
     if (btn) btn.setAttribute('aria-expanded', state.langMenuOpen ? 'true' : 'false');
     if (menu) menu.classList.toggle('is-open', state.langMenuOpen);
+    if (state.langMenuOpen) menu?.querySelector('.is-selected')?.focus();
     return;
   }
 
@@ -622,6 +653,17 @@ document.addEventListener('click', (e) => {
 
 // Keyboard support for card buttons and Escape dismissal
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') trapDialogFocus(e);
+  if (state.langMenuOpen && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+    const options = [...document.querySelectorAll('#lang-menu [role="menuitem"]')];
+    const index = options.indexOf(document.activeElement);
+    if (options.length) {
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? options.length - 1
+        : (index + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+      options[next].focus();
+    }
+  }
   if (e.key === 'Escape') {
     if (state.drawerOpen) closeDrawer();
     if (document.getElementById('preview-modal-backdrop')) closeModal();
@@ -629,6 +671,7 @@ document.addEventListener('keydown', (e) => {
       state.langMenuOpen = false;
       document.getElementById('lang-toggle-btn')?.setAttribute('aria-expanded', 'false');
       document.getElementById('lang-menu')?.classList.remove('is-open');
+      document.getElementById('lang-toggle-btn')?.focus();
     }
   }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-nav]')) {
@@ -638,6 +681,14 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-article-id], [role="button"][data-team-row]')) {
     e.preventDefault();
     e.target.click();
+  }
+});
+
+document.addEventListener('focusout', (event) => {
+  if (state.langMenuOpen && !event.relatedTarget?.closest?.('#lang-dropdown')) {
+    state.langMenuOpen = false;
+    document.getElementById('lang-toggle-btn')?.setAttribute('aria-expanded', 'false');
+    document.getElementById('lang-menu')?.classList.remove('is-open');
   }
 });
 

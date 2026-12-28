@@ -11,7 +11,7 @@ export const ASSETS = Object.freeze({
   homeHero: {
     src: '/images/hero-chambers-hd.webp',
     srcset: '/images/hero-chambers-1100w.webp 1100w, /images/hero-chambers-1800w.webp 1800w, /images/hero-chambers-hd.webp 2729w',
-    sizes: '100vw',
+    sizes: '(min-width: 1024px) 45vw, 100vw',
     width: 2729,
     height: 4093,
   },

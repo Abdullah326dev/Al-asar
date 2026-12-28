@@ -50,7 +50,7 @@ function resolveSiteUrl() {
       return clean;
     }
   }
-  return 'https://al-asar-law-firm.vercel.app';
+  return 'https://al-asar.vercel.app';
 }
 
 function renderMainFor(route, lang) {
@@ -93,6 +93,7 @@ function buildHeadTags(route, lang, origin) {
 
   return [
     `    <meta charset="UTF-8" />`,
+    `    <meta name="google-site-verification" content="pTsY4tHPTg6-LXmAvatwTm0cVq1SzJjcNVofwYfr1ps" />`,
     `    <meta name="viewport" content="width=device-width, initial-scale=1.0" />`,
     `    <meta name="theme-color" content="#073B35" />`,
     `    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
@@ -224,7 +225,6 @@ ${siteStylesheetTags}
 }
 
 function buildSitemapXml(origin) {
-  const today = new Date().toISOString().split('T')[0];
   const priorities = {
     home: '1.0',
     expertise: '0.9',
@@ -240,7 +240,6 @@ function buildSitemapXml(origin) {
     const priority = priorities[route] || '0.7';
     return [urPath, enPath].map((currentPath) => `  <url>
     <loc>${escapeHtml(origin + currentPath)}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
     <xhtml:link rel="alternate" hreflang="ur-PK" href="${escapeHtml(origin + urPath)}" />

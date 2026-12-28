@@ -1035,6 +1035,7 @@ html[dir="rtl"] .nav-link::after {
 }
 
 .lang-menu {
+  visibility: hidden;
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
@@ -1057,6 +1058,7 @@ html[dir="rtl"] .lang-menu {
 }
 
 .lang-menu.is-open {
+  visibility: visible;
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
@@ -1091,6 +1093,19 @@ html[dir="rtl"] .lang-menu {
   gap: 8px;
   min-height: 44px;
   padding: 8px 16px;
+}
+
+@media (max-width: 1023px) {
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 6px; }
+  .menu-toggle-btn { padding-inline: 10px; }
+}
+
+@media (max-width: 480px) {
+  .site-header .menu-toggle-btn { width: 44px; padding: 0; justify-content: center; }
+  .site-header .menu-toggle-btn span { display: none; }
+  .site-header .lang-btn { padding-inline: 9px; gap: 4px; }
+  .site-header .lang-btn svg { display: none; }
 }
 
 @media (min-width: 1024px) {
