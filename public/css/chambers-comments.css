@@ -293,3 +293,30 @@ html[dir="rtl"] .legal-notes-section :is(.insight-dispatch-row,.insight-lead-car
     max-width: 100%;
   }
 }
+/* Inner pages open with a brief, staggered banner entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  .route-enter .hero-banner .hero-bg img {
+    animation: route-banner-image 900ms cubic-bezier(.2,.65,.2,1) both;
+  }
+
+  .route-enter .hero-banner .hero-content > .reveal,
+  .route-enter .hero-banner .banner-datum-strip {
+    animation: route-banner-copy 520ms cubic-bezier(.2,.65,.2,1) both;
+    transition: none;
+  }
+
+  .route-enter .hero-banner .hero-d1 { animation-delay: 60ms; }
+  .route-enter .hero-banner .hero-d2 { animation-delay: 130ms; }
+  .route-enter .hero-banner .hero-d3 { animation-delay: 200ms; }
+  .route-enter .hero-banner .banner-datum-strip { animation-delay: 260ms; }
+}
+
+@keyframes route-banner-image {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
+}
+
+@keyframes route-banner-copy {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}

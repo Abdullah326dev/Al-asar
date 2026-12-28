@@ -177,6 +177,7 @@ function renderShell() {
     else if (state.route === 'team') mainEl.innerHTML = renderTeamPage(state.lang);
     else if (state.route === 'credentials') mainEl.innerHTML = renderCredentialsPage(state.lang);
     else if (state.route === 'contact') mainEl.innerHTML = renderContactPage(state.selectedMatter, state.lang);
+    if (state.route !== 'home') mainEl.firstElementChild?.classList.add('route-enter');
   }
 
   bindContactForm();
