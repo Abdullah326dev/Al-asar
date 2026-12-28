@@ -80,8 +80,10 @@ function setAccordionActive(itemId, idx) {
     row.classList.toggle('is-open', isOpen);
     const btn = row.querySelector('[data-practice-toggle]');
     const icon = row.querySelector('.accordion-icon');
+    const panel = row.querySelector('.accordion-panel');
     if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (icon) icon.textContent = isOpen ? '−' : '+';
+    if (panel) panel.inert = !isOpen;
   });
   const counter = document.getElementById('practice-step-counter');
   if (counter && typeof idx === 'number') {
@@ -463,7 +465,7 @@ document.addEventListener('click', (e) => {
     const id = accBtn.dataset.practiceToggle;
     const idx = Number(accBtn.dataset.practiceIdx || 0);
     const track = document.getElementById('practice-areas');
-    if (window.innerWidth >= 1024 && track) {
+    if (window.matchMedia('(min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)').matches && track) {
       const top = window.scrollY + track.getBoundingClientRect().top;
       const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
       const targetProgress = (idx + 0.5) / PRACTICE_ACCORDION_ITEMS.length;

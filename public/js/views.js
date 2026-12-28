@@ -130,8 +130,11 @@ export function renderFooter(lang) {
 
       <div class="footer-lower">
         <div class="footer-wordmark-band">
-          <div class="footer-pillar">${pillarMarkSvg('')}</div>
-          <p class="footer-wordmark" data-footer-wordmark>${isUrdu ? 'الاثر' : 'AL-ASAR'}</p>
+          <div class="footer-signature">
+            ${pillarMarkSvg('footer-signature-mark')}
+            <span class="footer-signature-name">${isUrdu ? 'الاثر لاء فرم' : 'Al-Asar Law Firm'}</span>
+          </div>
+          <span class="footer-signature-place">${isUrdu ? 'منڈی بہاؤالدین، پاکستان' : 'Mandi Bahauddin, Pakistan'}</span>
         </div>
 
         <div class="footer-bottom label-sm">
@@ -358,19 +361,30 @@ export function renderHomePage(lang, activePracticeId) {
   const arrow = arrowFor(lang);
   const activeIdx = Math.max(0, PRACTICE_ACCORDION_ITEMS.findIndex((p) => p.id === activePracticeId));
 
-  // No hover preview image attributes on the pinned Practice Areas accordion
+  const practiceImages = {
+    civil: ASSETS.expertiseCivil,
+    criminal: ASSETS.expertiseCriminal,
+    family: ASSETS.expertiseFamily,
+    corporate: ASSETS.expertiseCorporate,
+  };
   const accordionHtml = PRACTICE_ACCORDION_ITEMS.map((item, idx) => {
     const isOpen = item.id === activePracticeId;
     return `
       <div class="accordion-row ${isOpen ? 'is-open' : ''}" data-practice-row="${escapeHtml(item.id)}">
-        <button type="button" class="accordion-trigger" data-practice-toggle="${escapeHtml(item.id)}" data-practice-idx="${idx}" aria-expanded="${isOpen ? 'true' : 'false'}">
-          <span class="accordion-title">${escapeHtml(isUrdu ? item.titleUr : item.title)}</span>
+        <button type="button" class="accordion-trigger" data-practice-toggle="${escapeHtml(item.id)}" data-practice-idx="${idx}" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="practice-panel-${idx}">
+          <span class="accordion-heading">
+            <span class="accordion-index" aria-hidden="true">0${idx + 1}</span>
+            <span class="accordion-title">${escapeHtml(isUrdu ? item.titleUr : item.title)}</span>
+          </span>
           <span class="accordion-icon" aria-hidden="true">${isOpen ? '−' : '+'}</span>
         </button>
-        <div class="accordion-panel">
+        <div class="accordion-panel" id="practice-panel-${idx}" ${isOpen ? '' : 'inert'}>
           <div class="accordion-panel-inner">
             <div class="accordion-body">
               <p class="body-md text-muted-dark">${escapeHtml(isUrdu ? item.descriptionUr : item.description)}</p>
+              ${practiceImages[item.id] ? `<div class="practice-image" aria-hidden="true">
+                ${safeImageHtml({ src: practiceImages[item.id], alt: '', ariaHidden: true })}
+              </div>` : ''}
               <div class="accordion-cta-wrap">
                 <button type="button" data-nav="contact" class="btn btn-mint">
                   <span>${isUrdu ? 'مشورہ کریں' : 'Discuss this matter'}</span>
@@ -388,10 +402,13 @@ export function renderHomePage(lang, activePracticeId) {
 
   return `<main>
     <section id="home-hero" class="chambers-hero">
+      <div class="chambers-hero-stage">
       <div class="container chambers-hero-grid">
         <div class="chambers-hero-copy">
-          <p class="chambers-hero-location">${isUrdu ? 'آفس 396، ڈسٹرکٹ کورٹس · منڈی بہاؤالدین' : 'Office 396, District Courts · Mandi Bahauddin'}</p>
-          <h1 class="chambers-hero-title">${isUrdu ? 'منڈی بہاؤالدین میں قانونی نمائندگی۔' : 'Legal representation in Mandi Bahauddin.'}</h1>
+          <h1 class="chambers-hero-title">
+            <span class="hero-title-main">${isUrdu ? 'قانونی نمائندگی' : 'Legal representation'}</span>
+            <span class="hero-title-place">${isUrdu ? 'منڈی بہاؤالدین میں۔' : 'in Mandi Bahauddin.'}</span>
+          </h1>
           <p class="chambers-hero-lead">${isUrdu ? 'ایڈووکیٹ نواب حسن سپرا کی قیادت میں دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ مقدمات۔' : 'Civil, criminal, family, and tax and corporate counsel led by Advocate Nawab Hassan Sipra.'}</p>
           <div class="chambers-hero-actions">
             <button type="button" data-nav="contact" class="btn btn-dark">
@@ -405,14 +422,17 @@ export function renderHomePage(lang, activePracticeId) {
           </div>
         </div>
         <figure class="chambers-hero-figure">
+          <div class="chambers-hero-image-slot">
           <div class="chambers-hero-image">
-            ${safeImageHtml({ src: ASSETS.homeHero, alt: isUrdu ? 'الاثر لاء فرم کے چیمبرز' : 'Al-Asar Law Firm chambers in Mandi Bahauddin', priority: true })}
+            ${safeImageHtml({ src: ASSETS.homeHero, alt: isUrdu ? 'روایتی لکڑی کے پینل اور روشن کھڑکی والا دفتر' : 'Wood-paneled office with a desk and a sunlit window', priority: true })}
+          </div>
           </div>
           <figcaption>
             <span>${isUrdu ? 'الاثر لاء فرم' : 'Al-Asar Law Firm'}</span>
             <span>${isUrdu ? 'منڈی بہاؤالدین' : 'Mandi Bahauddin'}</span>
           </figcaption>
         </figure>
+      </div>
       </div>
     </section>
 
@@ -445,7 +465,7 @@ export function renderHomePage(lang, activePracticeId) {
     </section>
 
     <!-- Practice Areas — Pinned Scroll-Driven Accordion (no hover images) -->
-    <section id="practice-areas" class="practice-track">
+    <section id="practice-areas" class="practice-track" data-scroll-driven="true">
       <div class="practice-sticky">
         <div class="container">
           <div class="section-head" style="margin-bottom:24px;">
@@ -572,7 +592,7 @@ export function renderHomePage(lang, activePracticeId) {
     })}
 
     <!-- Legal Briefings — Asymmetric Editorial Broadsheet Spread (opens in-place reader modal) -->
-    <section class="band bg-beige">
+    <section class="band bg-beige legal-notes-section">
       <div class="container">
         <div class="section-head">
           <div class="stack-sm reveal">
@@ -1120,9 +1140,9 @@ export function renderTeamPage(lang) {
 
   return `<main>
     <!-- Full-Width Unique WebP Banner: bannerTeam -->
-    <section class="hero-banner hero-banner-wide border-b-dark">
+    <section class="hero-banner hero-banner-wide border-b-dark team-page-hero">
       <div class="hero-bg" data-parallax="hero" aria-hidden="true">
-        ${safeImageHtml({ src: ASSETS.bannerTeam, alt: isUrdu ? 'الاثر لاء فرم کا مشاورتی کمرہ' : 'Quiet forest-green paneled law chambers conference room', ariaHidden: true, priority: true })}
+        ${safeImageHtml({ src: ASSETS.teamLibrary, alt: isUrdu ? 'الاثر لاء فرم کا مشاورتی کمرہ' : 'Quiet forest-green paneled law chambers conference room', ariaHidden: true, priority: true })}
       </div>
       <div class="hero-scrim-side" aria-hidden="true"></div>
       <div class="banner-shell">
@@ -1556,7 +1576,7 @@ export function renderContactPage(selectedMatter = 'civil', lang = 'en') {
       </div>
     </section>
 
-    <section class="band bg-offwhite border-b-light">
+    <section class="band bg-offwhite border-b-light contact-enquiry-section">
       <div class="container grid-12" style="align-items:start;">
         <div class="col-span-5 sticky-col stack-lg">
           <div class="stack-sm reveal">

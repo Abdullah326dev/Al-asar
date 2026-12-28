@@ -1,12 +1,19 @@
 // Optimized responsive WebP image assets (one unique photo per banner/section, zero repeats)
 // Each entry supplies desktop and mobile variants plus intrinsic dimensions to prevent layout shift (CLS).
 export const ASSETS = Object.freeze({
-  homeHero: {
-    src: '/images/hero-chambers.webp',
-    srcset: '/images/hero-chambers-640w.webp 640w, /images/hero-chambers.webp 1376w',
+  teamLibrary: {
+    src: '/images/team-library.webp',
+    srcset: '/images/team-library-900w.webp 900w, /images/team-library.webp 2000w',
     sizes: '100vw',
-    width: 1376,
-    height: 768,
+    width: 2000,
+    height: 1334,
+  },
+  homeHero: {
+    src: '/images/hero-chambers-hd.webp',
+    srcset: '/images/hero-chambers-1100w.webp 1100w, /images/hero-chambers-1800w.webp 1800w, /images/hero-chambers-hd.webp 2729w',
+    sizes: '100vw',
+    width: 2729,
+    height: 4093,
   },
   bannerAbout: {
     src: '/images/banner-about.webp',

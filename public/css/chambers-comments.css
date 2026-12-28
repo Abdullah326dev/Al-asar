@@ -1,0 +1,257 @@
+/* Edge-to-edge architectural image on the home banner. */
+@media (min-width: 1024px) {
+  .chambers-hero .chambers-hero-grid {
+    direction: ltr;
+    width: 100%;
+    max-width: none;
+    min-height: calc(100svh - 76px);
+    padding: 0 0 0 max(5vw, calc((100vw - 1480px) / 2 + 5vw));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4vw;
+    align-items: center;
+  }
+  .chambers-hero .chambers-hero-figure {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-height: calc(100svh - 76px);
+    position: relative;
+    align-self: stretch;
+  }
+  .chambers-hero .chambers-hero-image-slot {
+    height: 100%;
+    min-height: calc(100svh - 76px);
+    aspect-ratio: auto;
+  }
+  .chambers-hero .chambers-hero-figure figcaption {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 3;
+    padding: 24px;
+    border: 0;
+    color: white;
+    background: linear-gradient(transparent, rgba(16,44,38,.75));
+    pointer-events: none;
+  }
+  html[dir="rtl"] .chambers-hero-copy,
+  html[dir="rtl"] .chambers-hero-figure figcaption { direction: rtl; }
+  .chambers-hero .hero-style-toggle { left: max(5vw, calc((100vw - 1480px) / 2 + 5vw)); right: auto; }
+}
+.chambers-hero:not(.hero-arch) .chambers-hero-image-slot::before,
+.chambers-hero:not(.hero-arch) .chambers-hero-image-slot::after { display: none; }
+.chambers-hero .hero-style-toggle { opacity: var(--hero-copy-opacity, 1); }
+.chambers-hero.hero-expanded .hero-style-toggle { pointer-events: none; visibility: hidden; }
+.chambers-hero-copy { padding-block: 32px; }
+@media (max-width: 1023px) {
+  .chambers-hero .chambers-hero-image-slot { aspect-ratio: 1.5; }
+}
+
+/* A quieter, square preview beside the practice description. */
+@media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  #practice-accordion-list .accordion-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(155px, 19vw, 280px);
+    align-items: center;
+    gap: 20px clamp(18px, 2vw, 32px);
+  }
+  #practice-accordion-list .practice-image {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    aspect-ratio: 1;
+    max-height: none;
+    width: 100%;
+    order: 0;
+  }
+  #practice-accordion-list .accordion-body > p { grid-column: 1; grid-row: 1; align-self: end; }
+  #practice-accordion-list .accordion-cta-wrap { grid-column: 1; grid-row: 2; align-self: start; text-align: start; }
+}
+@media (max-width: 1023px), (max-height: 739px), (prefers-reduced-motion: reduce) {
+  #practice-accordion-list .practice-image { width: min(100%, 200px); aspect-ratio: 1; }
+}
+
+/* Credentials occupy a viewport and use light, readable record cards. */
+.credentials-band {
+  min-height: calc(100svh - 76px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(40px, 6vh, 80px);
+}
+.credentials-band > .container { width: 100%; }
+.credentials-band .section-head { margin-bottom: clamp(24px, 4vh, 48px); }
+.credentials-band .cred-triptych { gap: clamp(12px, 2vw, 28px); }
+.credentials-band .cred-triptych .cred-plinth {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: clamp(20px, 2.5vw, 38px);
+  min-height: clamp(220px, 32vh, 330px);
+  gap: 20px;
+}
+.credentials-band .cred-triptych .cred-plinth::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--brass);
+}
+.credentials-band .cred-triptych .cred-plinth:hover { background: var(--paper-deep); }
+.credentials-band .cred-plinth-num { color: var(--brass); font-size: 1.1rem; }
+.credentials-band .cred-status-tag { color: var(--ink-muted); border-color: var(--line); }
+.credentials-band .cred-plinth-body .kicker,
+.credentials-band .cred-plinth-action,
+.credentials-band .cred-plinth-arrow { color: var(--ink-muted); }
+.credentials-band .cred-plinth-title { color: var(--ink); }
+.credentials-band .cred-plinth-foot { border-color: var(--line); }
+.credentials-band .cred-plinth-body .text-muted-dark {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+@media (max-width: 767px) {
+  .credentials-band .cred-triptych .cred-plinth { min-height: 0; gap: 14px; }
+}
+
+/* Legal notes render immediately and avoid layered scroll effects. */
+.legal-notes-section .reveal,
+.legal-notes-section .insight-lead-card,
+.legal-notes-section .insight-dispatch-row {
+  opacity: 1;
+  will-change: auto;
+}
+.legal-notes-section .reveal { transition: none; }
+.legal-notes-section .insight-lead-card,
+.legal-notes-section .insight-dispatch-row { transition: background-color 160ms ease; }
+
+/* Preserve the photograph's detail with a localized text scrim. */
+.team-page-hero .hero-bg img { object-position: center 47%; }
+.team-page-hero .hero-scrim-side {
+  background: linear-gradient(90deg, rgba(16,44,38,.96), rgba(16,44,38,.76) 35%, rgba(16,44,38,.08) 75%);
+}
+html[dir="rtl"] .team-page-hero .hero-scrim-side {
+  background: linear-gradient(270deg, rgba(16,44,38,.96), rgba(16,44,38,.76) 35%, rgba(16,44,38,.08) 75%);
+}
+@media (max-width: 767px) {
+  .team-page-hero .hero-scrim-side { background: rgba(16,44,38,.72); }
+}
+
+/* Enquiry form and consultation guide share a clear visual hierarchy. */
+.contact-enquiry-section { background: var(--paper-deep); }
+.contact-enquiry-section .sticky-col { padding-block: 10px; }
+.contact-enquiry-section .matter-prep-open {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brass);
+  padding: clamp(18px, 2vw, 30px);
+}
+.contact-enquiry-section .contact-form {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 3vw, 44px);
+  box-shadow: 0 12px 36px rgba(16,44,38,.06);
+}
+.contact-enquiry-section .privacy-callout {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.contact-enquiry-section .field-input,
+.contact-enquiry-section .field-textarea { background: white; }
+.contact-enquiry-section .matter-btn { border-radius: 3px; }
+.contact-enquiry-section .matter-btn.is-active { background: var(--ink); color: var(--paper); }
+
+/* Keep the banner photograph completely unframed. */
+.chambers-hero .chambers-hero-image {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.chambers-hero .chambers-hero-image-slot::before,
+.chambers-hero .chambers-hero-image-slot::after { display: none; }
+.hero-motion-ready.hero-entering .chambers-hero-image { animation: none; }
+
+/* A warm, tonal palette for the credentials record. */
+.credentials-band {
+  background: linear-gradient(135deg, #f7f4ed 0%, #e5ede3 100%);
+  color: var(--ink);
+}
+.credentials-band > .hero-bg,
+.credentials-band > .credentials-scrim { display: none; }
+.credentials-band .section-head .kicker { color: var(--ink-muted); }
+.credentials-band .section-head .display-md { color: var(--ink); }
+.credentials-band .section-head .btn-mint {
+  background: var(--ink);
+  color: var(--paper);
+}
+.credentials-band .cred-triptych .cred-plinth {
+  background: #fffdf8;
+  border-color: #d3d9ca;
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgba(23,54,47,.04);
+  transition: background-color 420ms ease, border-color 420ms ease,
+    box-shadow 420ms ease, transform 420ms cubic-bezier(.2,.7,.2,1);
+}
+.credentials-band .cred-triptych .cred-plinth::before {
+  background: #829c83;
+  height: 3px;
+  transform: scaleX(.18);
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+}
+.credentials-band .cred-triptych .cred-plinth:hover,
+.credentials-band .cred-triptych .cred-plinth:focus-visible {
+  background: #f2f7ef;
+  border-color: #a8bba4;
+  box-shadow: 0 12px 28px rgba(23,54,47,.10);
+}
+.credentials-band .cred-plinth:hover::before,
+.credentials-band .cred-plinth:focus-visible::before { transform: scaleX(1); }
+.credentials-band .cred-plinth-title,
+.credentials-band .cred-plinth:hover .cred-plinth-title { color: var(--ink); }
+.credentials-band .cred-plinth-num,
+.credentials-band .cred-plinth:hover .cred-plinth-num { color: #526f55; }
+.credentials-band .cred-plinth-arrow { transition: transform 420ms cubic-bezier(.2,.7,.2,1); }
+.credentials-band.motion-section .motion-row {
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1),
+    background-color 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .credentials-band.motion-section.is-in-view .cred-plinth:hover,
+  .credentials-band.motion-section.is-in-view .cred-plinth:focus-visible {
+    transform: translateY(-4px);
+    transition-delay: 0ms;
+  }
+}
+
+/* Avoid moving the layout when a legal note is hovered. */
+.legal-notes-section .insight-dispatch-row:hover { padding-inline-start: 0; }
+.legal-notes-section .insight-dispatch-row,
+.legal-notes-section .insight-lead-card {
+  transition: background-color 400ms ease, border-color 400ms ease;
+}
+.legal-notes-section .insight-dispatch-title,
+.legal-notes-section .insight-lead-title,
+.legal-notes-section .hover-arrow {
+  transition: color 350ms ease, transform 350ms cubic-bezier(.2,.7,.2,1);
+}
+.legal-notes-section :is(.insight-dispatch-row,.insight-lead-card):focus-visible .hover-arrow,
+.legal-notes-section :is(.insight-dispatch-row,.insight-lead-card):hover .hover-arrow {
+  transform: translate(3px,-2px);
+}
+html[dir="rtl"] .legal-notes-section :is(.insight-dispatch-row,.insight-lead-card):hover .hover-arrow {
+  transform: translate(-3px,-2px);
+}
+.modal-backdrop { transition: opacity 350ms ease; }
+.modal-backdrop .modal-card {
+  transform: translateY(8px);
+  transition: transform 350ms cubic-bezier(.2,.7,.2,1);
+}
+.modal-backdrop.is-open .modal-card { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .credentials-band .cred-plinth,
+  .credentials-band .cred-plinth::before,
+  .legal-notes-section *,
+  .modal-backdrop,
+  .modal-backdrop .modal-card { transition: none !important; }
+}

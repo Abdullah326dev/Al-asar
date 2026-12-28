@@ -127,6 +127,11 @@ function ensureLoop() {
 function onWheel(e) {
   if (isReducedMotion() || !isFinePointer()) return;
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target instanceof Element && e.target.closest('.legal-notes-section')) {
+    stopLoop();
+    currentY = targetY = lastWrittenY = window.scrollY;
+    return;
+  }
   if (
     document.body.classList.contains('is-locked') ||
     document.body.classList.contains('is-loading')
