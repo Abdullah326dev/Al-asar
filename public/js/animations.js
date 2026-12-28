@@ -281,6 +281,18 @@ export function initPageAnimations(
           lastClip = '';
           heroFrame.style.clipPath = '';
         }
+        if (lastWillChange !== '') {
+          lastWillChange = '';
+          heroFrame.style.willChange = '';
+        }
+        if (heroFrameImg && lastHeroImgT !== '') {
+          lastHeroImgT = '';
+          heroFrameImg.style.transform = '';
+        }
+        if (heroDotRing && lastDotOp !== '') {
+          lastDotOp = '';
+          heroDotRing.style.opacity = '';
+        }
         if (heroCopyBlock && lastHeroCopyT !== '') {
           lastHeroCopyT = '';
           heroCopyBlock.style.transform = '';
@@ -288,19 +300,30 @@ export function initPageAnimations(
       }
     }
 
-    // Inner-page hero parallax (non-Home routes)
+    // Inner-page hero parallax (non-Home routes, desktop >= 1024px only)
     if (heroBg) {
-      const p = Math.min(1, Math.max(0, scrollY / (vh * 0.9)));
-      const nextT = `translate3d(0, ${(p * 16).toFixed(2)}%, 0) scale(${(1.02 + p * 0.08).toFixed(4)})`;
-      if (nextT !== lastHeroBgT) {
-        lastHeroBgT = nextT;
-        heroBg.style.transform = nextT;
-      }
-      if (heroCopy) {
-        const nextOp = `${Math.max(0.3, 1 - p * 0.68).toFixed(3)}`;
-        if (nextOp !== lastHeroCopyOp) {
-          lastHeroCopyOp = nextOp;
-          heroCopy.style.opacity = nextOp;
+      if (vw >= 1024) {
+        const p = Math.min(1, Math.max(0, scrollY / (vh * 0.9)));
+        const nextT = `translate3d(0, ${(p * 16).toFixed(2)}%, 0) scale(${(1.02 + p * 0.08).toFixed(4)})`;
+        if (nextT !== lastHeroBgT) {
+          lastHeroBgT = nextT;
+          heroBg.style.transform = nextT;
+        }
+        if (heroCopy) {
+          const nextOp = `${Math.max(0.3, 1 - p * 0.68).toFixed(3)}`;
+          if (nextOp !== lastHeroCopyOp) {
+            lastHeroCopyOp = nextOp;
+            heroCopy.style.opacity = nextOp;
+          }
+        }
+      } else {
+        if (lastHeroBgT !== '') {
+          lastHeroBgT = '';
+          heroBg.style.transform = '';
+        }
+        if (heroCopy && lastHeroCopyOp !== '') {
+          lastHeroCopyOp = '';
+          heroCopy.style.opacity = '';
         }
       }
     }
