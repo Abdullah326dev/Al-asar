@@ -3,15 +3,11 @@
 // to eliminate layout thrashing and redundant style writes during scrolling.
 
 import { getSmoothScrollY, onSmoothScroll } from './smooth-scroll.js';
-import { initChambersMotion } from './chambers-motion.js';
 
 let revealObserver = null;
 let scrollCleanup = null;
-let chambersMotionCleanup = null;
 
 export function teardownAnimations() {
-  chambersMotionCleanup?.();
-  chambersMotionCleanup = null;
   if (revealObserver) {
     revealObserver.disconnect();
     revealObserver = null;
@@ -62,7 +58,6 @@ export function initPageAnimations(
 ) {
   teardownAnimations();
   const root = document.getElementById('main-content') || document;
-  chambersMotionCleanup = initChambersMotion(root);
   bindImageFallbacks(root);
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
