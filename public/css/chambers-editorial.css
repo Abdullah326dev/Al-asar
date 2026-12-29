@@ -1,0 +1,179 @@
+/* Translucent navigation retains contrast against each surface. */
+.site-header, .site-header.is-scrolled {
+  background: rgba(247,244,237,.82);
+  border-color: rgba(173,135,81,.2);
+  backdrop-filter: blur(16px);
+  box-shadow: none;
+}
+.site-header.is-hidden { transform: none; }
+.app-shell:has(.chambers-hero) .site-header:not(.is-scrolled) {
+  background: transparent;
+  border-color: rgba(197,221,200,.18);
+  color: var(--pure-white);
+  backdrop-filter: none;
+}
+.app-shell:has(.chambers-hero) {
+  background: linear-gradient(var(--dark-green) 76px, var(--paper) 76px);
+}
+.app-shell:has(.chambers-hero) .site-header:not(.is-scrolled) :is(.brand-mark,.brand-title,.brand-subtitle,.brand-sub,.nav-link,.lang-btn,.lang-btn svg) {
+  color: var(--mint);
+}
+.app-shell:has(.chambers-hero) .site-header:not(.is-scrolled) .lang-btn { border-color: rgba(197,221,200,.4); }
+.app-shell:has(.chambers-hero) .site-header:not(.is-scrolled) .lang-btn:hover { background: #285044; }
+.app-shell:has(.chambers-hero) .site-header:not(.is-scrolled) .nav-link.is-active { color: white; }
+
+/* A framed architectural photograph, with an optional arched composition. */
+.chambers-hero-stage {
+  background-image: linear-gradient(90deg, transparent calc(50% - .5px), rgba(197,221,200,.09) 50%, transparent calc(50% + .5px));
+}
+.hero-motion-ready .chambers-hero-stage { background-color: var(--dark-green); }
+.chambers-hero-grid { position: relative; }
+.chambers-hero:not(.hero-arch) .chambers-hero-image { border-radius: 0; }
+.chambers-hero:not(.hero-arch) .chambers-hero-image-slot::after {
+  inset: -10px -10px 0 10px;
+  border: 1px solid rgba(173,135,81,.75);
+  border-radius: 0;
+}
+.chambers-hero:not(.hero-arch) .chambers-hero-image-slot::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(247,244,237,.55);
+  z-index: 4;
+  pointer-events: none;
+  opacity: var(--hero-copy-opacity, 1);
+}
+.chambers-hero:not(.hero-arch) .chambers-hero-figure figcaption { border-color: var(--brass); }
+.hero-style-toggle {
+  color: var(--mint);
+  border: 1px solid rgba(197,221,200,.35);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-size: .72rem;
+  letter-spacing: .025em;
+  justify-self: start;
+  width: max-content;
+  transition: background-color 180ms ease;
+}
+.hero-style-toggle:hover, .hero-style-toggle[aria-pressed="true"] { background: #285044; }
+@media (min-width: 1024px) {
+  .hero-style-toggle {
+    position: absolute;
+    bottom: 20px;
+    inset-inline-start: clamp(24px, 5vw, 80px);
+    z-index: 5;
+  }
+}
+@media (max-width: 1023px) {
+  .hero-style-toggle { margin-top: -20px; }
+}
+
+/* Keep the practice index and its detail panel in view together. */
+@media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  .practice-track { height: 250svh; padding: 0; }
+  .practice-sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    padding: 96px 0 32px;
+    display: flex;
+    justify-content: center;
+  }
+  .practice-track .step-counter, .practice-track .practice-progress-rail { display: flex; }
+  #practice-accordion-list {
+    display: grid;
+    grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+    grid-template-rows: repeat(4, auto);
+    column-gap: clamp(40px, 7vw, 110px);
+    margin-top: 30px;
+  }
+  #practice-accordion-list .accordion-row { display: contents; }
+  #practice-accordion-list .accordion-trigger {
+    grid-column: 1;
+    padding: 20px 8px 20px 0;
+    border-bottom: 1px solid rgba(197,221,200,.25);
+    align-self: stretch;
+  }
+  #practice-accordion-list .accordion-row:nth-child(1) .accordion-trigger { grid-row: 1; }
+  #practice-accordion-list .accordion-row:nth-child(2) .accordion-trigger { grid-row: 2; }
+  #practice-accordion-list .accordion-row:nth-child(3) .accordion-trigger { grid-row: 3; }
+  #practice-accordion-list .accordion-row:nth-child(4) .accordion-trigger { grid-row: 4; }
+  #practice-accordion-list .accordion-panel {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / 5;
+    align-self: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 350ms ease, transform 350ms var(--ease-arch), visibility 350ms;
+  }
+  #practice-accordion-list .accordion-row.is-open .accordion-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  #practice-accordion-list .accordion-panel-inner { overflow: visible; }
+  #practice-accordion-list .accordion-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    max-width: none;
+    padding: 0;
+  }
+  #practice-accordion-list .practice-image {
+    order: -1;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 2.1;
+    max-height: 30svh;
+    clip-path: inset(0);
+    border: 1px solid rgba(197,221,200,.35);
+  }
+  #practice-accordion-list .practice-image img { transform: scale(.96); transition: transform 650ms var(--ease-arch); }
+  #practice-accordion-list .accordion-row.is-open .practice-image img { transform: scale(1.02); }
+  #practice-accordion-list .accordion-cta-wrap { text-align: end; }
+  #practice-accordion-list .accordion-title { font-size: clamp(1.4rem, 2.3vw, 2.3rem); }
+}
+@media (max-width: 1023px), (max-height: 739px), (prefers-reduced-motion: reduce) {
+  #practice-accordion-list .accordion-body { gap: 18px; }
+  #practice-accordion-list .practice-image { max-width: 460px; width: 100%; aspect-ratio: 2; }
+  #practice-accordion-list .accordion-cta-wrap { text-align: end; }
+}
+@media (max-width: 1023px), (max-height: 739px), (prefers-reduced-motion: reduce) {
+  .practice-track { height: auto; padding-block: var(--space-section); }
+  .practice-sticky { position: relative; top: auto; min-height: 0; padding: 0; }
+}
+
+/* Compact record cards keep all three credentials within a single desktop view. */
+.credentials-band { padding-block: clamp(36px, 5vw, 72px); }
+.credentials-band .section-head { margin-bottom: 24px; }
+.credentials-band .display-md { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.credentials-band .cred-triptych { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; border: 0; background: none; }
+.credentials-band .cred-triptych .cred-plinth {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid rgba(197,221,200,.3);
+  background: rgba(16,44,38,.7);
+  min-height: 0;
+}
+.credentials-band .cred-triptych .cred-plinth:hover { background: rgba(36,75,62,.9); }
+.credentials-band .cred-plinth-top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+.credentials-band .cred-plinth-num { font-size: .85rem; color: var(--mint); }
+.credentials-band .cred-plinth-body { display: block; margin: 0; max-width: none; }
+.credentials-band .cred-plinth-body .kicker { margin-bottom: 8px; }
+.credentials-band .cred-plinth-title { font-size: clamp(1.25rem, 2vw, 1.85rem); line-height: 1.2; }
+.credentials-band .cred-plinth-body .text-muted-dark { display: none; }
+.credentials-band .cred-plinth-foot { padding: 10px 0 0; border-top: 1px solid rgba(197,221,200,.25); }
+.credentials-band .cred-anchor-bar { display: none; }
+@media (max-width: 767px) {
+  .credentials-band .cred-triptych { grid-template-columns: 1fr; gap: 8px; }
+  .credentials-band .cred-triptych .cred-plinth { gap: 10px; }
+}

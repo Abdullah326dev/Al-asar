@@ -305,7 +305,7 @@ function renderPinnedTeamSection(lang, options = {}) {
   const arrow = arrowFor(lang);
   const {
     kicker = isUrdu ? 'قانونی ٹیم' : 'The Team',
-    heading = isUrdu ? 'ہماری ٹیم' : 'Our team',
+    heading = isUrdu ? 'العصر کی ٹیم۔' : 'Chambers Team.',
     showCta = true,
   } = options;
 
@@ -333,7 +333,7 @@ function renderPinnedTeamSection(lang, options = {}) {
               <div class="team-progress-fill" id="team-progress-fill"></div>
             </div>
           </div>
-          ${renderRosterGrid(lang)}
+          ${renderRosterGrid(lang, { interactive: true })}
         </div>
       </div>
     </section>
@@ -469,7 +469,7 @@ export function renderHomePage(lang, activePracticeId) {
     </section>
 
     <!-- Practice Areas — Pinned Scroll-Driven Accordion (no hover images) -->
-    <section id="practice-areas" class="practice-track">
+    <section id="practice-areas" class="practice-track" data-scroll-driven="true">
       <div class="practice-sticky">
         <div class="container">
           <div class="section-head" style="margin-bottom:24px;">
@@ -478,7 +478,7 @@ export function renderHomePage(lang, activePracticeId) {
                 <p class="kicker kicker-mint">${isUrdu ? 'مہارت کے شعبے' : 'Practice Areas'}</p>
                 <span class="step-counter tabular" id="practice-step-counter" aria-live="polite">0${activeIdx + 1} / 0${PRACTICE_ACCORDION_ITEMS.length}</span>
               </div>
-              <h2 class="display-md">${isUrdu ? 'قانونی خدمات کے شعبے۔' : 'Practice areas'}</h2>
+              <h2 class="display-md">${isUrdu ? 'قانونی خدمات کے شعبے۔' : 'Practice areas.'}</h2>
             </div>
             <div class="reveal">
               <button type="button" data-nav="expertise" class="link-draw" style="color:var(--mint);">
@@ -539,7 +539,7 @@ export function renderHomePage(lang, activePracticeId) {
         <div class="section-head">
           <div class="stack-sm reveal">
             <p class="kicker kicker-mint">${isUrdu ? 'پیشہ ورانہ اسناد' : 'Credentials'}</p>
-            <h2 class="display-md text-balance">${isUrdu ? 'اسناد' : 'Credentials'}</h2>
+            <h2 class="display-md text-balance">${isUrdu ? 'مصدقہ حیثیت اور چیمبرز ریکارڈ۔' : 'Credentials'}</h2>
           </div>
           <div class="reveal">
             <button type="button" data-nav="credentials" class="btn btn-mint">
@@ -591,7 +591,7 @@ export function renderHomePage(lang, activePracticeId) {
     <!-- The Team — Pinned Scroll-Driven Roll-Call Spotlight (Names ONLY, no hover, scroll-driven) -->
     ${renderPinnedTeamSection(lang, {
       kicker: isUrdu ? 'قانونی ٹیم' : 'The Team',
-      heading: isUrdu ? 'ہماری ٹیم' : 'Our team',
+      heading: isUrdu ? 'العصر کی ٹیم۔' : 'Chambers Team.',
       showCta: true,
     })}
 
@@ -666,7 +666,7 @@ export function renderHomePage(lang, activePracticeId) {
               <p class="kicker kicker-forest">${isUrdu ? 'عمومی سوالات' : 'Common Questions'}</p>
               <span class="faq-step-counter tabular" id="faq-step-counter" aria-live="polite">01 / 0${HOME_FAQS.length}</span>
             </div>
-            <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین میں قانونی مشاورت۔' : 'Common questions'}</h2>
+            <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین میں قانونی مشاورت۔' : 'Frequently asked questions.'}</h2>
             <p class="body-md text-muted-light">${isUrdu ? 'العصر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'How to reach us, what we handle and where.'}</p>
             <div class="faq-progress-rail" aria-hidden="true">
               <div class="faq-progress-fill" id="faq-progress-fill"></div>
@@ -1152,7 +1152,7 @@ export function renderTeamPage(lang) {
       <div class="banner-shell">
         <div class="hero-content hero-enter stack-lg">
           <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? 'قانونی ٹیم' : 'The team'}</p>
-          <h1 class="display-xl reveal hero-d2">${isUrdu ? 'العصر لاء فرم کی ٹیم۔' : 'Our team'}</h1>
+          <h1 class="display-xl reveal hero-d2">${isUrdu ? 'العصر لاء فرم کی ٹیم۔' : 'Chambers team.'}</h1>
           <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
             ${isUrdu
               ? 'آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں العصر لاء فرم۔'
@@ -1231,7 +1231,7 @@ export function renderTeamPage(lang) {
     <!-- Other Team Members — Same Pinned Scroll-Driven Spotlight (NO hover, Names ONLY) -->
     ${renderPinnedTeamSection(lang, {
       kicker: isUrdu ? 'چیمبرز ٹیم' : 'Chambers Team',
-      heading: isUrdu ? 'ٹیم کے اراکین' : 'Team members',
+      heading: isUrdu ? 'ٹیم کے اراکین۔' : 'Team Members.',
       showCta: false,
     })}
 
