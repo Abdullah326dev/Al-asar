@@ -45,7 +45,7 @@ export const FIRM_VALUES = [
     title: 'Honesty',
     titleUr: 'دیانتداری',
     description:
-      'Candid assessments of legal facts, realistic timelines, and clear fee discussions before proceedings begin.',
+      'Before proceedings begin, we go through the facts, a realistic timeline and our fees with you.',
     descriptionUr:
       'کارروائی کے آغاز سے قبل قانونی حقائق کا دیانتدارانہ جائزہ، حقیقت پسندانہ مدت اور فیس سے متعلق واضح گفتگو۔',
   },
@@ -56,7 +56,7 @@ export const FIRM_VALUES = [
     title: 'Loyalty',
     titleUr: 'وفاداری اور عزم',
     description:
-      'Unwavering commitment to protecting client confidentiality and advancing each brief ethically.',
+      'We keep what you tell us confidential and run your case ethically.',
     descriptionUr:
       'موکل کی رازداری کے تحفظ اور ہر مقدمے کو پیشہ ورانہ و اخلاقی اصولوں کے مطابق آگے بڑھانے کا پختہ عزم۔',
   },
@@ -67,7 +67,7 @@ export const FIRM_VALUES = [
     title: 'Hard Work',
     titleUr: 'محنت اور لگن',
     description:
-      'Thorough review of records, statutes, and procedural requirements ahead of every hearing.',
+      'We check the records, statutes and procedure before every hearing.',
     descriptionUr:
       'ہر سماعت سے قبل ریکارڈ، متعلقہ قوانین اور ضابطے کی تمام ضروریات کی باریک بینی سے جانچ پڑتال۔',
   },
@@ -75,10 +75,10 @@ export const FIRM_VALUES = [
     id: 'attention',
     index: '04',
     icon: 'shield',
-    title: 'Dedicated Attention',
+    title: 'Attention',
     titleUr: 'خصوصی توجہ',
     description:
-      'Focused individual attention so clients understand their options clearly in English, Urdu, or Punjabi.',
+      'We explain your options in English, Urdu or Punjabi.',
     descriptionUr:
       'ہر موکل کو انفرادی توجہ تاکہ وہ انگریزی، اردو یا پنجابی میں اپنے قانونی اختیارات واضح طور پر سمجھ سکے۔',
   },
@@ -86,10 +86,10 @@ export const FIRM_VALUES = [
     id: 'communication',
     index: '05',
     icon: 'message',
-    title: 'Responsive Communication',
+    title: 'Communication',
     titleUr: 'بروقت رابطہ',
     description:
-      'Timely hearing updates and accessible communication via chambers visits, phone, email, or WhatsApp.',
+      'We keep you updated on hearings. Reach us at the office, by phone, email or WhatsApp.',
     descriptionUr:
       'سماعتوں کی بروقت اطلاعات اور چیمبر ملاقات، فون، ای میل یا واٹس ایپ کے ذریعے آسان رابطہ۔',
   },
@@ -147,7 +147,7 @@ export const PRINCIPAL_ADVOCATE = {
   locationTagUr: 'منڈی بہاؤالدین و گردونواح',
   badgeText: 'Practising Since 2023',
   badgeTextUr: 'پریکٹس 2023 سے',
-  bio: 'Leads Al-Asar Law Firm at Office 396, District Courts, Mandi Bahauddin. Serving clients across Mandi Bahauddin, Jhelum, Kharian, and Phalia with a disciplined focus on civil litigation, criminal defense, family matters, and tax and corporate advisory.',
+  bio: 'Leads Al-Asar Law Firm at Office 396, District Courts, Mandi Bahauddin. Serving clients across Mandi Bahauddin, Jhelum, Kharian, and Phalia in civil, criminal, family, tax and corporate matters.',
   bioUr: 'آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں الاثر لاء فرم کی قیادت کر رہے ہیں۔ منڈی بہاؤالدین، جہلم، کھاریاں اور پھالیہ کے موکلین کو دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ معاملات میں منظم قانونی نمائندگی فراہم کرتے ہیں۔',
   education: 'Details subject to advocate approval before publication',
   educationUr: 'تفصیلات اشاعت سے قبل وکیل کی منظوری سے مشروط ہیں',
@@ -325,13 +325,13 @@ export const INSIGHT_ARTICLES = [
     title: 'Pre-arrest bail: preparation before the first hearing',
     titleUr: 'ضمانت قبل از گرفتاری: پہلی سماعت کی تیاری',
     excerpt:
-      'How prompt legal consultation and organized background context help prepare protective bail applications before Sessions Courts.',
+      'Why early advice and an organised account of events help with a bail application before the Sessions Court.',
     excerptUr: 'بروقت مشاورت اور منظم حقائق سیشن کورٹس میں حفاظتی ضمانت کی درخواست کی تیاری میں کس طرح مددگار ہوتے ہیں۔',
     author: 'Al-Asar Law Firm Chambers',
     authorUr: 'الاثر لاء فرم چیمبرز',
     modalCategory: 'Criminal Procedure · Pending advocate review',
     modalCategoryUr: 'ضابطہ فوجداری · وکیل کے جائزے کے تحت',
-    body: 'Pre-arrest bail is a protective legal remedy requiring prompt attention and accurate procedural preparation. Speaking directly with counsel early helps determine applicable statutory grounds and hearing timelines. This summary is informational only and does not constitute legal advice.',
+    body: 'Pre-arrest bail protects a person from arrest, so act quickly. A lawyer can tell you early which legal grounds apply and when hearings are likely. This summary is informational only and does not constitute legal advice.',
     bodyUr: 'ضمانت قبل از گرفتاری ایک حفاظتی قانونی چارہ جوئی ہے جس کے لیے فوری توجہ اور درست قانونی تیاری ضروری ہوتی ہے۔ ابتدا ہی میں وکیل سے براہ راست مشورہ کرنے سے متعلقہ قانونی نکات اور سماعت کی مدت کا تعین آسان ہو جاتا ہے۔ یہ خلاصہ صرف معلومات کے لیے ہے اور رسمی قانونی مشورہ نہیں ہے۔',
     image: null,
   },
@@ -350,7 +350,7 @@ export const INSIGHT_ARTICLES = [
     title: 'Maintenance and custody proceedings in family courts',
     titleUr: 'فیملی کورٹس میں نان نفقہ اور حضانت کے مراحل',
     excerpt:
-      'A plain-spoken overview of pre-trial reconciliation, interim maintenance considerations, and child welfare petitions.',
+      'Reconciliation before trial, interim maintenance and child welfare petitions.',
     excerptUr: 'مصالحت کی ابتدائی کارروائی، عبوری نان نفقہ اور بچوں کی فلاح و حضانت کی درخواستوں کا سادہ جائزہ۔',
     author: 'Al-Asar Law Firm Chambers',
     authorUr: 'الاثر لاء فرم چیمبرز',
@@ -375,13 +375,13 @@ export const INSIGHT_ARTICLES = [
     title: 'Partnership deeds and responding to tax notices',
     titleUr: 'شراکت داری کے معاہدے اور ٹیکس نوٹسز کا جواب',
     excerpt:
-      'Key considerations for local business agreements and general statutory timelines when reviewing tax correspondence.',
+      'What to put in a local business agreement, and deadlines to watch on tax letters.',
     excerptUr: 'مقامی کاروباری شراکت داری کی ضروری شقیں اور ٹیکس نوٹسز کے قانونی جواب سے متعلق بنیادی نکات۔',
     author: 'Al-Asar Law Firm Chambers',
     authorUr: 'الاثر لاء فرم چیمبرز',
     modalCategory: 'Corporate & Tax · Pending advocate review',
     modalCategoryUr: 'کارپوریٹ اور ٹیکس · وکیل کے جائزے کے تحت',
-    body: 'Well-drafted partnership deeds reduce commercial friction by setting out capital contributions, profit sharing, and exit terms clearly. When receiving a tax notice, prompt review of deadlines with qualified counsel is essential. Content pending final review by the advocate.',
+    body: 'A clear partnership deed sets out who puts in what money, how profit is shared and how a partner can leave, which prevents many disputes. If you receive a tax notice, check the deadlines with a lawyer straight away. Content pending final review by the advocate.',
     bodyUr: 'واضح اور جامع شراکت داری کے معاہدے سرمایہ کاری، منافع کی تقسیم اور علیحدگی کی شرائط طے کر کے کاروباری تنازعات کم کرتے ہیں۔ کسی بھی ٹیکس نوٹس کی صورت میں مقررہ تاریخوں کا فوری جائزہ ضروری ہے۔ یہ مواد وکیل کی حتمی نظرثانی سے مشروط ہے۔',
     image: null,
   },

@@ -4,7 +4,7 @@ export const EN_META = {
   home: {
     title: 'Al-Asar Law Firm | Advocate in Mandi Bahauddin & Law Firm in Mandi Bahauddin',
     description:
-      'Looking for an advocate in Mandi Bahauddin? Al-Asar Law Firm is a law firm in Mandi Bahauddin led by Advocate Nawab Hassan Sipra (since 2023) handling civil, criminal, family, and tax/corporate matters across Mandi Bahauddin, Phalia, Kharian & Jhelum.',
+      'Al-Asar Law Firm is a law firm in Mandi Bahauddin led by Advocate Nawab Hassan Sipra (since 2023) handling civil, criminal, family, and tax/corporate matters across Mandi Bahauddin, Phalia, Kharian & Jhelum.',
   },
   about: {
     title: 'About Our Law Firm in Mandi Bahauddin | Al-Asar Law Firm',

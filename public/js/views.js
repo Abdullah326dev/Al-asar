@@ -450,13 +450,13 @@ export function renderHomePage(lang, activePracticeId) {
         <div class="col-span-9 stack-lg">
           <h2 class="display-md text-balance reveal" style="max-width:760px;">
             ${isUrdu
-              ? 'منڈی بہاؤالدین کی لاء فرم جہاں قانونی معاملات کی واضح اور دیانتدارانہ رہنمائی ملتی ہے۔'
-              : 'A law firm in Mandi Bahauddin built on clear, honest legal guidance.'}
+              ? 'جب آپ اپنا معاملہ لے کر آتے ہیں'
+              : 'What happens when you bring us a case'}
           </h2>
           <p class="body-lg text-muted-light reveal">
             ${isUrdu
               ? 'الاثر لاء فرم میں ہر مقدمے کا آغاز حقائق، متعلقہ قوانین اور حقیقت پسندانہ مدت کے دیانتدارانہ جائزے سے ہوتا ہے۔ ہم منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم کے موکلین کی نمائندگی کرتے ہیں۔'
-              : 'Every matter at Al-Asar Law Firm begins with a direct review of the facts, applicable statutes, and realistic court timelines. The chambers serve clients across Mandi Bahauddin, Phalia, Kharian, and Jhelum.'}
+              : 'We start each case by going through the facts, the law that applies and how long the court is likely to take. We act for clients in Mandi Bahauddin, Phalia, Kharian, and Jhelum.'}
           </p>
           <div class="reveal">
             <button type="button" data-nav="about" class="btn btn-dark">
@@ -516,8 +516,8 @@ export function renderHomePage(lang, activePracticeId) {
           <div class="rule-draw rule-mid rule-forest"></div>
           <p class="body-lg text-muted-light reveal">
             ${isUrdu
-              ? 'ڈسٹرکٹ کورٹس منڈی بہاؤالدین کے آفس 396 سے الاثر لاء فرم کی قیادت کرتے ہوئے، ایڈووکیٹ نواب حسن سپرا گہری قانونی تیاری کو واضح اور قابلِ رسائی مشاورت کے ساتھ یکجا کرتے ہیں۔'
-              : 'Leading Al-Asar Law Firm from Office 396 at District Courts Mandi Bahauddin, Advocate Nawab Hassan Sipra combines thorough statutory preparation with clear, approachable client counsel.'}
+              ? 'ایڈووکیٹ نواب حسن سپرا ڈسٹرکٹ کورٹس منڈی بہاؤالدین کے آفس 396 سے الاثر لاء فرم کی قیادت کرتے ہیں۔'
+              : 'Advocate Nawab Hassan Sipra leads Al-Asar Law Firm from Office 396 at the District Courts, Mandi Bahauddin.'}
           </p>
           <div class="reveal">
             <button type="button" data-nav="about" class="btn btn-dark">
@@ -539,7 +539,7 @@ export function renderHomePage(lang, activePracticeId) {
         <div class="section-head">
           <div class="stack-sm reveal">
             <p class="kicker kicker-mint">${isUrdu ? 'پیشہ ورانہ اسناد' : 'Credentials'}</p>
-            <h2 class="display-md text-balance">${isUrdu ? 'مصدقہ حیثیت اور چیمبرز ریکارڈ۔' : 'Standing & chambers record.'}</h2>
+            <h2 class="display-md text-balance">${isUrdu ? 'مصدقہ حیثیت اور چیمبرز ریکارڈ۔' : 'Credentials'}</h2>
           </div>
           <div class="reveal">
             <button type="button" data-nav="credentials" class="btn btn-mint">
@@ -601,7 +601,7 @@ export function renderHomePage(lang, activePracticeId) {
         <div class="section-head">
           <div class="stack-sm reveal">
             <p class="kicker kicker-forest">${isUrdu ? 'قانونی معلومات' : 'Legal notes'}</p>
-            <h2 class="display-md">${isUrdu ? 'قانونی معلومات اور رہنما نکات۔' : 'Briefings and legal notes.'}</h2>
+            <h2 class="display-md">${isUrdu ? 'قانونی معلومات اور رہنما نکات۔' : 'Legal guides'}</h2>
           </div>
           <div class="reveal">
             <span class="label-sm kicker-forest">${isUrdu ? 'مطالعے کے لیے کسی بھی تحریر کو منتخب کریں' : 'Select a briefing to read'}</span>
@@ -667,7 +667,7 @@ export function renderHomePage(lang, activePracticeId) {
               <span class="faq-step-counter tabular" id="faq-step-counter" aria-live="polite">01 / 0${HOME_FAQS.length}</span>
             </div>
             <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین میں قانونی مشاورت۔' : 'Frequently asked questions.'}</h2>
-            <p class="body-md text-muted-light">${isUrdu ? 'الاثر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'Key details on reaching an advocate at Al-Asar Law Firm in Mandi Bahauddin.'}</p>
+            <p class="body-md text-muted-light">${isUrdu ? 'الاثر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'How to reach us, what we handle and where.'}</p>
             <div class="faq-progress-rail" aria-hidden="true">
               <div class="faq-progress-fill" id="faq-progress-fill"></div>
             </div>
@@ -736,7 +736,7 @@ export function renderAboutPage(lang) {
         ['04 اضلاع', 'علاقائی رسائی', 'منڈی بہاؤالدین، جہلم، کھاریاں اور پھالیہ میں انگریزی، اردو اور پنجابی میں خدمات۔'],
       ]
     : [
-        ['2023', 'Founded in Mandi Bahauddin', 'Independent chambers established for disciplined civil, criminal, family, and tax counsel.'],
+        ['2023', 'Founded in Mandi Bahauddin', 'An independent practice for civil, criminal, family and tax matters.'],
         ['Office 396', 'District Courts Chambers', 'Daily appearances and confidential consultations near Lawyers Mini Club.'],
         ['04 Regions', 'Regional Reach', 'Serving Mandi Bahauddin, Jhelum, Kharian, and Phalia in English, Urdu, and Punjabi.'],
       ];
@@ -779,8 +779,8 @@ export function renderAboutPage(lang) {
             <p class="kicker kicker-forest">${isUrdu ? 'فرم کی بنیاد اور تاریخ' : 'History & foundation'}</p>
             <h2 class="display-lg text-balance" style="max-width:740px;">
               ${isUrdu
-                ? 'منڈی بہاؤالدین میں ایک خود مختار چیمبرز کا قیام۔'
-                : 'Established in Mandi Bahauddin for direct courtroom counsel.'}
+                ? '2023 میں منڈی بہاؤالدین میں قیام'
+                : 'Founded in Mandi Bahauddin in 2023'}
             </h2>
           </div>
           <span class="history-year-mark tabular" aria-hidden="true">2023</span>
@@ -801,8 +801,8 @@ export function renderAboutPage(lang) {
           <div class="history-copy-col stack-lg reveal">
             <p class="history-lead">
               ${isUrdu
-                ? 'الاثر لاء فرم کا قیام 2023 میں منڈی بہاؤالدین میں اس واضح مقصد کے ساتھ عمل میں آیا کہ پیچیدہ قانونی زبان کی جگہ منظم عدالتی تیاری اور دیانتدارانہ، براہ راست رہنمائی فراہم کی جائے۔'
-                : 'Al-Asar Law Firm was founded in Mandi Bahauddin in 2023 with a clear purpose: to replace opaque legal jargon with disciplined courtroom preparation and honest, direct client guidance.'}
+                ? 'الاثر لاء فرم کا مقصد عدالت کی محتاط تیاری کرنا اور قانونی اصطلاحات کے بغیر سادہ زبان میں آپ کا معاملہ سمجھانا ہے۔'
+                : 'Al-Asar Law Firm aims to prepare carefully for court and to explain your case in plain language, without legal jargon.'}
             </p>
             <p class="body-md text-muted-light">
               ${isUrdu
@@ -844,7 +844,7 @@ export function renderAboutPage(lang) {
         <div class="section-head" style="margin-bottom:0;">
           <div class="stack-sm reveal">
             <p class="kicker kicker-mint">${isUrdu ? 'پیشہ ورانہ اقدار' : 'Working principles'}</p>
-            <h2 class="display-md">${isUrdu ? 'چیمبرز کے بنیادی اصول۔' : 'How the chambers work.'}</h2>
+            <h2 class="display-md">${isUrdu ? 'چیمبرز کے بنیادی اصول۔' : 'How we work'}</h2>
           </div>
           <p class="body-md text-muted-dark reveal" style="max-width:400px;">
             ${isUrdu
@@ -919,7 +919,7 @@ export function renderExpertisePage(lang) {
         : [
             ['home', 'Property & Land Title', 'Declarations, partition suits, and boundary protection.'],
             ['fileText', 'Specific Performance', 'Enforcing sale agreements and contractual obligations.'],
-            ['plus', 'Injunctions & Stay Orders', 'Urgent interim relief preventing unlawful dispossession.'],
+            ['plus', 'Injunctions & Stay Orders', 'Interim orders to stop you being unlawfully removed from property.'],
             ['arrowRight', 'Recovery & Appeals', 'Financial recovery claims, revisions, and High Court appeals.'],
           ],
       lead: isUrdu ? 'چیمبرز سربراہ: ایڈووکیٹ نواب حسن سپرا' : 'Chambers Lead: Adv. Nawab Hassan Sipra',
@@ -948,7 +948,7 @@ export function renderExpertisePage(lang) {
             ['trending', 'اپیلیٹ دفاع', 'فوجداری نظرثانی، معطلیِ سزا اور اپیلوں کی پیروی۔'],
           ]
         : [
-            ['shieldCheck', 'Bail Petitions', 'Urgent protective pre-arrest and post-arrest bail advocacy.'],
+            ['shieldCheck', 'Bail Petitions', 'Pre-arrest and post-arrest bail applications.'],
             ['building', 'Trial Representation', 'Cross-examination, evidentiary challenges, and defense strategy.'],
             ['fileText', 'FIR Quashment & Writs', 'Constitutional remedies against unlawful proceedings.'],
             ['trending', 'Appellate Defense', 'Criminal revisions, suspension of sentence, and appeals.'],
@@ -979,8 +979,8 @@ export function renderExpertisePage(lang) {
             ['plus', 'جانشینی سرٹیفکیٹس', 'وراثتی اعلانات اور خاندانی ترکے کے معاملات۔'],
           ]
         : [
-            ['heart', 'Child Custody & Visitation', 'Guardianship petitions prioritizing child welfare and access.'],
-            ['fileText', 'Khula & Dissolution', 'Dignified representation in marriage dissolution suits.'],
+            ['heart', 'Child Custody & Visitation', 'Guardianship petitions on the child’s welfare and visitation.'],
+            ['fileText', 'Khula & Dissolution', 'Representation in khula and other suits to end a marriage.'],
             ['scale', 'Dower & Maintenance', 'Recovery of Haq Mehr, dowry articles, and ongoing support.'],
             ['plus', 'Succession Certificates', 'Heirship declarations and family estate administration.'],
           ],
@@ -1110,8 +1110,8 @@ export function renderExpertisePage(lang) {
           <h1 class="display-xl reveal hero-d2">${isUrdu ? 'قانونی مہارت کے چار شعبے۔' : 'Four areas of practice.'}</h1>
           <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:600px;">
             ${isUrdu
-              ? 'منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم میں منظم عدالتی وکالت اور قانونی مشاورت۔'
-              : 'Focused courtroom advocacy and practical legal advisory across Mandi Bahauddin, Phalia, Kharian, and Jhelum.'}
+              ? 'منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم میں عدالتی وکالت اور قانونی مشاورت۔'
+              : 'Court representation and legal advice in Mandi Bahauddin, Phalia, Kharian and Jhelum.'}
           </p>
         </div>
       </div>
@@ -1271,7 +1271,7 @@ export function renderCredentialsPage(lang) {
           <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
             ${isUrdu
               ? 'منڈی بہاؤالدین میں الاثر لاء فرم کے تحت بار کونسل اندراج اور چیمبرز ریکارڈز کی تفصیلات۔'
-              : 'Official bar enrollments, court permissions, and chambers standing records maintained by Al-Asar Law Firm in Mandi Bahauddin.'}
+              : 'Bar enrolment and office details for Al-Asar Law Firm in Mandi Bahauddin.'}
           </p>
         </div>
         <div class="banner-datum-strip banner-datum-3 reveal hero-d4">
