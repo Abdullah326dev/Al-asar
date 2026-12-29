@@ -312,7 +312,7 @@ function buildWhatsappMessage() {
   const message = (document.getElementById('enquiry')?.value || '').trim();
 
   if (isUrdu) {
-    const lines = ['السلام علیکم الاثر لاء فرم،'];
+    const lines = ['السلام علیکم العصر لاء فرم،'];
     lines.push(`شعبہ: ${label}`);
     if (name) lines.push(`نام: ${name}`);
     if (phone) lines.push(`فون نمبر: ${phone}`);

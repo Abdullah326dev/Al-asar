@@ -35,14 +35,14 @@ export const EN_META = {
 
 export const UR_META = {
   home: {
-    title: 'الاثر لاء فرم | منڈی بہاؤالدین کے وکیل اور لاء فرم',
+    title: 'العصر لاء فرم | منڈی بہاؤالدین کے وکیل اور لاء فرم',
     description:
       'ایڈووکیٹ نواب حسن سپرا کی قیادت میں منڈی بہاؤالدین میں دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ قانونی خدمات۔ پھالیہ، کھاریاں اور جہلم میں دستیاب۔',
   },
   about: {
-    title: 'تعارف | الاثر لاء فرم منڈی بہاؤالدین',
+    title: 'تعارف | العصر لاء فرم منڈی بہاؤالدین',
     description:
-      'آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں قائم الاثر لاء فرم اور ہمارے پیشہ ورانہ اصولوں کے بارے میں جانیں۔',
+      'آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں قائم العصر لاء فرم اور ہمارے پیشہ ورانہ اصولوں کے بارے میں جانیں۔',
   },
   expertise: {
     title: 'قانونی خدمات | منڈی بہاؤالدین کے وکیل برائے دیوانی، فوجداری و عائلی مقدمات',
@@ -50,13 +50,13 @@ export const UR_META = {
       'دیوانی، فوجداری، عائلی اور ٹیکس و کارپوریٹ قانونی خدمات منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم میں۔',
   },
   team: {
-    title: 'قانونی ٹیم | الاثر لاء فرم منڈی بہاؤالدین',
+    title: 'قانونی ٹیم | العصر لاء فرم منڈی بہاؤالدین',
     description:
       'ایڈووکیٹ نواب حسن سپرا، بیرسٹر حارث منظور تارڑ، طیب قدیر بلوچ ایڈووکیٹ، کائنات انصر گوندل ایڈووکیٹ اور مدیحہ زبیر گوندل ایڈووکیٹ۔',
   },
   credentials: {
-    title: 'اسناد اور حیثیت | الاثر لاء فرم منڈی بہاؤالدین',
-    description: 'الاثر لاء فرم آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کی پیشہ ورانہ حیثیت اور تصدیقی نوٹس۔',
+    title: 'اسناد اور حیثیت | العصر لاء فرم منڈی بہاؤالدین',
+    description: 'العصر لاء فرم آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کی پیشہ ورانہ حیثیت اور تصدیقی نوٹس۔',
   },
   contact: {
     title: 'رابطہ | منڈی بہاؤالدین میں وکیل سے مشورہ کریں',
@@ -77,7 +77,7 @@ export function buildPageMeta(route, lang, origin, activeArticle = null) {
   const meta = (isUrdu ? UR_META[route] : EN_META[route]) || UR_META.home;
   const canonicalUrl = `${origin}${buildRoutePath(route, isUrdu ? 'ur' : 'en')}`;
   const title = activeArticle
-    ? `${isUrdu ? activeArticle.titleUr : activeArticle.title} | ${isUrdu ? 'الاثر لاء فرم منڈی بہاؤالدین' : 'Al-Asar Law Firm Mandi Bahauddin'}`
+    ? `${isUrdu ? activeArticle.titleUr : activeArticle.title} | ${isUrdu ? 'العصر لاء فرم منڈی بہاؤالدین' : 'Al-Asar Law Firm Mandi Bahauddin'}`
     : meta.title;
   const description = activeArticle ? (isUrdu ? activeArticle.excerptUr : activeArticle.excerpt) : meta.description;
 

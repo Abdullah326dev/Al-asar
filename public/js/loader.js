@@ -7,14 +7,14 @@ export function localizeLoader(lang) {
   const capEl = document.getElementById('loader-caption');
   const loaderEl = document.getElementById('page-loader');
 
-  if (titleEl) titleEl.textContent = isUrdu ? 'الاثر' : 'AL-ASAR';
+  if (titleEl) titleEl.textContent = isUrdu ? 'العصر' : 'AL-ASAR';
   if (capEl) {
     capEl.textContent = isUrdu
       ? 'آفس 396 · ڈسٹرکٹ کورٹس، منڈی بہاؤالدین'
       : 'Office 396 · District Courts, Mandi Bahauddin';
   }
   if (loaderEl) {
-    loaderEl.setAttribute('aria-label', isUrdu ? 'الاثر لاء فرم لوڈ ہو رہی ہے' : 'Loading Al-Asar Law Firm');
+    loaderEl.setAttribute('aria-label', isUrdu ? 'العصر لاء فرم لوڈ ہو رہی ہے' : 'Loading Al-Asar Law Firm');
   }
 }
 

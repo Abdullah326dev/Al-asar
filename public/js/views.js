@@ -33,7 +33,7 @@ export function renderHeader(route, lang, langMenuOpen) {
 
   return `
     <div class="container header-inner">
-      <a href="${escapeHtml(buildRoutePath('home', lang))}" data-nav="home" aria-label="${isUrdu ? 'الاثر لاء فرم ہوم' : 'Al-Asar Law Firm Home'}">
+      <a href="${escapeHtml(buildRoutePath('home', lang))}" data-nav="home" aria-label="${isUrdu ? 'العصر لاء فرم ہوم' : 'Al-Asar Law Firm Home'}">
         ${logoMarkup(lang, 'sm')}
       </a>
 
@@ -101,7 +101,7 @@ export function renderFooter(lang) {
             ${logoMarkup(lang, 'md')}
           </a>
           <p class="title-lg">${isUrdu ? FIRM_CONTACT.principalAdvocateUr : FIRM_CONTACT.principalAdvocateEn}</p>
-          <p class="body-sm text-muted-dark">${isUrdu ? 'الاثر لاء فرم · منڈی بہاؤالدین' : 'Al-Asar Law Firm · Mandi Bahauddin'}</p>
+          <p class="body-sm text-muted-dark">${isUrdu ? 'العصر لاء فرم · منڈی بہاؤالدین' : 'Al-Asar Law Firm · Mandi Bahauddin'}</p>
         </div>
 
         <div class="stack-sm">
@@ -121,10 +121,10 @@ export function renderFooter(lang) {
             <p dir="ltr"><a href="mailto:${escapeHtml(FIRM_CONTACT.email)}" class="link-draw" style="font-weight:400;">${escapeHtml(FIRM_CONTACT.email)}</a></p>
             <p>${escapeHtml(isUrdu ? FIRM_CONTACT.addressShortUr : FIRM_CONTACT.addressShortEn)}</p>
             <div style="display:flex;gap:16px;padding-top:4px;color:var(--mint);">
-              <button type="button" class="link-draw" data-modal-kicker="${isUrdu ? 'سوشل رابطہ' : 'Chambers Profile'}" data-modal-title="${isUrdu ? 'لنکڈ ان پروفائل' : 'LinkedIn Profile'}" data-modal-body="${isUrdu ? 'الاثر لاء فرم اور ایڈووکیٹ نواب حسن سپرا کے پیشہ ورانہ رابطے اور قانونی اپ ڈیٹس کے لیے براہ راست فون یا واٹس ایپ پر رابطہ کریں۔' : 'Direct chamber inquiries for Advocate Nawab Hassan Sipra and Al-Asar Law Firm can be reached via phone (0318 7164200), email, or WhatsApp during court hours.'}">
+              <button type="button" class="link-draw" data-modal-kicker="${isUrdu ? 'سوشل رابطہ' : 'Chambers Profile'}" data-modal-title="${isUrdu ? 'لنکڈ ان پروفائل' : 'LinkedIn Profile'}" data-modal-body="${isUrdu ? 'العصر لاء فرم اور ایڈووکیٹ نواب حسن سپرا کے پیشہ ورانہ رابطے اور قانونی اپ ڈیٹس کے لیے براہ راست فون یا واٹس ایپ پر رابطہ کریں۔' : 'Direct chamber inquiries for Advocate Nawab Hassan Sipra and Al-Asar Law Firm can be reached via phone (0318 7164200), email, or WhatsApp during court hours.'}">
                 <span>${isUrdu ? 'لنکڈ ان' : 'LinkedIn'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
               </button>
-              <button type="button" class="link-draw" data-modal-kicker="${isUrdu ? 'سوشل رابطہ' : 'Chambers Profile'}" data-modal-title="${isUrdu ? 'فیس بک پیج' : 'Facebook Page'}" data-modal-body="${isUrdu ? 'الاثر لاء فرم منڈی بہاؤالدین کے تازہ ترین مضامین اور قانونی رہنمائی کے لیے ہمارے چیمبرز سے براہ راست رابطہ کریں۔' : 'For updates, legal notes, and announcements from Office 396, District Courts Mandi Bahauddin, contact chambers directly via WhatsApp or email.'}">
+              <button type="button" class="link-draw" data-modal-kicker="${isUrdu ? 'سوشل رابطہ' : 'Chambers Profile'}" data-modal-title="${isUrdu ? 'فیس بک پیج' : 'Facebook Page'}" data-modal-body="${isUrdu ? 'العصر لاء فرم منڈی بہاؤالدین کے تازہ ترین مضامین اور قانونی رہنمائی کے لیے ہمارے چیمبرز سے براہ راست رابطہ کریں۔' : 'For updates, legal notes, and announcements from Office 396, District Courts Mandi Bahauddin, contact chambers directly via WhatsApp or email.'}">
                 <span>${isUrdu ? 'فیس بک' : 'Facebook'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
               </button>
             </div>
@@ -136,13 +136,13 @@ export function renderFooter(lang) {
         <div class="footer-wordmark-band">
           <div class="footer-signature">
             ${pillarMarkSvg('footer-signature-mark')}
-            <span class="footer-signature-name">${isUrdu ? 'الاثر لاء فرم' : 'Al-Asar Law Firm'}</span>
+            <span class="footer-signature-name">${isUrdu ? 'العصر لاء فرم' : 'Al-Asar Law Firm'}</span>
           </div>
           <span class="footer-signature-place">${isUrdu ? 'منڈی بہاؤالدین، پاکستان' : 'Mandi Bahauddin, Pakistan'}</span>
         </div>
 
         <div class="footer-bottom label-sm">
-          <span>${isUrdu ? 'الاثر لاء فرم · منڈی بہاؤالدین' : 'Al-Asar Law Firm · Mandi Bahauddin'}</span>
+          <span>${isUrdu ? 'العصر لاء فرم · منڈی بہاؤالدین' : 'Al-Asar Law Firm · Mandi Bahauddin'}</span>
           <div style="display:flex;gap:24px;">
             <button type="button" class="link-draw" style="font-weight:500;" data-legal="privacy">${isUrdu ? 'رازداری' : 'Privacy'}</button>
             <button type="button" class="link-draw" style="font-weight:500;" data-legal="disclaimer">${isUrdu ? 'قانونی دستبرداری' : 'Legal disclaimer'}</button>
@@ -270,7 +270,7 @@ export function renderModal({ kicker, title, body, showContactAction }, lang) {
         <p class="body-lg text-muted-light">${escapeHtml(body)}</p>
         ${showContactAction ? `
           <div class="modal-footer">
-            <span class="kicker kicker-forest">${isUrdu ? 'الاثر لاء فرم · آفس 396' : 'Al-Asar Law Firm · Office 396'}</span>
+            <span class="kicker kicker-forest">${isUrdu ? 'العصر لاء فرم · آفس 396' : 'Al-Asar Law Firm · Office 396'}</span>
             <button type="button" class="btn btn-dark" data-nav="contact" id="modal-contact-btn">
               <span>${isUrdu ? 'چیمبرز سے رابطہ کریں' : 'Discuss with Chambers'}</span>
               <span class="hover-arrow" aria-hidden="true">${arrow}</span>
@@ -305,7 +305,7 @@ function renderPinnedTeamSection(lang, options = {}) {
   const arrow = arrowFor(lang);
   const {
     kicker = isUrdu ? 'قانونی ٹیم' : 'The Team',
-    heading = isUrdu ? 'الاثر کی ٹیم۔' : 'Chambers Team.',
+    heading = isUrdu ? 'العصر کی ٹیم۔' : 'Chambers Team.',
     showCta = true,
   } = options;
 
@@ -432,7 +432,7 @@ export function renderHomePage(lang, activePracticeId) {
           </div>
           </div>
           <figcaption>
-            <span>${isUrdu ? 'الاثر لاء فرم' : 'Al-Asar Law Firm'}</span>
+            <span>${isUrdu ? 'العصر لاء فرم' : 'Al-Asar Law Firm'}</span>
             <span>${isUrdu ? 'منڈی بہاؤالدین' : 'Mandi Bahauddin'}</span>
           </figcaption>
         </figure>
@@ -455,7 +455,7 @@ export function renderHomePage(lang, activePracticeId) {
           </h2>
           <p class="body-lg text-muted-light reveal">
             ${isUrdu
-              ? 'الاثر لاء فرم میں ہر مقدمے کا آغاز حقائق، متعلقہ قوانین اور حقیقت پسندانہ مدت کے دیانتدارانہ جائزے سے ہوتا ہے۔ ہم منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم کے موکلین کی نمائندگی کرتے ہیں۔'
+              ? 'العصر لاء فرم میں ہر مقدمے کا آغاز حقائق، متعلقہ قوانین اور حقیقت پسندانہ مدت کے دیانتدارانہ جائزے سے ہوتا ہے۔ ہم منڈی بہاؤالدین، پھالیہ، کھاریاں اور جہلم کے موکلین کی نمائندگی کرتے ہیں۔'
               : 'We start each case by going through the facts, the law that applies and how long the court is likely to take. We act for clients in Mandi Bahauddin, Phalia, Kharian, and Jhelum.'}
           </p>
           <div class="reveal">
@@ -516,7 +516,7 @@ export function renderHomePage(lang, activePracticeId) {
           <div class="rule-draw rule-mid rule-forest"></div>
           <p class="body-lg text-muted-light reveal">
             ${isUrdu
-              ? 'ایڈووکیٹ نواب حسن سپرا ڈسٹرکٹ کورٹس منڈی بہاؤالدین کے آفس 396 سے الاثر لاء فرم کی قیادت کرتے ہیں۔'
+              ? 'ایڈووکیٹ نواب حسن سپرا ڈسٹرکٹ کورٹس منڈی بہاؤالدین کے آفس 396 سے العصر لاء فرم کی قیادت کرتے ہیں۔'
               : 'Advocate Nawab Hassan Sipra leads Al-Asar Law Firm from Office 396 at the District Courts, Mandi Bahauddin.'}
           </p>
           <div class="reveal">
@@ -591,7 +591,7 @@ export function renderHomePage(lang, activePracticeId) {
     <!-- The Team — Pinned Scroll-Driven Roll-Call Spotlight (Names ONLY, no hover, scroll-driven) -->
     ${renderPinnedTeamSection(lang, {
       kicker: isUrdu ? 'قانونی ٹیم' : 'The Team',
-      heading: isUrdu ? 'الاثر کی ٹیم۔' : 'Chambers Team.',
+      heading: isUrdu ? 'العصر کی ٹیم۔' : 'Chambers Team.',
       showCta: true,
     })}
 
@@ -667,7 +667,7 @@ export function renderHomePage(lang, activePracticeId) {
               <span class="faq-step-counter tabular" id="faq-step-counter" aria-live="polite">01 / 0${HOME_FAQS.length}</span>
             </div>
             <h2 class="display-md">${isUrdu ? 'منڈی بہاؤالدین میں قانونی مشاورت۔' : 'Frequently asked questions.'}</h2>
-            <p class="body-md text-muted-light">${isUrdu ? 'الاثر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'How to reach us, what we handle and where.'}</p>
+            <p class="body-md text-muted-light">${isUrdu ? 'العصر لاء فرم، اوقاتِ کار اور رابطے کے بارے میں مختصر معلومات۔' : 'How to reach us, what we handle and where.'}</p>
             <div class="faq-progress-rail" aria-hidden="true">
               <div class="faq-progress-fill" id="faq-progress-fill"></div>
             </div>
@@ -750,7 +750,7 @@ export function renderAboutPage(lang) {
       <div class="hero-scrim-side" aria-hidden="true"></div>
       <div class="banner-shell">
         <div class="hero-content hero-enter stack-lg">
-          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? 'الاثر لاء فرم کا تعارف' : 'About Al-Asar Law Firm'}</p>
+          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? 'العصر لاء فرم کا تعارف' : 'About Al-Asar Law Firm'}</p>
           <h1 class="display-xl text-balance reveal hero-d2" style="max-width:920px;">
             ${isUrdu ? 'ڈسٹرکٹ کورٹس میں خود مختار قانونی پریکٹس۔' : 'An independent law practice at District Courts.'}
           </h1>
@@ -790,10 +790,10 @@ export function renderAboutPage(lang) {
           <figure class="history-photo-plate reveal">
             <!-- Unique image: aboutChambersDesk -->
             <div class="safe-img-frame history-img-wrap">
-              ${safeImageHtml({ src: ASSETS.aboutChambersDesk, alt: isUrdu ? 'الاثر لاء فرم آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین' : 'Al-Asar Law Firm consultation desk at Office 396, District Courts Mandi Bahauddin' })}
+              ${safeImageHtml({ src: ASSETS.aboutChambersDesk, alt: isUrdu ? 'العصر لاء فرم آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین' : 'Al-Asar Law Firm consultation desk at Office 396, District Courts Mandi Bahauddin' })}
             </div>
             <figcaption class="history-photo-cap label-sm">
-              <span>${isUrdu ? 'الاثر چیمبرز' : 'Al-Asar Chambers'}</span>
+              <span>${isUrdu ? 'العصر چیمبرز' : 'Al-Asar Chambers'}</span>
               <span>${isUrdu ? 'آفس 396 · منڈی بہاؤالدین' : 'Office 396 · Mandi Bahauddin'}</span>
             </figcaption>
           </figure>
@@ -801,7 +801,7 @@ export function renderAboutPage(lang) {
           <div class="history-copy-col stack-lg reveal">
             <p class="history-lead">
               ${isUrdu
-                ? 'الاثر لاء فرم کا مقصد عدالت کی محتاط تیاری کرنا اور قانونی اصطلاحات کے بغیر سادہ زبان میں آپ کا معاملہ سمجھانا ہے۔'
+                ? 'العصر لاء فرم کا مقصد عدالت کی محتاط تیاری کرنا اور قانونی اصطلاحات کے بغیر سادہ زبان میں آپ کا معاملہ سمجھانا ہے۔'
                 : 'Al-Asar Law Firm aims to prepare carefully for court and to explain your case in plain language, without legal jargon.'}
             </p>
             <p class="body-md text-muted-light">
@@ -953,7 +953,7 @@ export function renderExpertisePage(lang) {
             ['fileText', 'FIR Quashment & Writs', 'Constitutional remedies against unlawful proceedings.'],
             ['trending', 'Appellate Defense', 'Criminal revisions, suspension of sentence, and appeals.'],
           ],
-      lead: isUrdu ? 'الاثر لاء فرم چیمبرز' : 'Al-Asar Law Firm Chambers',
+      lead: isUrdu ? 'العصر لاء فرم چیمبرز' : 'Al-Asar Law Firm Chambers',
       cta: isUrdu ? 'فوجداری دفاع پر مشورہ' : 'Discuss Criminal Defense',
     },
     {
@@ -962,7 +962,7 @@ export function renderExpertisePage(lang) {
       surface: 'beige',
       reversed: false,
       img: ASSETS.expertiseFamily,
-      alt: isUrdu ? 'الاثر لاء فرم کا نجی عائلی مشاورتی چیمبر' : 'Private family law consultation chambers at Al-Asar Law Firm',
+      alt: isUrdu ? 'العصر لاء فرم کا نجی عائلی مشاورتی چیمبر' : 'Private family law consultation chambers at Al-Asar Law Firm',
       kicker: isUrdu ? 'عائلی معاملات' : 'Family Matters',
       title: isUrdu ? 'حضانت، نان نفقہ اور تنسیخِ نکاح' : 'Custody, Maintenance & Dissolution',
       statutes: isUrdu ? 'فیملی کورٹس ایکٹ · مسلم عائلی قوانین' : 'Family Courts Act · MFLO',
@@ -984,7 +984,7 @@ export function renderExpertisePage(lang) {
             ['scale', 'Dower & Maintenance', 'Recovery of Haq Mehr, dowry articles, and ongoing support.'],
             ['plus', 'Succession Certificates', 'Heirship declarations and family estate administration.'],
           ],
-      lead: isUrdu ? 'الاثر لاء فرم چیمبرز' : 'Al-Asar Law Firm Chambers',
+      lead: isUrdu ? 'العصر لاء فرم چیمبرز' : 'Al-Asar Law Firm Chambers',
       cta: isUrdu ? 'عائلی معاملے پر مشورہ' : 'Discuss Family Matter',
     },
     {
@@ -1015,7 +1015,7 @@ export function renderExpertisePage(lang) {
             ['trending', 'Tax Compliance & Notices', 'Income tax returns, statutory replies, and assessment appeals.'],
             ['clock', 'Regulatory Advisory', 'Ongoing legal risk review and statutory due diligence.'],
           ],
-      lead: isUrdu ? 'الاثر لاء فرم چیمبرز' : 'Al-Asar Law Firm Chambers',
+      lead: isUrdu ? 'العصر لاء فرم چیمبرز' : 'Al-Asar Law Firm Chambers',
       cta: isUrdu ? 'کارپوریٹ معاملے پر مشورہ' : 'Discuss Corporate Matter',
     },
   ];
@@ -1146,16 +1146,16 @@ export function renderTeamPage(lang) {
     <!-- Full-Width Unique WebP Banner: bannerTeam -->
     <section class="hero-banner hero-banner-wide border-b-dark team-page-hero">
       <div class="hero-bg" data-parallax="hero" aria-hidden="true">
-        ${safeImageHtml({ src: ASSETS.teamLibrary, alt: isUrdu ? 'الاثر لاء فرم کا مشاورتی کمرہ' : 'Quiet forest-green paneled law chambers conference room', ariaHidden: true, priority: true })}
+        ${safeImageHtml({ src: ASSETS.teamLibrary, alt: isUrdu ? 'العصر لاء فرم کا مشاورتی کمرہ' : 'Quiet forest-green paneled law chambers conference room', ariaHidden: true, priority: true })}
       </div>
       <div class="hero-scrim-side" aria-hidden="true"></div>
       <div class="banner-shell">
         <div class="hero-content hero-enter stack-lg">
           <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? 'قانونی ٹیم' : 'The team'}</p>
-          <h1 class="display-xl reveal hero-d2">${isUrdu ? 'الاثر لاء فرم کی ٹیم۔' : 'Chambers team.'}</h1>
+          <h1 class="display-xl reveal hero-d2">${isUrdu ? 'العصر لاء فرم کی ٹیم۔' : 'Chambers team.'}</h1>
           <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
             ${isUrdu
-              ? 'آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں الاثر لاء فرم۔'
+              ? 'آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ایڈووکیٹ نواب حسن سپرا کی قیادت میں العصر لاء فرم۔'
               : 'Al-Asar Law Firm at Office 396, District Courts, Mandi Bahauddin, led by Advocate Nawab Hassan Sipra.'}
           </p>
         </div>
@@ -1270,7 +1270,7 @@ export function renderCredentialsPage(lang) {
           </h1>
           <p class="body-lg text-muted-dark reveal hero-d3" style="max-width:620px;">
             ${isUrdu
-              ? 'منڈی بہاؤالدین میں الاثر لاء فرم کے تحت بار کونسل اندراج اور چیمبرز ریکارڈز کی تفصیلات۔'
+              ? 'منڈی بہاؤالدین میں العصر لاء فرم کے تحت بار کونسل اندراج اور چیمبرز ریکارڈز کی تفصیلات۔'
               : 'Bar enrolment and office details for Al-Asar Law Firm in Mandi Bahauddin.'}
           </p>
         </div>
@@ -1545,7 +1545,7 @@ export function renderContactPage(selectedMatter = 'civil', lang = 'en') {
       <div class="hero-scrim-side" aria-hidden="true"></div>
       <div class="banner-shell">
         <div class="hero-content hero-enter stack-lg">
-          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? 'رابطہ · الاثر لاء فرم' : 'Contact · Al-Asar Law Firm'}</p>
+          <p class="kicker kicker-mint reveal hero-d1">${isUrdu ? 'رابطہ · العصر لاء فرم' : 'Contact · Al-Asar Law Firm'}</p>
           <h1 class="display-xl text-balance reveal hero-d2">
             ${isUrdu ? 'قانونی مشاورت کے لیے رابطہ کریں۔' : 'Arrange a consultation.'}
           </h1>

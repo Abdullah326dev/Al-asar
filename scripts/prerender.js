@@ -75,7 +75,7 @@ function buildHeadTags(route, lang, origin) {
   const meta = buildPageMeta(route, lang, origin);
   const jsonLd = buildJsonLd(route, lang, origin);
   const keywords = meta.isUrdu
-    ? 'Advocate in Mandi Bahauddin, Law Firm in Mandi Bahauddin, الاثر لاء فرم, منڈی بہاؤالدین کے وکیل, ایڈووکیٹ نواب حسن سپرا'
+    ? 'Advocate in Mandi Bahauddin, Law Firm in Mandi Bahauddin, العصر لاء فرم, منڈی بہاؤالدین کے وکیل, ایڈووکیٹ نواب حسن سپرا'
     : 'Advocate in Mandi Bahauddin, Law Firm in Mandi Bahauddin, Lawyer in Mandi Bahauddin, Al-Asar Law Firm, Advocate Nawab Hassan Sipra, District Courts Mandi Bahauddin';
 
   const bannerByRoute = {
@@ -148,8 +148,8 @@ function buildHtmlDocument(template, route, lang, origin) {
     /<a href="#main-content" class="skip-link" id="skip-link">[\s\S]*?<\/a>/i,
     `<a href="#main-content" class="skip-link" id="skip-link">${isUrdu ? 'مرکزی مواد پر جائیں' : 'Skip to main content'}</a>`
   );
-  html = html.replace(/aria-label="الاثر لاء فرم لوڈ ہو رہی ہے"/i, `aria-label="${isUrdu ? 'الاثر لاء فرم لوڈ ہو رہی ہے' : 'Loading Al-Asar Law Firm'}"`);
-  html = html.replace(/<span class="loader-title" id="loader-title">[\s\S]*?<\/span>/i, `<span class="loader-title" id="loader-title">${isUrdu ? 'الاثر' : 'AL-ASAR'}</span>`);
+  html = html.replace(/aria-label="العصر لاء فرم لوڈ ہو رہی ہے"/i, `aria-label="${isUrdu ? 'العصر لاء فرم لوڈ ہو رہی ہے' : 'Loading Al-Asar Law Firm'}"`);
+  html = html.replace(/<span class="loader-title" id="loader-title">[\s\S]*?<\/span>/i, `<span class="loader-title" id="loader-title">${isUrdu ? 'العصر' : 'AL-ASAR'}</span>`);
   html = html.replace(
     /<p class="loader-caption" id="loader-caption">[\s\S]*?<\/p>/i,
     `<p class="loader-caption" id="loader-caption">${isUrdu ? 'آفس 396 · ڈسٹرکٹ کورٹس، منڈی بہاؤالدین' : 'Office 396 · District Courts, Mandi Bahauddin'}</p>`
@@ -182,7 +182,7 @@ function build404Html(template, origin) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.ico" />
-    <title>صفحہ نہیں ملا (404) | الاثر لاء فرم</title>
+    <title>صفحہ نہیں ملا (404) | العصر لاء فرم</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />

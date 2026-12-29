@@ -22,7 +22,7 @@ export function logoMarkup(lang, size = 'sm') {
   return `<span class="brand-link" style="gap:12px;">
     ${pillarMarkSvg(markClass)}
     <span class="brand-text">
-      <span class="brand-title">${isUrdu ? 'الاثر' : 'AL-ASAR'}</span>
+      <span class="brand-title">${isUrdu ? 'العصر' : 'AL-ASAR'}</span>
     </span>
   </span>`;
 }
