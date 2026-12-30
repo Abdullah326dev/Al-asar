@@ -35,11 +35,12 @@ async function createServer() {
 
     const csp = [
       "default-src 'self'",
-      "script-src 'self' https://maps.googleapis.com https://maps.gstatic.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maps.googleapis.com",
+      "script-src 'self'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com",
-      "connect-src 'self' ws: wss: https://maps.googleapis.com https://*.googleapis.com https://maps.gstatic.com",
+      "img-src 'self' data: blob:",
+      "connect-src 'self' ws: wss:",
+      "frame-src https://www.google.com https://maps.google.com",
       "worker-src 'self' blob:",
       "base-uri 'self'",
       "form-action 'self'",

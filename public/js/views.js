@@ -1667,12 +1667,8 @@ export function renderContactPage(selectedMatter = 'civil', lang = 'en') {
         </div>
         <div class="col-span-7 reveal">
           <div class="office-map-card card-forest">
-            <div id="office-map" class="office-map-frame" aria-label="${isUrdu ? 'آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کا نقشہ' : 'Map showing Office 396, District Courts, Mandi Bahauddin'}">
-              <div class="office-map-fallback">
-                <span class="kicker kicker-mint">${isUrdu ? 'ڈسٹرکٹ کورٹس · منڈی بہاؤالدین' : 'District Courts · Mandi Bahauddin'}</span>
-                <p class="headline-lg">${isUrdu ? 'آفس 396، لائرز منی کلب کے قریب' : 'Office 396, near Lawyers Mini Club'}</p>
-                <p class="font-mono label-sm tabular text-muted-dark" dir="ltr">${escapeHtml(FIRM_CONTACT.coordinates)}</p>
-              </div>
+            <div class="office-map-frame">
+              <iframe src="https://www.google.com/maps?q=District+Courts+Mandi+Bahauddin&amp;z=16&amp;hl=${lang}&amp;output=embed" title="${isUrdu ? 'آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کا نقشہ' : 'Map showing Office 396, District Courts, Mandi Bahauddin'}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
             <div class="office-map-meta">
               <div>
