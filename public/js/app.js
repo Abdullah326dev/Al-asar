@@ -181,6 +181,20 @@ function renderShell() {
   }
 
   bindContactForm();
+  if (state.route === 'contact') {
+    const isUrdu = state.lang === 'ur';
+    window.__alAsarMaps?.mountOfficeMap(document.getElementById('office-map'), {
+      lat: FIRM_CONTACT.lat,
+      lng: FIRM_CONTACT.lng,
+      title: isUrdu ? 'العصر لاء فرم · آفس 396' : 'Al-Asar Law Firm · Office 396',
+      address: isUrdu ? FIRM_CONTACT.addressUr : FIRM_CONTACT.addressEn,
+      hours: isUrdu ? FIRM_CONTACT.hoursUr : FIRM_CONTACT.hoursEn,
+      directionsHref: FIRM_CONTACT.mapsHref,
+      directionsLabel: isUrdu ? 'نقشے پر راستہ دیکھیں' : 'Get directions',
+      coordinatesLabel: FIRM_CONTACT.coordinates,
+      lang: state.lang,
+    });
+  }
   initPageAnimations(
     state.route === 'home' ? PRACTICE_ACCORDION_ITEMS : [],
     (nextId, idx) => setAccordionActive(nextId, idx),

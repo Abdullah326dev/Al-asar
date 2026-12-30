@@ -22,7 +22,8 @@ export const FIRM_CONTACT = {
   phoneIntl: '+92-318-7164200',
   phoneHref: 'tel:03187164200',
   whatsappHref: 'https://wa.me/923187164200',
-  email: 'Hassaniprince77@gmail.com',
+  linkedinHref: 'https://pk.linkedin.com/in/nawab-hassan-sipra-a69a19288',
+  facebookHref: 'https://www.facebook.com/share/1EE7YEXrJm/',
   addressEn: 'Office 396, District Courts, near Lawyers Mini Club, Mandi Bahauddin, Pakistan.',
   addressShortEn: 'Office 396, District Courts, Mandi Bahauddin',
   addressUr: 'آفس 396، ڈسٹرکٹ کورٹس، لائرز منی کلب کے قریب، منڈی بہاؤالدین، پاکستان۔',
@@ -33,6 +34,8 @@ export const FIRM_CONTACT = {
   languagesUr: 'انگریزی، اردو اور پنجابی',
   mapsHref: 'https://maps.google.com/?q=District+Courts+Mandi+Bahauddin',
   coordinates: '32.5870° N, 73.4912° E',
+  lat: 32.587,
+  lng: 73.4912,
   serviceLocations: ['Mandi Bahauddin', 'Jhelum', 'Kharian', 'Phalia'],
   serviceLocationsUr: ['منڈی بہاؤالدین', 'جہلم', 'کھاریاں', 'پھالیہ'],
 };
@@ -89,9 +92,9 @@ export const FIRM_VALUES = [
     title: 'Communication',
     titleUr: 'بروقت رابطہ',
     description:
-      'We keep you updated on hearings. Reach us at the office, by phone, email or WhatsApp.',
+      'We keep you updated on hearings. Reach us at the office, by phone or WhatsApp.',
     descriptionUr:
-      'سماعتوں کی بروقت اطلاعات اور چیمبر ملاقات، فون، ای میل یا واٹس ایپ کے ذریعے آسان رابطہ۔',
+      'سماعتوں کی بروقت اطلاعات اور چیمبر ملاقات، فون یا واٹس ایپ کے ذریعے آسان رابطہ۔',
   },
 ];
 
@@ -192,8 +195,8 @@ export const HOME_FAQS = [
   {
     q: 'How can I contact an advocate at Al-Asar Law Firm in Mandi Bahauddin?',
     qUr: 'منڈی بہاؤالدین میں العصر لاء فرم کے وکیل سے کیسے رابطہ کیا جا سکتا ہے؟',
-    a: 'You can call or message 03187164200 on WhatsApp, email Hassaniprince77@gmail.com, or visit Office 396, District Courts, near Lawyers Mini Club, Mandi Bahauddin (Monday–Saturday, 9 AM–4 PM).',
-    aUr: 'آپ 03187164200 پر کال یا واٹس ایپ، Hassaniprince77@gmail.com پر ای میل، یا پیر تا ہفتہ صبح 9 تا شام 4 بجے آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین تشریف لا سکتے ہیں۔',
+    a: 'You can call or message 03187164200 on WhatsApp, or visit Office 396, District Courts, near Lawyers Mini Club, Mandi Bahauddin (Monday–Saturday, 9 AM–4 PM).',
+    aUr: 'آپ 03187164200 پر کال یا واٹس ایپ کر سکتے ہیں، یا پیر تا ہفتہ صبح 9 تا شام 4 بجے آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین تشریف لا سکتے ہیں۔',
   },
   {
     q: 'Which legal services does this law firm in Mandi Bahauddin provide?',
@@ -466,10 +469,10 @@ export const LEGAL_NOTICES = {
   privacy: {
     titleEn: 'Privacy Notice',
     bodyEn:
-      'Enquiries submitted through this website are used solely to respond to your initial request for a consultation with Al-Asar Law Firm. Please do not submit CNIC numbers, confidential case details, financial records, or sensitive legal documents through the website form. Information submitted online does not itself establish an advocate-client relationship.',
+      'Enquiries prepared through this website open directly in WhatsApp and are used solely to respond to your initial request for a consultation with Al-Asar Law Firm. Please do not submit CNIC numbers, confidential case details, financial records, or sensitive legal documents through the website form. Our Contact page also integrates Google Maps features subject to the Google Maps End User Additional Terms of Service and Google Privacy Policy. Information shared online does not itself establish an advocate-client relationship.',
     titleUr: 'رازداری کا نوٹس',
     bodyUr:
-      'اس ویب سائٹ کے ذریعے جمع کروائی گئی معلومات صرف ابتدائی رابطے اور مشاورت کے جواب کے لیے استعمال ہوتی ہیں۔ براہ کرم فارم میں شناختی کارڈ نمبر، خفیہ مقدمے کی تفصیلات، مالی ریکارڈ یا حساس قانونی دستاویزات شامل نہ کریں۔',
+      'اس ویب سائٹ کے ذریعے تیار کردہ پیغامات براہ راست واٹس ایپ میں کھلتے ہیں اور صرف ابتدائی رابطے اور مشاورت کے جواب کے لیے استعمال ہوتے ہیں۔ براہ کرم فارم میں شناختی کارڈ نمبر، خفیہ مقدمے کی تفصیلات، مالی ریکارڈ یا حساس قانونی دستاویزات شامل نہ کریں۔ ہمارے رابطہ صفحے پر گوگل میپس کی سہولت شامل ہے جو گوگل میپس کی شرائط اور رازداری کی پالیسی کے تابع ہے۔',
   },
   disclaimer: {
     titleEn: 'Legal Disclaimer',

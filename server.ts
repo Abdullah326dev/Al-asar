@@ -2,8 +2,6 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
-// Reuse the exact same plain-JavaScript Vercel Serverless handlers locally
-import enquiryHandler from './api/enquiry.js';
 import healthHandler from './api/health.js';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -37,11 +35,12 @@ async function createServer() {
 
     const csp = [
       "default-src 'self'",
-      "script-src 'self'",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "script-src 'self' https://maps.googleapis.com https://maps.gstatic.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maps.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob:",
-      "connect-src 'self' ws: wss:",
+      "img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com",
+      "connect-src 'self' ws: wss: https://maps.googleapis.com https://*.googleapis.com https://maps.gstatic.com",
+      "worker-src 'self' blob:",
       "base-uri 'self'",
       "form-action 'self'",
       "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.run.app",
@@ -66,24 +65,9 @@ async function createServer() {
     next(err);
   });
 
-  // Delegate API routes directly to the plain-JS Vercel Serverless handlers
+  // Simple health check route (enquiry form submits directly via WhatsApp on the frontend)
   app.all('/api/health', (req: Request, res: Response) => {
     healthHandler(req, res);
-  });
-
-  app.all('/api/enquiry', async (req: Request, res: Response) => {
-    try {
-      await enquiryHandler(req, res);
-    } catch {
-      console.error('[server] Unexpected error in /api/enquiry');
-      if (!res.headersSent) {
-        res.status(500).json({
-          ok: false,
-          saved: false,
-          error: 'Unable to save your enquiry right now. Please call 03187164200.',
-        });
-      }
-    }
   });
 
   // Dynamic robots.txt & sitemap.xml for local preview (production Vercel serves prerendered dist files)

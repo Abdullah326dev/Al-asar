@@ -140,8 +140,17 @@ function buildHtmlDocument(template, route, lang, origin) {
   // Set language & direction on <html>
   html = html.replace(/<html[^>]*>/i, `<html lang="${isUrdu ? 'ur-PK' : 'en-PK'}" dir="${isUrdu ? 'rtl' : 'ltr'}">`);
 
+  // Preserve any Vite-bundled module scripts emitted into <head>
+  const templateHeadMatch = template.match(/<head>([\s\S]*?)<\/head>/i);
+  const bundledHeadScripts = templateHeadMatch
+    ? [...templateHeadMatch[1].matchAll(/<script\b[^>]*type="module"[^>]*><\/script>/gi)]
+        .map((m) => `    ${m[0].trim()}`)
+        .join('\n')
+    : '';
+
   // Replace entire <head> content with route-specific SEO tags
-  html = html.replace(/<head>[\s\S]*?<\/head>/i, `<head>\n${buildHeadTags(route, lang, origin)}\n  </head>`);
+  const extraScripts = bundledHeadScripts ? `\n${bundledHeadScripts}` : '';
+  html = html.replace(/<head>[\s\S]*?<\/head>/i, `<head>\n${buildHeadTags(route, lang, origin)}${extraScripts}\n  </head>`);
 
   // Localize preloader & skip link
   html = html.replace(

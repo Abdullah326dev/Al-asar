@@ -163,7 +163,7 @@ export function buildJsonLd(route, lang, origin, activeArticle = null) {
           url: origin,
           image: `${origin}/images/hero-chambers.webp`,
           telephone: FIRM_CONTACT.phoneIntl,
-          email: FIRM_CONTACT.email,
+          sameAs: [FIRM_CONTACT.linkedinHref, FIRM_CONTACT.facebookHref],
           foundingDate: FIRM_CONTACT.practisingSince,
           knowsLanguage: ['ur-PK', 'en-PK', 'pa'],
           knowsAbout: [
@@ -216,7 +216,7 @@ export function buildJsonLd(route, lang, origin, activeArticle = null) {
           worksFor: { '@id': `${origin}/#legalservice` },
           image: `${origin}/images/advocate-nawab-hassan-sipra.webp`,
           telephone: FIRM_CONTACT.phoneIntl,
-          email: FIRM_CONTACT.email,
+          sameAs: [FIRM_CONTACT.linkedinHref, FIRM_CONTACT.facebookHref],
           knowsLanguage: ['Urdu', 'English', 'Punjabi'],
           homeLocation: { '@type': 'Place', name: 'Mandi Bahauddin, Punjab, Pakistan' },
         },

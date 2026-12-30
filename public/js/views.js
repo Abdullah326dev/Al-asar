@@ -118,15 +118,14 @@ export function renderFooter(lang) {
           <p class="kicker kicker-mint">${isUrdu ? 'رابطہ' : 'Contact'}</p>
           <div class="stack-sm body-sm text-muted-dark">
             <p class="font-mono tabular" dir="ltr"><a href="${escapeHtml(FIRM_CONTACT.phoneHref)}" class="link-draw" style="font-weight:400;">${escapeHtml(FIRM_CONTACT.phoneDisplay)}</a></p>
-            <p dir="ltr"><a href="mailto:${escapeHtml(FIRM_CONTACT.email)}" class="link-draw" style="font-weight:400;">${escapeHtml(FIRM_CONTACT.email)}</a></p>
             <p>${escapeHtml(isUrdu ? FIRM_CONTACT.addressShortUr : FIRM_CONTACT.addressShortEn)}</p>
             <div style="display:flex;gap:16px;padding-top:4px;color:var(--mint);">
-              <button type="button" class="link-draw" data-modal-kicker="${isUrdu ? 'سوشل رابطہ' : 'Chambers Profile'}" data-modal-title="${isUrdu ? 'لنکڈ ان پروفائل' : 'LinkedIn Profile'}" data-modal-body="${isUrdu ? 'العصر لاء فرم اور ایڈووکیٹ نواب حسن سپرا کے پیشہ ورانہ رابطے اور قانونی اپ ڈیٹس کے لیے براہ راست فون یا واٹس ایپ پر رابطہ کریں۔' : 'Direct chamber inquiries for Advocate Nawab Hassan Sipra and Al-Asar Law Firm can be reached via phone (0318 7164200), email, or WhatsApp during court hours.'}">
+              <a href="${escapeHtml(FIRM_CONTACT.linkedinHref)}" target="_blank" rel="noopener noreferrer" class="link-draw">
                 <span>${isUrdu ? 'لنکڈ ان' : 'LinkedIn'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
-              </button>
-              <button type="button" class="link-draw" data-modal-kicker="${isUrdu ? 'سوشل رابطہ' : 'Chambers Profile'}" data-modal-title="${isUrdu ? 'فیس بک پیج' : 'Facebook Page'}" data-modal-body="${isUrdu ? 'العصر لاء فرم منڈی بہاؤالدین کے تازہ ترین مضامین اور قانونی رہنمائی کے لیے ہمارے چیمبرز سے براہ راست رابطہ کریں۔' : 'For updates, legal notes, and announcements from Office 396, District Courts Mandi Bahauddin, contact chambers directly via WhatsApp or email.'}">
+              </a>
+              <a href="${escapeHtml(FIRM_CONTACT.facebookHref)}" target="_blank" rel="noopener noreferrer" class="link-draw">
                 <span>${isUrdu ? 'فیس بک' : 'Facebook'}</span><span class="hover-arrow" aria-hidden="true">${arrow}</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -188,12 +187,6 @@ export function renderCtaBand(lang, _kickerPrefix = '', showHours = true) {
               ${escapeHtml(FIRM_CONTACT.phoneDisplay)}
             </button>
             <span class="copied-note sr-only" data-copied-badge="phone">${ICONS.check}<span>${isUrdu ? 'کاپی ہوگیا' : 'Copied'}</span></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;">
-            <button type="button" class="link-draw" dir="ltr" data-copy="${escapeHtml(FIRM_CONTACT.email)}" data-copy-target="email" title="${isUrdu ? 'ای میل کاپی کریں' : 'Click to copy email address'}">
-              ${escapeHtml(FIRM_CONTACT.email)}
-            </button>
-            <span class="copied-note sr-only" data-copied-badge="email">${ICONS.check}<span>${isUrdu ? 'کاپی ہوگیا' : 'Copied'}</span></span>
           </div>
           <p class="body-md">${escapeHtml(isUrdu ? FIRM_CONTACT.addressUr : FIRM_CONTACT.addressEn)}</p>
           ${showHours ? `<p class="label-sm" style="padding-top:4px;">${escapeHtml(isUrdu ? FIRM_CONTACT.hoursUr : FIRM_CONTACT.hoursEn)}</p>` : ''}
@@ -1212,15 +1205,8 @@ export function renderTeamPage(lang) {
                 </a>
               </div>
               <div style="display:flex;gap:8px;">
-                ${['linkedin', 'facebook', 'instagram'].map((net) => {
-                  const label = isUrdu
-                    ? net === 'linkedin' ? 'لنکڈ ان' : net === 'facebook' ? 'فیس بک' : 'انسٹاگرام'
-                    : net[0].toUpperCase() + net.slice(1);
-                  const body = isUrdu
-                    ? `آفس 396، ڈسٹرکٹ کورٹس منڈی بہاؤالدین میں ${fullTitle} سے براہ راست رابطے یا مشاورت کے وقت کے لیے ${FIRM_CONTACT.phoneDisplay} پر کال یا واٹس ایپ کریں۔`
-                    : `To reach ${m.fullTitle} directly for legal representation or chamber scheduling at Office 396, District Courts Mandi Bahauddin, call ${FIRM_CONTACT.phoneSpaced} or connect via WhatsApp.`;
-                  return `<button type="button" class="social-sq-btn" aria-label="${escapeHtml(label)} — ${escapeHtml(fullTitle)}" data-modal-kicker="${isUrdu ? 'ایڈووکیٹ سے رابطہ' : 'Advocate Contact'}" data-modal-title="${escapeHtml(label)} — ${escapeHtml(fullTitle)}" data-modal-body="${escapeHtml(body)}">${ICONS[net]}</button>`;
-                }).join('')}
+                <a href="${escapeHtml(FIRM_CONTACT.linkedinHref)}" target="_blank" rel="noopener noreferrer" class="social-sq-btn" aria-label="${escapeHtml(isUrdu ? `لنکڈ ان — ${fullTitle}` : `LinkedIn — ${m.fullTitle}`)}">${ICONS.linkedin}</a>
+                <a href="${escapeHtml(FIRM_CONTACT.facebookHref)}" target="_blank" rel="noopener noreferrer" class="social-sq-btn" aria-label="${escapeHtml(isUrdu ? `فیس بک — ${fullTitle}` : `Facebook — ${m.fullTitle}`)}">${ICONS.facebook}</a>
               </div>
             </div>
           </div>
@@ -1604,7 +1590,6 @@ export function renderContactPage(selectedMatter = 'civil', lang = 'en') {
           </div>
           <div class="stack-sm font-mono reveal" style="font-size:14px;">
             <p class="tabular" dir="ltr"><a href="${escapeHtml(FIRM_CONTACT.phoneHref)}" class="link-draw" style="font-weight:500;">${escapeHtml(FIRM_CONTACT.phoneDisplay)}</a></p>
-            <p dir="ltr"><a href="mailto:${escapeHtml(FIRM_CONTACT.email)}" class="link-draw" style="font-weight:500;">${escapeHtml(FIRM_CONTACT.email)}</a></p>
           </div>
         </div>
 
@@ -1681,20 +1666,15 @@ export function renderContactPage(selectedMatter = 'civil', lang = 'en') {
           </div>
         </div>
         <div class="col-span-7 reveal">
-          <div class="card-forest card-pad card-pad-lg stack-lg">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
-              <span class="kicker kicker-mint">${isUrdu ? 'ڈسٹرکٹ کورٹس · منڈی بہاؤالدین' : 'District Courts · Mandi Bahauddin'}</span>
-              <span class="font-mono label-sm tabular text-muted-dark" dir="ltr">${escapeHtml(FIRM_CONTACT.coordinates)}</span>
+          <div class="office-map-card card-forest">
+            <div id="office-map" class="office-map-frame" aria-label="${isUrdu ? 'آفس 396 ڈسٹرکٹ کورٹس منڈی بہاؤالدین کا نقشہ' : 'Map showing Office 396, District Courts, Mandi Bahauddin'}">
+              <div class="office-map-fallback">
+                <span class="kicker kicker-mint">${isUrdu ? 'ڈسٹرکٹ کورٹس · منڈی بہاؤالدین' : 'District Courts · Mandi Bahauddin'}</span>
+                <p class="headline-lg">${isUrdu ? 'آفس 396، لائرز منی کلب کے قریب' : 'Office 396, near Lawyers Mini Club'}</p>
+                <p class="font-mono label-sm tabular text-muted-dark" dir="ltr">${escapeHtml(FIRM_CONTACT.coordinates)}</p>
+              </div>
             </div>
-            <div>
-              <p class="headline-lg">${isUrdu ? 'آفس 396، لائرز منی کلب کے قریب' : 'Office 396, near Lawyers Mini Club'}</p>
-              <p class="body-md text-muted-dark" style="margin-top:8px;">
-                ${isUrdu
-                  ? `خدمات کے علاقے: ${escapeHtml(FIRM_CONTACT.serviceLocationsUr.join('، '))}۔`
-                  : `Serving clients from ${escapeHtml(FIRM_CONTACT.serviceLocations.join(', '))}.`}
-              </p>
-            </div>
-            <div class="office-meta-row">
+            <div class="office-map-meta">
               <div>
                 <span class="kicker kicker-mint">${isUrdu ? 'اوقاتِ کار' : 'Office hours'}</span>
                 <p class="body-sm" style="margin-top:4px;">${isUrdu ? 'پیر تا ہفتہ · 9 تا 4' : 'Mon–Sat · 9 AM–4 PM'}</p>
